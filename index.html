@@ -15,6 +15,7 @@
       --gold-soft: rgba(212, 175, 55, 0.14);
       --emerald: #10b981;
       --emerald-hover: #059669;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
       --blue: #38bdf8;
       --danger: #f87171;
       --text-main: #f8fafc;
@@ -47,6 +48,54 @@
       max-width: 1180px;
       margin: 0 auto;
       padding: 0 24px;
+    }
+
+    /* ================= LOGO CORPORATIVO BLANCO Y VERDE ================= */
+    .brand-logo {
+      display: inline-flex;
+      align-items: baseline;
+      text-decoration: none;
+      color: #ffffff;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .l-letter {
+      font-size: 30px;
+      font-weight: 900;
+      line-height: 1;
+      color: #ffffff;
+    }
+
+    .brand-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      background-color: var(--emerald);
+      border-radius: 50%;
+      margin: 0 6px 0 2px;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.75);
+    }
+
+    .logo-text {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: #ffffff;
+    }
+
+    .brand-logo.sm .l-letter {
+      font-size: 22px;
+    }
+
+    .brand-logo.sm .brand-dot {
+      width: 7px;
+      height: 7px;
+      margin: 0 4px 0 2px;
+    }
+
+    .brand-logo.sm .logo-text {
+      font-size: 16px;
     }
 
     /* ================= INTRO CON ATENUACIÓN Y DESVANECIMIENTO (FADE-OUT) ================= */
@@ -86,7 +135,7 @@
     .intro-scrim {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at 80% 15%, rgba(212, 175, 55, 0.14), transparent 45%),
+      background: radial-gradient(circle at 80% 15%, rgba(16, 185, 129, 0.14), transparent 45%),
                   linear-gradient(180deg, rgba(7, 11, 20, 0.72) 0%, rgba(7, 11, 20, 0.45) 50%, rgba(7, 11, 20, 0.92) 100%);
       z-index: 1;
       pointer-events: none;
@@ -130,10 +179,16 @@
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
+      color: #6ee7b7;
+      background: var(--emerald-soft);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      margin-bottom: 18px;
+    }
+
+    .pill-tag.gold {
       color: var(--gold);
       background: var(--gold-soft);
-      border: 1px solid var(--border-strong);
-      margin-bottom: 18px;
+      border-color: var(--border-strong);
     }
 
     .intro-title {
@@ -194,7 +249,7 @@
     }
 
     .link-plain:hover {
-      color: var(--gold);
+      color: var(--emerald);
     }
 
     /* ================= CABECERA FIJA SUPERIOR ================= */
@@ -215,21 +270,6 @@
       gap: 14px;
       flex-wrap: wrap;
       padding: 10px 0;
-    }
-
-    .brand-logo {
-      display: inline-flex;
-      align-items: baseline;
-      gap: 2px;
-      text-decoration: none;
-      color: #ffffff;
-      font-weight: 900;
-      font-size: 1.35rem;
-      letter-spacing: 0.04em;
-    }
-
-    .brand-logo .accent {
-      color: var(--gold);
     }
 
     .nav-links {
@@ -318,7 +358,7 @@
     }
 
     .btn-ghost:hover {
-      border-color: var(--gold);
+      border-color: var(--emerald);
       color: #ffffff;
     }
 
@@ -327,7 +367,7 @@
       position: relative;
       padding: 80px 0 68px;
       border-bottom: 1px solid var(--border);
-      background: radial-gradient(circle at 85% 15%, rgba(212, 175, 55, 0.14), transparent 42%),
+      background: radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.14), transparent 42%),
                   linear-gradient(180deg, #070b14 0%, #0b1222 100%);
     }
 
@@ -430,7 +470,7 @@
     }
 
     .card:hover {
-      border-color: var(--border-strong);
+      border-color: rgba(16, 185, 129, 0.45);
       transform: translateY(-2px);
     }
 
@@ -438,7 +478,7 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 0.8rem;
       font-weight: 800;
-      color: var(--gold);
+      color: var(--emerald);
       margin-bottom: 6px;
     }
 
@@ -471,7 +511,7 @@
     /* ================= TARJETAS DE ACTIVOS / FICHAS REALES ================= */
     .asset-card {
       background: var(--bg-card);
-      border: 1px solid var(--border-strong);
+      border: 1px solid rgba(16, 185, 129, 0.35);
       border-radius: var(--radius);
       overflow: hidden;
       display: flex;
@@ -503,9 +543,9 @@
       position: absolute;
       top: 12px;
       left: 12px;
-      background: rgba(7, 11, 20, 0.86);
-      border: 1px solid var(--gold);
-      color: var(--gold);
+      background: rgba(7, 11, 20, 0.88);
+      border: 1px solid var(--emerald);
+      color: #6ee7b7;
       font-size: 0.72rem;
       font-weight: 800;
       padding: 5px 10px;
@@ -556,7 +596,7 @@
     .legal-note {
       margin-top: 24px;
       padding: 16px 20px;
-      border-left: 3px solid var(--gold);
+      border-left: 3px solid var(--emerald);
       background: rgba(19, 28, 49, 0.75);
       border-radius: 0 10px 10px 0;
       font-size: 0.88rem;
@@ -564,8 +604,8 @@
     }
 
     .blind-box {
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(19, 28, 49, 0.95));
-      border: 1px solid var(--border-strong);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.09), rgba(19, 28, 49, 0.95));
+      border: 1px solid rgba(16, 185, 129, 0.35);
       border-radius: var(--radius);
       padding: 30px;
       display: flex;
@@ -653,7 +693,7 @@
     }
 
     .field input:focus, .field select:focus, .field textarea:focus {
-      border-color: var(--gold);
+      border-color: var(--emerald);
     }
 
     .check-line {
@@ -667,7 +707,7 @@
 
     .check-line input {
       margin-top: 3px;
-      accent-color: var(--gold);
+      accent-color: var(--emerald);
       flex-shrink: 0;
     }
 
@@ -732,7 +772,7 @@
     }
 
     .footer-col a:hover {
-      color: var(--gold);
+      color: var(--emerald);
     }
 
     .footer-bottom {
@@ -767,7 +807,7 @@
       width: 100%;
       max-width: 720px;
       background: var(--bg-card);
-      border: 1px solid var(--border-strong);
+      border: 1px solid rgba(16, 185, 129, 0.45);
       border-radius: 16px;
       padding: 26px;
       position: relative;
@@ -789,7 +829,7 @@
 
     .modal-head h3 {
       font-size: 1.2rem;
-      color: var(--gold);
+      color: #ffffff;
     }
 
     .video-grid {
@@ -954,7 +994,9 @@
     <div class="intro-scrim"></div>
 
     <div class="intro-layer intro-topbar">
-      <div class="brand-logo">LEVEL<span class="accent">.IMMO</span></div>
+      <div class="brand-logo" translate="no">
+        <span class="l-letter">L</span><span class="brand-dot"></span><span class="logo-text">Level.immo</span>
+      </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button type="button" id="btn-intro-sound" class="btn btn-ghost btn-sm" onclick="toggleIntroSound()">
           🔊 Activar sonido
@@ -1000,7 +1042,9 @@
   <!-- ================= CABECERA PRINCIPAL ================= -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#top" class="brand-logo">LEVEL<span class="accent">.IMMO</span></a>
+      <a href="#top" class="brand-logo" translate="no">
+        <span class="l-letter">L</span><span class="brand-dot"></span><span class="logo-text">Level.immo</span>
+      </a>
 
       <nav class="nav-links" aria-label="Navegación principal">
         <a href="#activos-destacados">Propiedades</a>
@@ -1285,7 +1329,7 @@
         <!-- BANNER SUSCRIPCIÓN + VÍDEOS PROMOCIONALES -->
         <div class="subscribe-banner" style="margin-top: 26px;">
           <div style="max-width: 680px;">
-            <div class="pill-tag" style="margin-bottom: 8px; border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7; background: rgba(16, 185, 129, 0.14);">
+            <div class="pill-tag" style="margin-bottom: 8px;">
               CANAL AUDIOVISUAL Y NOVEDADES
             </div>
             <h3 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 6px;">Suscríbete y accede a nuestros vídeos promocionales y servicios</h3>
@@ -1392,7 +1436,11 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <div class="brand-logo" style="margin-bottom: 10px;">LEVEL<span class="accent">.IMMO</span></div>
+          <div style="margin-bottom: 10px;">
+            <a href="#top" class="brand-logo sm" translate="no">
+              <span class="l-letter">L</span><span class="brand-dot"></span><span class="logo-text">Level.immo</span>
+            </a>
+          </div>
           <p>LEVEL PUNTO IMMO 24365 SLU · NIF B-26745430 · API n.º 4.173 · AICAT 14200.</p>
           <p style="margin-top: 6px;">Contacto: <a href="mailto:level@level.immo">level@level.immo</a></p>
         </div>
@@ -1475,7 +1523,7 @@
       </form>
 
       <div style="margin-top: 18px;">
-        <div style="font-size: 0.84rem; font-weight: 800; color: var(--gold); text-transform: uppercase; letter-spacing: 0.05em;">
+        <div style="font-size: 0.84rem; font-weight: 800; color: var(--emerald); text-transform: uppercase; letter-spacing: 0.05em;">
           🎬 Vídeos Promocionales y Servicios a tu Disposición
         </div>
         <div class="video-grid">
