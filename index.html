@@ -1,296 +1,1453 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Level Immo | Consultoría Inmobiliaria Estratégica, PropTech y Canal B2B</title>
-  <meta name="description" content="Consultoría inmobiliaria en Barcelona (API n.º 4.173 / AICAT 14200). Terciario, industrial, luxury, promociones con Tours VR, consola ejecutiva hasta notaría y canal B2B.">
-  <link rel="canonical" href="https://level.immo/">
-  <meta name="robots" content="index, follow">
-
-  <link rel="alternate" hreflang="es" href="https://level.immo/" />
-  <link rel="alternate" hreflang="ca" href="https://level.immo/cat/" />
-  <link rel="alternate" hreflang="de" href="https://level.immo/de/" />
-  <link rel="alternate" hreflang="zh-Hans" href="https://level.immo/zh/" />
-  <link rel="alternate" hreflang="en" href="https://level.immo/en/" />
-  <link rel="alternate" hreflang="fr" href="https://level.immo/fr/" />
-  <link rel="alternate" hreflang="pt" href="https://level.immo/pt/" />
-  <link rel="alternate" hreflang="it" href="https://level.immo/it/" />
-  <link rel="alternate" hreflang="x-default" href="https://level.immo/" />
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "RealEstateAgent",
-    "@id": "https://level.immo/#organization",
-    "name": "Level Immo",
-    "legalName": "LEVEL PUNTO IMMO 24365 SLU",
-    "taxID": "B26745430",
-    "url": "https://level.immo/",
-    "telephone": "+34937371590",
-    "email": "level@level.immo",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Travessera de Gràcia, 56",
-      "addressLocality": "Barcelona",
-      "addressCountry": "ES"
-    },
-    "subOrganization": {
-      "@type": "Organization",
-      "name": "Level-i PropTech & Canal Digital Inmobiliario",
-      "url": "https://level-i.com"
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Level.immo | Consultoría Patrimonial, Inmobiliaria y Canal Tecnológico</title>
+  <style>
+    :root {
+      --bg-base: #070b14;
+      --bg-alt: #0f172a;
+      --bg-card: #131c31;
+      --bg-input: #080d19;
+      --gold: #d4af37;
+      --gold-hover: #e5c14c;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --emerald: #10b981;
+      --emerald-hover: #059669;
+      --blue: #38bdf8;
+      --danger: #f87171;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.18);
+      --border-strong: rgba(212, 175, 55, 0.45);
+      --radius: 14px;
     }
-  }
-  </script>
 
-  <link rel="stylesheet" href="assets/style.css">
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ================= INTRO CON ATENUACIÓN Y DESVANECIMIENTO (FADE-OUT) ================= */
+    #intro-fade-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #04070e;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px;
+      overflow-y: auto;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.65s ease, transform 0.65s ease, visibility 0.65s ease;
+    }
+
+    #intro-fade-screen.is-fading-out {
+      opacity: 0;
+      transform: scale(1.02);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-video-bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.45) contrast(1.06);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .intro-scrim {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 80% 15%, rgba(212, 175, 55, 0.14), transparent 45%),
+                  linear-gradient(180deg, rgba(7, 11, 20, 0.72) 0%, rgba(7, 11, 20, 0.45) 50%, rgba(7, 11, 20, 0.92) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .intro-layer {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .intro-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      padding: 12px 18px;
+      border-radius: 12px;
+    }
+
+    .intro-center {
+      margin: auto;
+      text-align: center;
+      padding: 36px 12px;
+      max-width: 820px;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid var(--border-strong);
+      margin-bottom: 18px;
+    }
+
+    .intro-title {
+      font-size: clamp(2rem, 4.6vw, 3.3rem);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin-bottom: 16px;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.75);
+    }
+
+    .intro-subtitle {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: #e2e8f0;
+      max-width: 680px;
+      margin: 0 auto 28px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+    }
+
+    .intro-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .intro-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 12px;
+    }
+
+    /* ================= CABECERA FIJA SUPERIOR ================= */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 11, 20, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 74px;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 2px;
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1.35rem;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-logo .accent {
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* ================= BOTONES ================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.82rem;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #070b14;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      color: #042f2e;
+    }
+
+    .btn-emerald:hover {
+      background: var(--emerald-hover);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: rgba(19, 28, 49, 0.75);
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      color: #ffffff;
+    }
+
+    /* ================= SECCIONES ================= */
+    .hero {
+      position: relative;
+      padding: 84px 0 72px;
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at 85% 15%, rgba(212, 175, 55, 0.14), transparent 42%),
+                  linear-gradient(180deg, #070b14 0%, #0b1222 100%);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3.3rem);
+      font-weight: 900;
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      max-width: 860px;
+      margin-bottom: 18px;
+    }
+
+    .hero p.lead {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 740px;
+      margin-bottom: 30px;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .hero-badges {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-badge {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+
+    section.band {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section.band-alt {
+      background: var(--bg-alt);
+    }
+
+    .section-head {
+      max-width: 740px;
+      margin-bottom: 40px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 820px) {
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .card-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .card h3 {
+      font-size: 1.18rem;
+      font-weight: 750;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .card p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .card-link {
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-link:hover {
+      text-decoration: underline;
+    }
+
+    .legal-note {
+      margin-top: 24px;
+      padding: 16px 20px;
+      border-left: 3px solid var(--gold);
+      background: rgba(19, 28, 49, 0.75);
+      border-radius: 0 10px 10px 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .blind-box {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(19, 28, 49, 0.95));
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .profile-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .profile-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+    }
+
+    /* ================= CONTACTO DIRECTO ================= */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .info-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .info-list strong {
+      color: var(--text-main);
+    }
+
+    .contact-form {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 11px 13px;
+      border-radius: 9px;
+      font-size: 0.94rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .check-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .check-line input {
+      margin-top: 3px;
+      accent-color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .form-feedback {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .form-feedback.ok {
+      display: block;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid var(--emerald);
+      color: #6ee7b7;
+    }
+
+    .form-feedback.err {
+      display: block;
+      background: rgba(248, 113, 113, 0.15);
+      border: 1px solid var(--danger);
+      color: #fca5a5;
+    }
+
+    /* ================= FOOTER ================= */
+    footer.site-footer {
+      background: #04070d;
+      padding: 48px 0 36px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 28px;
+      margin-bottom: 28px;
+    }
+
+    @media (max-width: 820px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .footer-col h4 {
+      color: #ffffff;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+    }
+
+    .footer-col a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .footer-col a:hover {
+      color: var(--gold);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.8rem;
+    }
+
+    /* ================= ELENA IA ADVISOR FLOTANTE ("LEAD AL CANTO") ================= */
+    .elena-fab {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--emerald) 0%, #059669 100%);
+      color: #042f2e;
+      font-weight: 900;
+      font-size: 0.9rem;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 12px 28px rgba(16, 185, 129, 0.38);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .elena-fab:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 16px 34px rgba(16, 185, 129, 0.5);
+    }
+
+    .elena-drawer {
+      display: none;
+      position: fixed;
+      right: 22px;
+      bottom: 84px;
+      width: 410px;
+      max-width: calc(100vw - 32px);
+      max-height: calc(100vh - 110px);
+      background: var(--bg-card);
+      border: 1px solid var(--emerald);
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+      z-index: 600;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .elena-drawer.is-open {
+      display: flex;
+    }
+
+    .elena-head {
+      background: #0d1526;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .elena-avatar-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--emerald);
+      color: #042f2e;
+      font-weight: 900;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .elena-close {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .elena-close:hover {
+      color: #ffffff;
+      border-color: var(--danger);
+    }
+
+    .elena-body {
+      padding: 16px;
+      overflow-y: auto;
+      display: grid;
+      gap: 12px;
+    }
+
+    .elena-bubble {
+      background: var(--bg-input);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+    }
+
+    .phone-row {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 8px;
+    }
+
+    .elena-success-box {
+      display: none;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid var(--emerald);
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 0.9rem;
+      color: #ecfdf5;
+    }
+  </style>
 </head>
 <body>
 
-  <header>
-    <a href="https://level.immo/" class="logo">LEVEL<span>.IMMO</span></a>
-    <div class="nav-group">
-      <nav class="nav-links">
+  <!-- ================= INTRO CON ATENUACIÓN Y DESVANECIMIENTO (FADE-OUT) ================= -->
+  <div id="intro-fade-screen">
+    <video id="intro-video" class="intro-video-bg" autoplay muted loop playsinline preload="auto">
+      <source src="https://level-i.github.io/videos/promoprime_.mp4" type="video/mp4" />
+    </video>
+    <div class="intro-scrim"></div>
+
+    <div class="intro-layer intro-topbar">
+      <div class="brand-logo">LEVEL<span class="accent">.IMMO</span></div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" id="btn-intro-sound" class="btn btn-ghost btn-sm" onclick="toggleIntroSound()">
+          🔊 Activar sonido
+        </button>
+        <button type="button" class="btn btn-gold btn-sm" onclick="entrarConFadeOut()">
+          Entrar ahora →
+        </button>
+      </div>
+    </div>
+
+    <div class="intro-layer intro-center">
+      <div class="pill-tag">API N.º 4.173 · AICAT 14200 · CANAL TECNOLÓGICO</div>
+      <h1 class="intro-title">Consultoría patrimonial, operaciones inmobiliarias y asesoría en tiempo real</h1>
+      <p class="intro-subtitle">
+        Ecosistema integral de <strong>Level.immo</strong> y <strong>level-i</strong> para propietarios, compradores, inversores, administradores y profesionales del sector.
+      </p>
+      <div class="intro-actions">
+        <button type="button" class="btn btn-gold" onclick="entrarConFadeOut()">
+          Acceder a Level.immo →
+        </button>
+        <button type="button" class="btn btn-emerald" onclick="entrarConFadeOut('elena')">
+          Hablar con Elena IA Advisor
+        </button>
+      </div>
+    </div>
+
+    <div class="intro-layer intro-footer">
+      <span>LEVEL PUNTO IMMO 24365 SLU · NIF B-26745430</span>
+      <span>Tras pulsar entrar, la portada se atenúa y desvanece hacia la web principal</span>
+    </div>
+  </div>
+
+  <!-- ================= CABECERA PRINCIPAL ================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo">LEVEL<span class="accent">.IMMO</span></a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
         <a href="#consultoria">Consultoría</a>
-        <a href="#ecosistema">Panel Profesionales</a>
-        <a href="#seguridad">Seguridad</a>
-        <a href="#advisors">Advisors</a>
+        <a href="#profesionales">Profesionales</a>
+        <a href="#fichas-ciegas">Fichas Ciegas</a>
+        <a href="#ecosistema">Ecosistema Level-i</a>
         <a href="#contacto">Contacto</a>
       </nav>
-      <div class="lang-bar" aria-label="Selector de idioma">
-          <a href="/" class="active">ES</a>
-          <a href="/cat/" class="">CAT</a>
-          <a href="/de/" class="">DE</a>
-          <a href="/zh/" class="">中文</a>
-          <a href="/en/" class="">EN</a>
-          <a href="/fr/" class="">FR</a>
-          <a href="/pt/" class="">PT</a>
-          <a href="/it/" class="">IT</a>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-ghost btn-sm" onclick="verIntroDeNuevo()">
+          ▶ Vídeo Intro
+        </button>
+        <button type="button" class="btn btn-emerald btn-sm" onclick="abrirElenaIA()">
+          💬 Elena IA
+        </button>
+        <a href="https://app.level-i.com" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">
+          APP Level-i ↗
+        </a>
       </div>
-      <a href="https://app.level-i.com" class="btn-app" target="_blank" rel="noopener">APP Level-i ↗</a>
     </div>
   </header>
 
-  <div class="hero">
-    <div class="container">
-      <div class="badge-row">
-        <span class="badge">API Colegiado Barcelona n.º 4.173</span>
-        <span class="badge">Registro AICAT 14200</span>
-        <span class="badge">Canal Tecnológico & Consultoría</span>
+  <main id="top">
+    <!-- PORTADA / HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="pill-tag">API N.º 4.173 · AICAT 14200 · CANAL TECNOLÓGICO</div>
+        <h1>Consultoría patrimonial, operaciones inmobiliarias y asesoría tecnológica</h1>
+        <p class="lead">
+          Acompañamos a propietarios, inversores, comunidades y profesionales con rigor jurídico, criterio técnico y herramientas digitales conectadas con <strong>level-i</strong>.
+        </p>
+        <div class="hero-cta">
+          <button type="button" class="btn btn-gold" onclick="abrirElenaIA('Comprar o vender inmueble (Mercado Real / Demanda Activa)')">
+            Solicitar asesoramiento con Elena IA
+          </button>
+          <a href="#consultoria" class="btn btn-ghost">Explorar servicios</a>
+        </div>
+        <div class="hero-badges">
+          <span class="hero-badge">Agente de la Propiedad Inmobiliaria (API)</span>
+          <span class="hero-badge">AICAT Habilitado</span>
+          <span class="hero-badge">Plataforma level-i</span>
+        </div>
       </div>
-      <h1>Consultoría inmobiliaria de alto nivel, trazabilidad hasta notaría y ecosistema digital.</h1>
-      <p>Campañas personalizadas en terciario, industrial, residencial luxury y promociones con Tours VR. Seguimiento del Plan Ejecutivo en tiempo real, filtrado auditado de leads y canal exclusivo para profesionales adheridos.</p>
-      <div class="hero-cta">
-        <a href="#contacto" class="btn-primary">Solicitar Estudio o Exclusividad</a>
-        <a href="https://level-i.com" class="btn-outline" target="_blank" rel="noopener">Explorar Ecosistema Level-i</a>
-      </div>
-    </div>
-  </div>
+    </section>
 
-  <section id="consultoria">
-    <div class="container">
-      <div class="sec-head">
-        <span class="kicker">Consultoría y Comercialización</span>
-        <h2>Estrategia a medida por tipología de activo</h2>
-        <p>Operamos bajo mandato técnico con auditoría previa y seguimiento comercial en tiempo real hasta la firma ante notario.</p>
-      </div>
-      <div class="grid-2">
-        <div class="card">
-        <div>
-          <span class="card-tag">01 / TERCIARIO, INDUSTRIAL Y LUXURY</span>
-          <h3>Campañas Personalizadas de Alto Impacto</h3>
-          <p>Estrategias diseñadas específicamente para naves industriales, suelos, oficinas, edificios terciarios y residencial luxury, sin depender de portales masivos.</p>
+    <!-- CONSULTORÍA -->
+    <section id="consultoria" class="band">
+      <div class="container">
+        <div class="section-head">
+          <h2>Consultoría</h2>
+          <p>Soluciones estructuradas para cada fase del ciclo inmobiliario y patrimonial, conectadas directamente con nuestras consolas especializadas.</p>
         </div>
-      </div>
-      <div class="card">
-        <div>
-          <span class="card-tag">02 / PROMOCIONES Y TOURS VR</span>
-          <h3>Lanzamiento de Obra Nueva e Inmersión Virtual</h3>
-          <p>Producción audiovisual propia, recorridos virtuales en Realidad Virtual (VR) y difusión internacional en 8 idiomas para promociones inmobiliarias.</p>
-        </div>
-      </div>
-      <div class="card">
-        <div>
-          <span class="card-tag">03 / CONSOLA EJECUTIVA</span>
-          <h3>Seguimiento en Tiempo Real hasta Notaría</h3>
-          <p>Control transparente del Plan Ejecutivo, filtrado riguroso de solvencia de interesados y acompañamiento comercial y jurídico continuo hasta escritura pública.</p>
-        </div>
-      </div>
-      <div class="card">
-        <div>
-          <span class="card-tag">04 / TRÁMITES Y FISCALIDAD</span>
-          <h3>Catastro, Urbanismo e Impuestos (ATC / CCAA)</h3>
-          <p>Representación técnica en gestiones ante Catastro, certificaciones urbanísticas y presentación telemática de impuestos (Modelo 600, ITP/AJD) ante la ATC u órgano competente de cada CCAA.</p>
-        </div>
-      </div>
-      </div>
-    </div>
-  </section>
 
-  <section id="ecosistema" class="alt-bg">
-    <div class="container">
-      <div class="sec-head">
-        <span class="kicker">Panel para Profesionales Adheridos y Anunciantes</span>
-        <h2>Canal tecnológico, base de datos propia y auditoría de leads</h2>
-        <p>Como titulares de la plataforma y la base de datos, ofrecemos cuota de mercado mediante herramientas de captación y campañas activas con auditoría automatizada de demanda filtrada:</p>
-      </div>
-      <div class="grid-3">
-        <div class="card">
-        <div>
-          <h3>Gestión de Inquilinos y Comunidades</h3>
-          <p>Campañas de captación para administración integral de alquileres (app.level-i.com/gestion-inquilinos) y gestión automatizada de comunidades.</p>
-        </div>
-        <a href="https://app.level-i.com/gestion-inquilinos" class="card-link" target="_blank" rel="noopener">Abrir APP Level-i →</a>
-      </div>
-      <div class="card">
-        <div>
-          <h3>Seguros para Comunidades, Hogar y Edificios</h3>
-          <p>Canalización de demanda cualificada hacia operadores autorizados en pólizas de comunidades, hogar, naves y edificios.</p>
-        </div>
-        <a href="https://level-i.com" class="card-link" target="_blank" rel="noopener">Ver canal en Level-i →</a>
-      </div>
-      <div class="card">
-        <div>
-          <h3>Valoración e Hipoteca Preaprobada</h3>
-          <p>Simuladores de valoración de activos y cálculo de capacidad financiera / hipoteca preaprobada conectados a nuestro sistema de filtrado.</p>
-        </div>
-        <a href="https://level-i.com" class="card-link" target="_blank" rel="noopener">Explorar herramientas →</a>
-      </div>
-      </div>
-      <div class="legal-note">
-        Nota de cumplimiento normativo (RDL 3/2020, Ley 5/2019 y RGPD): LEVEL PUNTO IMMO 24365 SLU actúa exclusivamente como titular del canal tecnológico, la base de datos y la auditoría automatizada de leads filtrados, sin ejercer mediación de seguros ni intermediación financiera. Los usuarios deciden libremente informarse y autorizar la cesión de sus datos al cliente anunciante autorizado.
-      </div>
-    </div>
-  </section>
+        <div class="grid-2">
+          <article class="card">
+            <div>
+              <div class="card-num">01</div>
+              <h3>Terciario, industrial y residencias singulares</h3>
+              <p>Asesoramiento en compraventa, arrendamiento y posicionamiento de activos singulares, naves, locales y carteras.</p>
+            </div>
+            <div style="display:flex; gap:14px; flex-wrap:wrap;">
+              <a href="https://app.level-i.com/mercado-real" target="_blank" rel="noopener noreferrer" class="card-link">Ver Mercado Real ↗</a>
+              <a href="javascript:void(0)" onclick="abrirElenaIA('Ficha Ciega / Inversión Patrimonial')" class="card-link">Consultar con Elena IA →</a>
+            </div>
+          </article>
 
-  <section id="seguridad">
-    <div class="container">
-      <div class="security-box">
-        <div>
-          <span class="kicker">Privacidad y Control</span>
-          <h2 style="font-size:1.75rem; margin-bottom:0.8rem;">Fichas Ciegas y Consola Multi-Rol</h2>
-          <p style="color:var(--text-muted); margin-bottom:1.2rem;">Protección absoluta del patrimonio bajo el principio de minimización de datos (RGPD): las referencias catastrales y coordenadas exactas solo se desbloquean tras validar la identidad del interesado mediante acceso seguro.</p>
-          <div class="role-pills">
-            <span class="pill">Promotores</span>
-          <span class="pill">Propietarios</span>
-          <span class="pill">Compradores Verificados</span>
-          <span class="pill">Profesionales Adheridos</span>
-          <span class="pill">Administradores</span>
-          <span class="pill">Abogados</span>
+          <article class="card">
+            <div>
+              <div class="card-num">02</div>
+              <h3>Demanda Activa, Préstamo Familiar 0% y Financiación</h3>
+              <p>Publica tu demanda verificada, simula préstamo familiar al 0% o hipoteca y activa la búsqueda a la carta.</p>
+            </div>
+            <div style="display:flex; gap:14px; flex-wrap:wrap;">
+              <a href="https://app.level-i.com/demanda-activa" target="_blank" rel="noopener noreferrer" class="card-link">Demanda Activa ↗</a>
+              <a href="https://app.level-i.com/donaciones-familiares" target="_blank" rel="noopener noreferrer" class="card-link">Préstamo 0% y Compra ↗</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-num">03</div>
+              <h3>Comunidades de Propietarios y Alquileres</h3>
+              <p>Gestión de comunidades, juntas con bot moderador, contabilidad OCR, saldos vivos, recibos en PDF y partes de incidencias.</p>
+            </div>
+            <div style="display:flex; gap:14px; flex-wrap:wrap;">
+              <a href="https://app.level-i.com/comunidades-de-propietarios" target="_blank" rel="noopener noreferrer" class="card-link">Comunidades ↗</a>
+              <a href="https://app.level-i.com/gestion-de-alquileres" target="_blank" rel="noopener noreferrer" class="card-link">Gestión Alquileres ↗</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-num">04</div>
+              <h3>Consultoría Técnica, Catastro y División Horizontal</h3>
+              <p>Proyectos de división horizontal, segregaciones, alteración catastral, mapa satelital y dossier de valoración.</p>
+            </div>
+            <div style="display:flex; gap:14px; flex-wrap:wrap;">
+              <a href="https://app.level-i.com/consultoria" target="_blank" rel="noopener noreferrer" class="card-link">Abrir Consultoría Técnica ↗</a>
+              <a href="javascript:void(0)" onclick="abrirElenaIA('Consultoría Técnica, Catastro o División Horizontal')" class="card-link">Solicitar estudio →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL DE PROFESIONALES -->
+    <section id="profesionales" class="band band-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Panel de Profesionales</h2>
+          <p>Herramientas y canales diseñados para la colaboración ordenada con agentes, asesores, despachos y colaboradores.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div>
+              <h3>Advisors y Equipos de Zona</h3>
+              <p>Candidaturas, test de aptitud, simulador de ingresos y acceso a la red de Advisors en tu población o barrio.</p>
+            </div>
+            <a href="https://app.level-i.com/advisors" target="_blank" rel="noopener noreferrer" class="card-link">Ir a Advisors ↗</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <h3>Chivatazo Nacional Club (CNC)</h3>
+              <p>Aporta oportunidades y contactos directos con seguimiento de referidos e incentivos según condiciones vigentes.</p>
+            </div>
+            <a href="https://app.level-i.com/chivatazo" target="_blank" rel="noopener noreferrer" class="card-link">Abrir Chivatazo ↗</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <h3>Despachos, Abogados y Administradores</h3>
+              <p>Acceso multi-rol con PIN de WhatsApp, expedientes trazables, informes ejecutivos y coordinación jurídica.</p>
+            </div>
+            <a href="javascript:void(0)" onclick="abrirElenaIA('Comunidades de Propietarios o Gestión de Alquileres')" class="card-link">Solicitar alta profesional →</a>
+          </article>
+        </div>
+
+        <div class="legal-note">
+          <strong>Cumplimiento normativo:</strong> Las operaciones inmobiliarias se realizan bajo colegiación API y registro AICAT. Cuando una operación requiera financiación hipotecaria o asesoramiento jurídico/fiscal específico, se canaliza con los profesionales o entidades habilitadas correspondientes conforme a la normativa vigente.
+        </div>
+      </div>
+    </section>
+
+    <!-- SEGURIDAD / FICHAS CIEGAS -->
+    <section id="fichas-ciegas" class="band">
+      <div class="container">
+        <div class="blind-box">
+          <div style="max-width: 680px;">
+            <div class="pill-tag" style="margin-bottom: 10px;">PROTOCOLO DE CONFIDENCIALIDAD</div>
+            <h2 style="font-size: 1.75rem; font-weight: 800; margin-bottom: 10px;">Fichas Ciegas</h2>
+            <p style="color: var(--text-muted);">
+              La información sensible de cada activo se habilita de forma progresiva y trazable según el perfil del interviniente y la conformidad de confidencialidad.
+            </p>
+            <div class="profile-pills">
+              <span class="profile-pill">Compradores</span>
+              <span class="profile-pill">Inversores</span>
+              <span class="profile-pill">Propietarios</span>
+              <span class="profile-pill">Asesores</span>
+              <span class="profile-pill">Colaboradores</span>
+              <span class="profile-pill">Partners</span>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <button type="button" class="btn btn-gold" onclick="abrirElenaIA('Ficha Ciega / Inversión Patrimonial')">
+              Solicitar acceso a Ficha Ciega
+            </button>
+            <a href="https://app.level-i.com/mercado-real" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+              Ver activos en Mercado Real ↗
+            </a>
           </div>
         </div>
-        <div style="text-align:right;">
-          <a href="https://app.level-i.com" class="btn-primary" target="_blank" rel="noopener">Acceso Consola Privada →</a>
-        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="advisors" class="alt-bg">
-    <div class="container">
-      <div class="sec-head" style="margin-bottom:1.5rem;">
-        <span class="kicker">Atención Híbrida Internacional</span>
-        <h2>Advisors Multilingües y Asistente Virtual 24/7</h2>
-        <p>Combinamos atención inicial automatizada mediante Asistente Virtual (transparente conforme al Reglamento Europeo de IA) con una red de Advisors multilingües y profesionales adheridos a nuestro Plan de Marketing.</p>
-      </div>
-      <a href="#contacto" class="btn-outline">Solicitar adhesión al Plan →</a>
-    </div>
-  </section>
-
-  <section id="contacto">
-    <div class="container">
-      <div class="contact-grid">
-        <div>
-          <span class="kicker">Contacto Corporativo y Exclusividades</span>
-          <h2 style="font-size:2rem; margin-bottom:1rem;">Hablemos de tu proyecto o acuerdo de canal</h2>
-          <p style="color:var(--text-muted); margin-bottom:1.5rem;">Solicita información sobre consultoría patrimonial, campañas para promociones o acuerdos de exclusividad sectorial/territorial en nuestro ecosistema.</p>
-          <p style="font-size:0.9rem; color:#cbd5e1;">
-            <strong>LEVEL PUNTO IMMO 24365 SLU</strong><br>
-            NIF: B-26745430 &middot; API n.º 4.173 &middot; AICAT 14200<br>
-            Travessera de Gràcia, 56 &middot; Barcelona<br>
-            Tel: <a href="tel:+34937371590" style="color:var(--gold); text-decoration:none;">+34 937 371 590</a> &middot;
-            <a href="mailto:level@level.immo" style="color:var(--gold); text-decoration:none;">level@level.immo</a>
-          </p>
+    <!-- ECOSISTEMA LEVEL-I -->
+    <section id="ecosistema" class="band band-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Ecosistema level-i</h2>
+          <p>Todas las aplicaciones operativas de <strong>app.level-i.com</strong> conectadas desde un único punto de entrada.</p>
         </div>
 
-        <div class="form-panel">
-          <form id="consultoria-form" data-sending="Registrando y auditando envío..." data-success="Solicitud registrada correctamente. Nuestro equipo o el Advisor asignado contactará contigo." data-error="Error de conexión. Por favor, escríbenos a level@level.immo.">
-            <div class="field">
-              <label for="nombre">Nombre y apellidos / Empresa</label>
-              <input type="text" id="nombre" required>
+        <div class="grid-3">
+          <article class="card">
+            <div>
+              <h3>Mercado Real</h3>
+              <p>Consulta de propiedades activas, oportunidades y enlaces directos con el equipo comercial.</p>
             </div>
-            <div class="field">
-              <label for="contacto">Teléfono o Correo electrónico</label>
-              <input type="text" id="contacto" required>
+            <a href="https://app.level-i.com/mercado-real" target="_blank" rel="noopener noreferrer" class="card-link">app.level-i.com/mercado-real ↗</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <h3>Demanda Activa</h3>
+              <p>Compradores verificados en búsqueda activa y conexión directa con ofertas de propietarios.</p>
             </div>
-            <div class="field">
-              <label for="ubicacion">Municipio / Comunidad Autónoma</label>
-              <input type="text" id="ubicacion" required>
+            <a href="https://app.level-i.com/demanda-activa" target="_blank" rel="noopener noreferrer" class="card-link">app.level-i.com/demanda-activa ↗</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <h3>Advisors y Chivatazo</h3>
+              <p>Red de colaboradores, simulador de objetivos y canal de aportación de leads.</p>
             </div>
+            <a href="https://app.level-i.com/advisors" target="_blank" rel="noopener noreferrer" class="card-link">app.level-i.com/advisors ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO DIRECTO -->
+    <section id="contacto" class="band">
+      <div class="container">
+        <div class="section-head">
+          <h2>Contacto directo</h2>
+          <p>Escríbenos o deja tu consulta para que nuestro equipo revise tu caso y te contacte.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="card">
+            <div>
+              <h3>Datos de contacto</h3>
+              <ul class="info-list" style="margin-top: 14px;">
+                <li><strong>Entidad:</strong> LEVEL PUNTO IMMO 24365 SLU</li>
+                <li><strong>NIF:</strong> B-26745430</li>
+                <li><strong>Acreditación:</strong> API n.º 4.173 · AICAT 14200</li>
+                <li><strong>Correo electrónico:</strong> <a href="mailto:level@level.immo" style="color:var(--blue);">level@level.immo</a></li>
+                <li><strong>Plataforma:</strong> <a href="https://app.level-i.com" target="_blank" rel="noopener noreferrer" style="color:var(--blue);">app.level-i.com</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <form id="contacto-form" class="contact-form" onsubmit="enviarFormularioContacto(event)">
             <div class="field">
-              <label for="servicio">Área de interés</label>
-              <select id="servicio">
-                <option value="VENTA">Consultoría Terciario / Industrial / Luxury / Promociones</option>
-              <option value="COMPRA">Adquisición Off-Market / Hipoteca Preaprobada</option>
-              <option value="PARTNER">Panel Profesionales Adheridos / Exclusividad Canal</option>
-              <option value="TRAMITES">Gestiones Catastro / Urbanismo / Impuestos ATC-CCAA</option>
+              <label for="c-nombre">Nombre y apellidos *</label>
+              <input type="text" id="c-nombre" required placeholder="Tu nombre y apellidos" />
+            </div>
+
+            <div class="field">
+              <label for="c-telefono">Teléfono *</label>
+              <input type="tel" id="c-telefono" required placeholder="+34 600 000 000" />
+            </div>
+
+            <div class="field">
+              <label for="c-email">Correo electrónico *</label>
+              <input type="email" id="c-email" required placeholder="nombre@ejemplo.com" />
+            </div>
+
+            <div class="field">
+              <label for="c-area">Asunto / Área de consulta *</label>
+              <select id="c-area" required>
+                <option value="" selected disabled>Selecciona un asunto...</option>
+                <option value="Comprar o vender inmueble (Mercado Real / Demanda Activa)">Comprar o vender inmueble (Mercado Real / Demanda Activa)</option>
+                <option value="Ficha Ciega / Inversión Patrimonial">Ficha Ciega / Inversión Patrimonial</option>
+                <option value="Hipoteca / Financiación / Préstamo Familiar 0%">Hipoteca / Financiación / Préstamo Familiar 0%</option>
+                <option value="Consultoría Técnica, Catastro o División Horizontal">Consultoría Técnica, Catastro o División Horizontal</option>
+                <option value="Comunidades de Propietarios o Gestión de Alquileres">Comunidades de Propietarios o Gestión de Alquileres</option>
+                <option value="Unirme como Advisor / Colaborador / Chivatazo">Unirme como Advisor / Colaborador / Chivatazo</option>
+                <option value="Otra consulta">Otra consulta</option>
               </select>
             </div>
+
             <div class="field">
-              <label for="notas">Detalles de la operación o consulta (opcional)</label>
-              <textarea id="notas" rows="3"></textarea>
+              <label for="c-mensaje">Mensaje</label>
+              <textarea id="c-mensaje" rows="3" placeholder="Cuéntanos brevemente qué necesitas..."></textarea>
             </div>
-            <div class="check-row">
-              <input type="checkbox" id="priv" required>
-              <label for="priv">He leído y acepto la Política de Privacidad de LEVEL PUNTO IMMO 24365 SLU para la gestión de mi solicitud.</label>
-            </div>
-            <div class="check-row">
-              <input type="checkbox" id="cesion_partner">
-              <label for="cesion_partner">Autorizo expresamente la cesión de mis datos filtrados al cliente anunciante autorizado en exclusiva cuando mi consulta verse sobre seguros, financiación o servicios especializados.</label>
-            </div>
-            <button type="submit" class="btn-primary" style="width:100%;">Enviar Solicitud Auditada</button>
-            <div id="form-msg"></div>
+
+            <label class="check-line">
+              <input type="checkbox" id="c-privacidad" required />
+              <span>He leído y acepto la política de privacidad y el tratamiento de mis datos para atender esta consulta conforme al RGPD.</span>
+            </label>
+
+            <label class="check-line">
+              <input type="checkbox" id="c-cesion" />
+              <span>Autorizo, cuando el asunto lo requiera, compartir los datos necesarios con el profesional o anunciante vinculado a mi solicitud.</span>
+            </label>
+
+            <button type="submit" id="btn-enviar-contacto" class="btn btn-gold">
+              Enviar consulta
+            </button>
+
+            <div id="contacto-feedback" class="form-feedback"></div>
           </form>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <footer>
-    <div class="footer-grid">
-      <div>
-        <div class="footer-title">LEVEL.IMMO</div>
-        <p>LEVEL PUNTO IMMO 24365 SLU<br>NIF: B-26745430<br>Travessera de Gràcia, 56, Barcelona</p>
+  <!-- PIE DE PÁGINA -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand-logo" style="margin-bottom: 10px;">LEVEL<span class="accent">.IMMO</span></div>
+          <p>LEVEL PUNTO IMMO 24365 SLU · NIF B-26745430 · API n.º 4.173 · AICAT 14200.</p>
+          <p style="margin-top: 6px;">Contacto: <a href="mailto:level@level.immo">level@level.immo</a></p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Secciones y Apps</h4>
+          <ul>
+            <li><a href="#consultoria">Consultoría</a></li>
+            <li><a href="#profesionales">Panel de Profesionales</a></li>
+            <li><a href="#fichas-ciegas">Fichas Ciegas</a></li>
+            <li><a href="https://app.level-i.com/demanda-activa" target="_blank" rel="noopener noreferrer">Demanda Activa ↗</a></li>
+            <li><a href="https://app.level-i.com/consultoria" target="_blank" rel="noopener noreferrer">Consultoría Técnica ↗</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Información Legal</h4>
+          <ul>
+            <li><a href="#contacto">Aviso Legal</a></li>
+            <li><a href="#contacto">Política de Privacidad</a></li>
+            <li><a href="#contacto">Política de Cookies</a></li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <div class="footer-title">Habilitaciones Oficiales</div>
-        <p>API Colegiado Barcelona n.º 4.173<br>Registro AICAT n.º 14200</p>
+
+      <div class="footer-bottom">
+        <span>© <span id="anio-actual">2026</span> LEVEL PUNTO IMMO 24365 SLU. Todos los derechos reservados.</span>
+        <span>level.immo · app.level-i.com</span>
       </div>
-      <div>
-        <div class="footer-title">Ecosistema Tecnológico</div>
-        <p><a href="https://level-i.com" target="_blank" rel="noopener">Level-i.com (Canal y Herramientas)</a><br>
-        <a href="https://app.level-i.com" target="_blank" rel="noopener">APP Level-i (Consola Operativa)</a></p>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>&copy; 2026 LEVEL PUNTO IMMO 24365 SLU</span>
-      <span><a href="/aviso-legal/">Aviso Legal</a> &middot; <a href="/privacidad/">Privacidad</a> &middot; <a href="/cookies/">Cookies</a></span>
     </div>
   </footer>
 
-  <!-- BANNER COOKIES AEPD -->
-  <div id="cookie-banner" role="region" aria-label="Aviso de Cookies">
-    <div class="cookie-inner">
-      <div class="cookie-text">
-        Utilizamos cookies técnicas necesarias y, solo si lo autorizas, analíticas para mejorar el servicio. Consulta nuestra <a href="/cookies/">Política de Cookies</a>.
+  <!-- ================= ELENA IA ADVISOR ("LEAD AL CANTO") ================= -->
+  <button type="button" class="elena-fab" onclick="abrirElenaIA()">
+    <span>💬</span>
+    <span>Elena IA Advisor</span>
+  </button>
+
+  <aside id="elena-drawer" class="elena-drawer" aria-label="Asistente Elena IA Advisor">
+    <div class="elena-head">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div class="elena-avatar-badge">E</div>
+        <div>
+          <div style="font-weight:800; font-size:0.95rem; color:#ffffff;">Elena IA Advisor</div>
+          <div style="font-size:0.75rem; color:var(--emerald);">● Asistente de atención · Lead al canto</div>
+        </div>
       </div>
-      <div class="cookie-actions">
-        <button type="button" id="cookie-reject" class="btn-cookie btn-cookie-reject">Rechazar no esenciales</button>
-        <button type="button" id="cookie-accept" class="btn-cookie btn-cookie-accept">Aceptar todas</button>
+      <button type="button" class="elena-close" onclick="cerrarElenaIA()" aria-label="Cerrar asistente">✕</button>
+    </div>
+
+    <div class="elena-body">
+      <div class="elena-bubble" id="elena-saludo-dinamico">
+        ¡Hola! Soy <strong>Elena IA Advisor</strong>. Dime <strong>cómo te llamas</strong> para dirigirme a ti, déjame tu <strong>teléfono</strong> y <strong>correo electrónico</strong>, elige el <strong>asunto</strong> y te registro el lead al instante.
+      </div>
+
+      <form id="elena-lead-form" onsubmit="enviarLeadElenaAlCanto(event)" style="display:grid; gap:12px;">
+        <div class="field">
+          <label for="e-nombre">¿Cómo te llamas? (Nombre y apellidos) *</label>
+          <input type="text" id="e-nombre" required placeholder="Ej. Laura Soler" oninput="actualizarSaludoElena()" />
+        </div>
+
+        <div class="field">
+          <label for="e-telefono">Teléfono (WhatsApp / Llamada) *</label>
+          <div class="phone-row">
+            <select id="e-prefijo" aria-label="Prefijo telefónico">
+              <option value="+34" selected>+34 ES</option>
+              <option value="+376">+376 AD</option>
+              <option value="+33">+33 FR</option>
+              <option value="+44">+44 UK</option>
+              <option value="+49">+49 DE</option>
+              <option value="+39">+39 IT</option>
+              <option value="+1">+1 US</option>
+            </select>
+            <input type="tel" id="e-telefono" required placeholder="600 000 000" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="e-email">Correo electrónico *</label>
+          <input type="email" id="e-email" required placeholder="tu@correo.com" />
+        </div>
+
+        <div class="field">
+          <label for="e-asunto">Asunto *</label>
+          <select id="e-asunto" required>
+            <option value="" selected disabled>Elige el asunto...</option>
+            <option value="Comprar o vender inmueble (Mercado Real / Demanda Activa)">Comprar o vender inmueble (Mercado Real / Demanda Activa)</option>
+            <option value="Ficha Ciega / Inversión Patrimonial">Ficha Ciega / Inversión Patrimonial</option>
+            <option value="Hipoteca / Financiación / Préstamo Familiar 0%">Hipoteca / Financiación / Préstamo Familiar 0%</option>
+            <option value="Consultoría Técnica, Catastro o División Horizontal">Consultoría Técnica, Catastro o División Horizontal</option>
+            <option value="Comunidades de Propietarios o Gestión de Alquileres">Comunidades de Propietarios o Gestión de Alquileres</option>
+            <option value="Unirme como Advisor / Colaborador / Chivatazo">Unirme como Advisor / Colaborador / Chivatazo</option>
+            <option value="Otra consulta">Otra consulta</option>
+          </select>
+        </div>
+
+        <label class="check-line">
+          <input type="checkbox" id="e-rgpd" required />
+          <span>Acepto la política de privacidad para que Level.immo registre mi solicitud y me contacte.</span>
+        </label>
+
+        <button type="submit" id="btn-elena-enviar" class="btn btn-emerald">
+          Enviar lead a Elena IA →
+        </button>
+
+        <div id="elena-error" class="form-feedback"></div>
+      </form>
+
+      <div id="elena-success" class="elena-success-box">
+        <div style="font-weight:900; font-size:1rem; margin-bottom:6px;">✅ Lead registrado al canto</div>
+        <p id="elena-resumen-lead" style="margin-bottom:12px;"></p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a id="elena-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">
+            Abrir WhatsApp
+          </a>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="nuevoLeadElena()">
+            Registrar otro
+          </button>
+        </div>
       </div>
     </div>
-  </div>
+  </aside>
 
-  <script src="assets/app.js"></script>
+  <script>
+    const WEBHOOK_MAKE_MASTER = "https://hook.eu1.make.com/loy5kvv4qmnvo748fmxo2qvt48mbf986";
+    const WA_CENTRAL_PHONE = "34641451736";
+
+    document.getElementById("anio-actual").textContent = String(new Date().getFullYear());
+
+    /* ================= INTRO CON FADE-OUT ================= */
+    function entrarConFadeOut(modoTrasEntrar) {
+      const screen = document.getElementById("intro-fade-screen");
+      const video = document.getElementById("intro-video");
+      try { sessionStorage.setItem("level_immo_intro_visto", "1"); } catch (_) {}
+
+      if (screen) {
+        screen.classList.add("is-fading-out");
+        setTimeout(() => {
+          screen.style.display = "none";
+          if (video) {
+            video.pause();
+            video.muted = true;
+          }
+          if (modoTrasEntrar === "elena") {
+            abrirElenaIA();
+          }
+        }, 660);
+      } else if (modoTrasEntrar === "elena") {
+        abrirElenaIA();
+      }
+    }
+
+    function verIntroDeNuevo() {
+      const screen = document.getElementById("intro-fade-screen");
+      const video = document.getElementById("intro-video");
+      if (!screen) return;
+      screen.style.display = "flex";
+      requestAnimationFrame(() => {
+        screen.classList.remove("is-fading-out");
+      });
+      if (video) {
+        video.currentTime = 0;
+        video.play().catch(() => {});
+      }
+    }
+
+    function toggleIntroSound() {
+      const video = document.getElementById("intro-video");
+      const btn = document.getElementById("btn-intro-sound");
+      if (!video || !btn) return;
+      video.muted = !video.muted;
+      video.play().catch(() => {});
+      btn.textContent = video.muted ? "🔊 Activar sonido" : "🔇 Silenciar";
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const screen = document.getElementById("intro-fade-screen");
+      const video = document.getElementById("intro-video");
+      let yaVisto = false;
+      try { yaVisto = sessionStorage.getItem("level_immo_intro_visto") === "1"; } catch (_) {}
+      if (yaVisto && screen) {
+        screen.style.display = "none";
+        screen.classList.add("is-fading-out");
+      } else if (video) {
+        video.play().catch(() => {});
+      }
+    });
+
+    /* ================= ELENA IA ADVISOR ("LEAD AL CANTO") ================= */
+    function abrirElenaIA(asuntoPreseleccionado) {
+      const drawer = document.getElementById("elena-drawer");
+      if (!drawer) return;
+      drawer.classList.add("is-open");
+
+      if (asuntoPreseleccionado) {
+        const sel = document.getElementById("e-asunto");
+        if (sel) {
+          const existe = Array.from(sel.options).some(o => o.value === asuntoPreseleccionado);
+          if (existe) sel.value = asuntoPreseleccionado;
+        }
+      }
+
+      const inpNombre = document.getElementById("e-nombre");
+      if (inpNombre && !inpNombre.value.trim()) {
+        setTimeout(() => inpNombre.focus(), 80);
+      }
+    }
+
+    function cerrarElenaIA() {
+      const drawer = document.getElementById("elena-drawer");
+      if (drawer) drawer.classList.remove("is-open");
+    }
+
+    function actualizarSaludoElena() {
+      const nombre = document.getElementById("e-nombre").value.trim();
+      const saludo = document.getElementById("elena-saludo-dinamico");
+      if (!saludo) return;
+      if (nombre) {
+        saludo.innerHTML = `Encantada, <strong>${escaparTexto(nombre)}</strong>. Déjame tu <strong>teléfono</strong>, <strong>correo electrónico</strong> y el <strong>asunto</strong> para enviarte la información y registrarte el lead al momento.`;
+      } else {
+        saludo.innerHTML = `¡Hola! Soy <strong>Elena IA Advisor</strong>. Dime <strong>cómo te llamas</strong> para dirigirme a ti, déjame tu <strong>teléfono</strong> y <strong>correo electrónico</strong>, elige el <strong>asunto</strong> y te registro el lead al instante.`;
+      }
+    }
+
+    async function enviarLeadElenaAlCanto(event) {
+      event.preventDefault();
+      const nombre = document.getElementById("e-nombre").value.trim();
+      const prefijo = document.getElementById("e-prefijo").value;
+      const telDigits = document.getElementById("e-telefono").value.replace(/\D/g, "");
+      const email = document.getElementById("e-email").value.trim();
+      const asunto = document.getElementById("e-asunto").value;
+      const rgpdOk = document.getElementById("e-rgpd").checked;
+      const errBox = document.getElementById("elena-error");
+      const btn = document.getElementById("btn-elena-enviar");
+
+      errBox.className = "form-feedback";
+      errBox.style.display = "none";
+
+      if (!nombre || telDigits.length < 7 || !email.includes("@") || !asunto || !rgpdOk) {
+        errBox.className = "form-feedback err";
+        errBox.textContent = "Revisa tu nombre, teléfono, correo electrónico, asunto y la casilla de privacidad.";
+        return;
+      }
+
+      const telefonoCompleto = `${prefijo} ${telDigits}`;
+      btn.disabled = true;
+      btn.textContent = "Enviando lead...";
+
+      const payload = {
+        evento: "lead_elena_ia_level_immo",
+        origen: "level.immo",
+        idioma: "es",
+        url_origen: window.location.href,
+        fecha_iso: new Date().toISOString(),
+        lead: {
+          nombre: nombre,
+          telefono: telefonoCompleto,
+          email: email,
+          asunto: asunto
+        }
+      };
+
+      try {
+        await fetch(WEBHOOK_MAKE_MASTER, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+      } catch (_) {}
+
+      document.getElementById("elena-lead-form").style.display = "none";
+      const successBox = document.getElementById("elena-success");
+      successBox.style.display = "block";
+      document.getElementById("elena-resumen-lead").innerHTML =
+        `Gracias, <strong>${escaparTexto(nombre)}</strong>. Hemos anotado tu consulta sobre <strong>${escaparTexto(asunto)}</strong> (${escaparTexto(telefonoCompleto)} · ${escaparTexto(email)}).`;
+
+      const waMsg = `Hola Elena IA, soy ${nombre}. Teléfono: ${telefonoCompleto}, Email: ${email}. Asunto: ${asunto}.`;
+      document.getElementById("elena-wa-link").href =
+        `https://wa.me/${WA_CENTRAL_PHONE}?text=${encodeURIComponent(waMsg)}`;
+
+      btn.disabled = false;
+      btn.textContent = "Enviar lead a Elena IA →";
+    }
+
+    function nuevoLeadElena() {
+      document.getElementById("elena-lead-form").reset();
+      document.getElementById("elena-lead-form").style.display = "grid";
+      document.getElementById("elena-success").style.display = "none";
+      actualizarSaludoElena();
+    }
+
+    /* ================= FORMULARIO DE CONTACTO PRINCIPAL ================= */
+    async function enviarFormularioContacto(event) {
+      event.preventDefault();
+      const nombre = document.getElementById("c-nombre").value.trim();
+      const telefono = document.getElementById("c-telefono").value.trim();
+      const email = document.getElementById("c-email").value.trim();
+      const area = document.getElementById("c-area").value;
+      const mensaje = document.getElementById("c-mensaje").value.trim();
+      const privacidad = document.getElementById("c-privacidad").checked;
+      const cesion = document.getElementById("c-cesion").checked;
+      const fb = document.getElementById("contacto-feedback");
+      const btn = document.getElementById("btn-enviar-contacto");
+
+      fb.className = "form-feedback";
+      fb.style.display = "none";
+
+      if (!nombre || !telefono || !email || !area || !privacidad) {
+        fb.className = "form-feedback err";
+        fb.textContent = "Por favor, completa los campos obligatorios y acepta la política de privacidad.";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Enviando...";
+
+      const payload = {
+        evento: "contacto_directo_level_immo",
+        origen: "level.immo",
+        idioma: "es",
+        url_origen: window.location.href,
+        fecha_iso: new Date().toISOString(),
+        contacto: {
+          nombre: nombre,
+          telefono: telefono,
+          email: email,
+          asunto: area,
+          mensaje: mensaje,
+          acepta_privacidad: privacidad,
+          autoriza_cesion_anunciante: cesion
+        }
+      };
+
+      try {
+        await fetch(WEBHOOK_MAKE_MASTER, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        fb.className = "form-feedback ok";
+        fb.textContent = "Consulta enviada correctamente. Nos pondremos en contacto contigo a la mayor brevedad.";
+        document.getElementById("contacto-form").reset();
+      } catch (_) {
+        fb.className = "form-feedback err";
+        fb.textContent = "No se ha podido enviar en este momento. Inténtalo de nuevo o escribe a level@level.immo.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Enviar consulta";
+      }
+    }
+
+    function escaparTexto(str) {
+      return String(str || "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+  </script>
 </body>
 </html>
