@@ -21,7 +21,7 @@
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --border: rgba(148, 163, 184, 0.18);
-      --border-strong: rgba(212, 175, 55, 0.45);
+      --border-strong: rgba(16, 185, 129, 0.45);
       --radius: 14px;
     }
 
@@ -84,19 +84,9 @@
       color: #ffffff;
     }
 
-    .brand-logo.sm .l-letter {
-      font-size: 22px;
-    }
-
-    .brand-logo.sm .brand-dot {
-      width: 7px;
-      height: 7px;
-      margin: 0 4px 0 2px;
-    }
-
-    .brand-logo.sm .logo-text {
-      font-size: 16px;
-    }
+    .brand-logo.sm .l-letter { font-size: 22px; }
+    .brand-logo.sm .brand-dot { width: 7px; height: 7px; margin: 0 4px 0 2px; }
+    .brand-logo.sm .logo-text { font-size: 16px; }
 
     /* ================= INTRO CON ATENUACIÓN Y DESVANECIMIENTO (FADE-OUT) ================= */
     #intro-fade-screen {
@@ -183,6 +173,12 @@
       background: var(--emerald-soft);
       border: 1px solid rgba(16, 185, 129, 0.45);
       margin-bottom: 18px;
+    }
+
+    .pill-tag.gold {
+      color: var(--gold);
+      background: var(--gold-soft);
+      border-color: rgba(212, 175, 55, 0.45);
     }
 
     .intro-title {
@@ -414,7 +410,7 @@
     }
 
     .section-head {
-      max-width: 780px;
+      max-width: 800px;
       margin-bottom: 38px;
     }
 
@@ -464,7 +460,7 @@
     }
 
     .card:hover {
-      border-color: rgba(16, 185, 129, 0.45);
+      border-color: var(--border-strong);
       transform: translateY(-2px);
     }
 
@@ -505,7 +501,7 @@
     /* ================= TARJETAS DE ACTIVOS / FICHAS REALES ================= */
     .asset-card {
       background: var(--bg-card);
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      border: 1px solid var(--border-strong);
       border-radius: var(--radius);
       overflow: hidden;
       display: flex;
@@ -572,6 +568,43 @@
       background: var(--bg-input);
       border: 1px solid var(--border);
       color: #cbd5e1;
+    }
+
+    /* ================= ESPACIO DE SEGUROS + AVISO LEGAL PREVIO ================= */
+    .insurance-layout {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 24px;
+      align-items: start;
+      margin-top: 22px;
+    }
+
+    @media (max-width: 860px) {
+      .insurance-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .insurance-legal-box {
+      background: rgba(16, 185, 129, 0.06);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      border-left: 4px solid var(--emerald);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .insurance-legal-box h4 {
+      color: #6ee7b7;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .insurance-legal-box p {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      line-height: 1.55;
     }
 
     /* ================= BANNER SUSCRIPCIÓN Y VIDEOTECA ================= */
@@ -801,7 +834,7 @@
       width: 100%;
       max-width: 720px;
       background: var(--bg-card);
-      border: 1px solid rgba(16, 185, 129, 0.45);
+      border: 1px solid var(--border-strong);
       border-radius: 16px;
       padding: 26px;
       position: relative;
@@ -1079,6 +1112,7 @@
             Solicitar asesoramiento con Elena IA
           </button>
           <a href="#activos-destacados" class="btn btn-ghost">Ver fichas de propiedades</a>
+          <a href="#seguros" class="btn btn-emerald">Seguros Hogar y Comunidades</a>
           <button type="button" class="btn btn-blue" onclick="abrirModalSuscripcion()">
             🎬 Suscribirse y ver vídeos promocionales
           </button>
@@ -1239,35 +1273,37 @@
       </div>
     </section>
 
-    <!-- SEGUROS DE HOGAR Y COMUNITARIOS + GESTIÓN DE COMUNIDADES Y ALQUILERES -->
+    <!-- ESPACIO DEDICADO DE SEGUROS (HOGAR, COMUNITARIOS Y CORREDURÍA ADHERIDA) -->
     <section id="seguros" class="band">
       <div class="container">
         <div class="section-head">
-          <div class="pill-tag" style="margin-bottom: 10px;">PROTECCIÓN PATRIMONIAL Y GESTIÓN</div>
-          <h2>Seguros de Hogar, Comunitarios y Gestión Integral</h2>
-          <p>Cobertura aseguradora adaptada a viviendas en propiedad, alquileres y edificios completos, integrada con nuestras consolas de administración.</p>
+          <div class="pill-tag" style="margin-bottom: 10px;">SEGUROS DE HOGAR Y COMUNITARIOS · CORREDURÍA ADHERIDA</div>
+          <h2>Seguros de Hogar, Comunitarios y Propuesta a Medida</h2>
+          <p>
+            Gestionamos tu solicitud a través de la <strong>Correduría de Seguros Adherida</strong> a nuestro Plan de Promoción de Servicios para que recibas propuesta, presupuesto y seguimiento del expediente.
+          </p>
         </div>
 
         <div class="grid-3">
           <article class="card">
             <div>
-              <div class="card-num">SEGUROS DE HOGAR</div>
-              <h3>Seguros de Hogar y Protección de Alquiler</h3>
-              <p>Pólizas a medida para vivienda habitual, segunda residencia o vivienda arrendada (continente, contenido, responsabilidad civil y defensa jurídica).</p>
+              <div class="card-num">HOGAR Y VIVIENDA</div>
+              <h3>Seguro de Hogar (Habitual, 2.ª Residencia o Alquiler)</h3>
+              <p>Cobertura adaptada al uso real del inmueble, continente, contenido, responsabilidad civil, daños por agua y defensa jurídica.</p>
             </div>
-            <button type="button" class="btn btn-gold btn-sm" onclick="abrirElenaIA('Seguros de Hogar y Protección de Alquiler')">
-              Solicitar estudio Seguro Hogar →
+            <button type="button" class="btn btn-emerald btn-sm" onclick="seleccionarTipoSeguro('Seguro de Hogar')">
+              Seleccionar Seguro de Hogar
             </button>
           </article>
 
           <article class="card">
             <div>
-              <div class="card-num">SEGUROS COMUNITARIOS</div>
-              <h3>Seguros Multirriesgo de Comunidades y Edificios</h3>
-              <p>Análisis de coberturas para edificios y comunidades de propietarios: daños por agua, responsabilidad civil comunitaria, asistencias 24h y adecuación a ITE/OCA.</p>
+              <div class="card-num">COMUNIDADES Y EDIFICIOS</div>
+              <h3>Seguro Multirriesgo de Comunidades y Edificios</h3>
+              <p>Análisis de coberturas para comunidades de propietarios y fincas completas, con revisión de siniestralidad, responsabilidad civil y asistencia.</p>
             </div>
-            <button type="button" class="btn btn-gold btn-sm" onclick="abrirElenaIA('Seguros Comunitarios y Edificios')">
-              Cotizar Seguro Comunitario →
+            <button type="button" class="btn btn-emerald btn-sm" onclick="seleccionarTipoSeguro('Seguro Comunitario / Edificio')">
+              Seleccionar Seguro Comunitario
             </button>
           </article>
 
@@ -1275,13 +1311,89 @@
             <div>
               <div class="card-num">CONSOLAS DE GESTIÓN</div>
               <h3>Comunidades de Propietarios y Alquileres</h3>
-              <p>Juntas virtuales con bot moderador, contabilidad OCR, saldos vivos, recibos en PDF y control de vencimientos de pólizas e inspecciones del edificio.</p>
+              <p>Control de recibos, saldos vivos, incidencias, juntas y vencimientos integrado con <strong>app.level-i.com</strong>.</p>
             </div>
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
               <a href="https://app.level-i.com/comunidades-de-propietarios" target="_blank" rel="noopener noreferrer" class="card-link">Comunidades ↗</a>
               <a href="https://app.level-i.com/gestion-de-alquileres" target="_blank" rel="noopener noreferrer" class="card-link">Gestión Alquileres ↗</a>
             </div>
           </article>
+        </div>
+
+        <!-- AVISO LEGAL PREVIO + FORMULARIO DE DIRECCIÓN PARA PROPUESTA, PRESUPUESTO Y SEGUIMIENTO -->
+        <div class="insurance-layout">
+          <div class="insurance-legal-box">
+            <div class="pill-tag" style="margin-bottom: 0;">AVISO LEGAL PREVIO · PLAN DE PROMOCIÓN DE SERVICIOS</div>
+            <h4>Cómo funciona la tramitación con la Correduría de Seguros Adherida</h4>
+            <p>
+              <strong>1. Naturaleza del servicio:</strong> <strong>LEVEL PUNTO IMMO 24365 SLU</strong> (NIF B-26745430 · API n.º 4.173 · AICAT 14200) actúa como canal de promoción y derivación de servicios. La elaboración de la propuesta o presupuesto de seguro, el asesoramiento asegurador y la tramitación de la póliza son realizados por la <strong>Correduría de Seguros Adherida</strong> debidamente habilitada.
+            </p>
+            <p>
+              <strong>2. Valor orientativo:</strong> La facilitación de la dirección del inmueble y los datos de la consulta permite analizar el riesgo y preparar una propuesta o presupuesto, sin que el envío suponga contratación ni cobertura aseguradora automática.
+            </p>
+            <p>
+              <strong>3. Protección de datos (RGPD) y cesión:</strong> Al enviar el formulario, autorizas expresamente la comunicación de tus datos de contacto y de la dirección/consulta del inmueble a la <strong>Correduría de Seguros Adherida</strong> para elaborar tu propuesta/presupuesto y realizar el seguimiento de tu solicitud.
+            </p>
+          </div>
+
+          <form id="seguros-form" class="contact-form" onsubmit="enviarSolicitudSeguro(event)">
+            <h3 style="color:#ffffff; margin-bottom:2px;">Solicitar propuesta, presupuesto y seguimiento</h3>
+            <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:4px;">
+              Rellena primero los datos del inmueble y tu contacto tras leer el aviso legal de la izquierda.
+            </p>
+
+            <div class="grid-2" style="gap:12px;">
+              <div class="field">
+                <label for="seg-tipo">Tipo de seguro *</label>
+                <select id="seg-tipo" required>
+                  <option value="Seguro de Hogar" selected>Seguro de Hogar</option>
+                  <option value="Seguro Comunitario / Edificio">Seguro Comunitario / Edificio</option>
+                  <option value="Seguro de Alquiler / Impago">Seguro de Alquiler / Impago</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="seg-cp">Código Postal y Población *</label>
+                <input type="text" id="seg-cp" required placeholder="Ej. 08006 Barcelona / 12500 Vinaròs" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="seg-direccion">Dirección completa del inmueble a asegurar *</label>
+              <input type="text" id="seg-direccion" required placeholder="Calle, número, escalera, piso o referencia" />
+            </div>
+
+            <div class="grid-2" style="gap:12px;">
+              <div class="field">
+                <label for="seg-nombre">Nombre y apellidos *</label>
+                <input type="text" id="seg-nombre" required placeholder="Tu nombre y apellidos" />
+              </div>
+              <div class="field">
+                <label for="seg-telefono">Teléfono / WhatsApp *</label>
+                <input type="tel" id="seg-telefono" required placeholder="+34 600 000 000" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="seg-email">Correo electrónico *</label>
+              <input type="email" id="seg-email" required placeholder="tu@correo.com" />
+            </div>
+
+            <div class="field">
+              <label for="seg-notas">Detalles para el presupuesto (m², uso, coberturas o vencimiento actual)</label>
+              <textarea id="seg-notas" rows="2" placeholder="Ej. Piso 90 m², vivienda habitual, interés en cobertura de daños por agua y RC..."></textarea>
+            </div>
+
+            <label class="check-line">
+              <input type="checkbox" id="seg-aviso-ok" required />
+              <span>He leído el <strong>Aviso Legal</strong> y acepto la <button type="button" class="link-plain" onclick="abrirModalLegal('privacidad')">Política de Privacidad</button>, autorizando el envío de estos datos a la <strong>Correduría de Seguros Adherida</strong> para propuesta, presupuesto y seguimiento.</span>
+            </label>
+
+            <button type="submit" id="btn-enviar-seguro" class="btn btn-emerald">
+              Solicitar propuesta y presupuesto a la Correduría →
+            </button>
+
+            <div id="seguros-feedback" class="form-feedback"></div>
+          </form>
         </div>
       </div>
     </section>
@@ -1328,7 +1440,7 @@
             </div>
             <h3 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 6px;">Suscríbete y accede a nuestros vídeos promocionales y servicios</h3>
             <p style="color: #cbd5e1; font-size: 0.94rem;">
-              Visualiza nuestras presentaciones en vídeo sobre activos singulares, consultoría patrimonial y herramientas tecnológicas, y recibe avisos prioritarios sin correo basura.
+              Visualiza nuestras presentaciones en vídeo sobre activos singulares, consultoría patrimonial, seguros y herramientas tecnológicas, y recibe avisos prioritarios sin correo basura.
             </p>
           </div>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
@@ -1724,6 +1836,82 @@
       }
     });
 
+    /* ================= SEGUROS (CORREDURÍA ADHERIDA) ================= */
+    function seleccionarTipoSeguro(tipo) {
+      const sel = document.getElementById("seg-tipo");
+      if (sel) sel.value = tipo;
+      const form = document.getElementById("seguros-form");
+      if (form) {
+        form.scrollIntoView({ behavior: "smooth", block: "center" });
+        const dir = document.getElementById("seg-direccion");
+        if (dir) setTimeout(() => dir.focus(), 250);
+      }
+    }
+
+    async function enviarSolicitudSeguro(event) {
+      event.preventDefault();
+      const tipoSeguro = document.getElementById("seg-tipo").value;
+      const cpPoblacion = document.getElementById("seg-cp").value.trim();
+      const direccion = document.getElementById("seg-direccion").value.trim();
+      const nombre = document.getElementById("seg-nombre").value.trim();
+      const telefono = document.getElementById("seg-telefono").value.trim();
+      const email = document.getElementById("seg-email").value.trim();
+      const notas = document.getElementById("seg-notas").value.trim();
+      const avisoOk = document.getElementById("seg-aviso-ok").checked;
+      const fb = document.getElementById("seguros-feedback");
+      const btn = document.getElementById("btn-enviar-seguro");
+
+      fb.className = "form-feedback";
+      fb.style.display = "none";
+
+      if (!tipoSeguro || !cpPoblacion || !direccion || !nombre || !telefono || !email.includes("@") || !avisoOk) {
+        fb.className = "form-feedback err";
+        fb.textContent = "Completa la dirección del inmueble, tus datos de contacto y acepta el aviso legal y la política de privacidad.";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Enviando a la correduría...";
+
+      const payload = {
+        evento: "solicitud_seguro_correduria_adherida",
+        origen: "level.immo",
+        canal_derivacion: "correduria_de_seguros_adherida",
+        idioma: "es",
+        url_origen: window.location.href,
+        fecha_iso: new Date().toISOString(),
+        seguro: {
+          tipo_seguro: tipoSeguro,
+          cp_poblacion: cpPoblacion,
+          direccion_inmueble: direccion,
+          notas_presupuesto: notas,
+          aviso_legal_y_cesion_aceptada: avisoOk
+        },
+        contacto: {
+          nombre: nombre,
+          telefono: telefono,
+          email: email
+        }
+      };
+
+      try {
+        await fetch(WEBHOOK_MAKE_MASTER, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        fb.className = "form-feedback ok";
+        fb.innerHTML = `Solicitud de <strong>${escaparTexto(tipoSeguro)}</strong> para <strong>${escaparTexto(direccion)}</strong> (${escaparTexto(cpPoblacion)}) registrada. La correduría adherida preparará tu propuesta/presupuesto y el seguimiento.`;
+        document.getElementById("seguros-form").reset();
+      } catch (_) {
+        fb.className = "form-feedback err";
+        fb.textContent = "No se ha podido enviar en este momento. Inténtalo de nuevo o escribe a level@level.immo.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Solicitar propuesta y presupuesto a la Correduría →";
+      }
+    }
+
     /* ================= MODAL SUSCRIPCIÓN Y VÍDEOS ================= */
     function abrirModalSuscripcion() {
       const modal = document.getElementById("modal-suscripcion");
@@ -1804,13 +1992,14 @@
         titulo.textContent = "Aviso Legal · LEVEL PUNTO IMMO 24365 SLU";
         cuerpo.innerHTML = `
           <p>En cumplimiento de la Ley 34/2002 (LSSI-CE), se informa que <strong>level.immo</strong> y <strong>app.level-i.com</strong> son titularidad de <strong>LEVEL PUNTO IMMO 24365 SLU</strong>, con NIF <strong>B-26745430</strong>, domicilio en Travessera de Gràcia, 56, 3-1a, 08006 Barcelona, Agente de la Propiedad Inmobiliaria colegiado <strong>API n.º 4.173</strong> y registro <strong>AICAT 14200</strong>.</p>
+          <p>En materia de seguros, <strong>LEVEL PUNTO IMMO 24365 SLU</strong> actúa como canal de promoción y derivación hacia la <strong>Correduría de Seguros Adherida</strong> habilitada, sin que el envío de una consulta suponga contratación ni cobertura aseguradora automática.</p>
           <p>Correo de contacto: <strong>level@level.immo</strong>.</p>
         `;
       } else if (tipo === "privacidad") {
         titulo.textContent = "Política de Privacidad y Protección de Datos (RGPD)";
         cuerpo.innerHTML = `
           <p><strong>Responsable del tratamiento:</strong> LEVEL PUNTO IMMO 24365 SLU (NIF B-26745430 · level@level.immo).</p>
-          <p><strong>Finalidad:</strong> Atender tus consultas inmobiliarias, de valoración, seguros de hogar/comunitarios o suscripción audiovisual, así como habilitar el acceso confidencial a fichas y consolas de <strong>level-i</strong>.</p>
+          <p><strong>Finalidad y cesión consentida:</strong> Atender tus consultas inmobiliarias, de valoración, suscripción audiovisual o solicitudes de seguros (incluyendo la dirección del inmueble y detalles del riesgo), comunicando los datos necesarios a la <strong>Correduría de Seguros Adherida</strong> cuando solicites propuesta, presupuesto o seguimiento de seguros.</p>
           <p><strong>Derechos:</strong> Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a <strong>level@level.immo</strong>.</p>
         `;
       } else {
