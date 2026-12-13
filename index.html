@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Level.immo | Consultoría Patrimonial, Inmobiliaria y Canal Tecnológico</title>
+  <title>Level.immo | Consultoría Patrimonial, Obra Nueva VR/Renders e Inmobiliaria</title>
+  <meta name="description" content="Level.immo (LEVEL PUNTO IMMO 24365 SLU · API 4173 · AICAT 14200). Comercialización y marketing de obra nueva con reportajes VR, renders, seguimiento en tiempo real y Proyecto Ejecutivo de Campaña, propiedades, consultoría técnica, valoraciones y seguros." />
+  <link rel="canonical" href="https://level.immo/" />
   <style>
     :root {
       --bg-base: #070b14;
@@ -175,12 +177,6 @@
       margin-bottom: 18px;
     }
 
-    .pill-tag.gold {
-      color: var(--gold);
-      background: var(--gold-soft);
-      border-color: rgba(212, 175, 55, 0.45);
-    }
-
     .intro-title {
       font-size: clamp(2rem, 4.6vw, 3.3rem);
       font-weight: 900;
@@ -194,7 +190,7 @@
     .intro-subtitle {
       font-size: clamp(1rem, 2vw, 1.18rem);
       color: #e2e8f0;
-      max-width: 700px;
+      max-width: 720px;
       margin: 0 auto 28px;
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
     }
@@ -265,14 +261,14 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
     .nav-links a {
       color: var(--text-muted);
       text-decoration: none;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 600;
       transition: color 0.2s;
     }
@@ -355,33 +351,33 @@
     /* ================= SECCIONES ================= */
     .hero {
       position: relative;
-      padding: 80px 0 68px;
+      padding: 64px 0 56px;
       border-bottom: 1px solid var(--border);
       background: radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.14), transparent 42%),
                   linear-gradient(180deg, #070b14 0%, #0b1222 100%);
     }
 
     .hero h1 {
-      font-size: clamp(2.1rem, 4.4vw, 3.25rem);
+      font-size: clamp(2.05rem, 4.3vw, 3.15rem);
       font-weight: 900;
       line-height: 1.14;
       letter-spacing: -0.02em;
       max-width: 880px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .hero p.lead {
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       color: var(--text-muted);
       max-width: 760px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     .hero-cta {
       display: flex;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 34px;
+      margin-bottom: 26px;
     }
 
     .hero-badges {
@@ -401,7 +397,7 @@
     }
 
     section.band {
-      padding: 72px 0;
+      padding: 68px 0;
       border-bottom: 1px solid var(--border);
     }
 
@@ -410,12 +406,12 @@
     }
 
     .section-head {
-      max-width: 800px;
-      margin-bottom: 38px;
+      max-width: 840px;
+      margin-bottom: 34px;
     }
 
     .section-head h2 {
-      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      font-size: clamp(1.65rem, 3vw, 2.2rem);
       font-weight: 800;
       letter-spacing: -0.015em;
       margin-bottom: 10px;
@@ -445,6 +441,103 @@
       .nav-links {
         display: none;
       }
+    }
+
+    /* ================= VÍDEOS PROMOCIONALES + CAPTAR VENDEDORES ================= */
+    .promo-seller-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .promo-seller-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .promo-videos-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .seller-hook-card {
+      background: linear-gradient(155deg, rgba(212, 175, 55, 0.16), rgba(19, 28, 49, 0.98));
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      border-left: 4px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .envy-hook-strip {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px dashed rgba(16, 185, 129, 0.55);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.84rem;
+      color: #ecfdf5;
+      line-height: 1.45;
+    }
+
+    .seller-steps {
+      display: grid;
+      gap: 8px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 0.86rem;
+      color: #cbd5e1;
+    }
+
+    .fee-banner {
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      color: #ecfdf5;
+    }
+
+    /* ================= OBRA NUEVA, VR, RENDERS Y PROYECTO EJECUTIVO ================= */
+    .obra-nueva-banner {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(16, 185, 129, 0.10), rgba(19, 28, 49, 0.98));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (max-width: 880px) {
+      .obra-nueva-banner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sector-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .sector-chip {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--bg-input);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #e0f2fe;
     }
 
     .card {
@@ -544,6 +637,19 @@
       letter-spacing: 0.04em;
     }
 
+    .asset-price-badge {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(7, 11, 20, 0.9);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.82rem;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
     .asset-body {
       padding: 22px;
       display: flex;
@@ -570,7 +676,7 @@
       color: #cbd5e1;
     }
 
-    /* ================= ESPACIO DE SEGUROS + AVISO LEGAL PREVIO ================= */
+    /* ================= ESPACIO DE SEGUROS + ACCESO A VALORACIONES ================= */
     .insurance-layout {
       display: grid;
       grid-template-columns: 0.95fr 1.05fr;
@@ -585,26 +691,78 @@
       }
     }
 
-    .insurance-legal-box {
-      background: rgba(16, 185, 129, 0.06);
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      border-left: 4px solid var(--emerald);
+    .valuation-promo-box {
+      background: linear-gradient(155deg, rgba(212, 175, 55, 0.14), rgba(19, 28, 49, 0.98));
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      border-left: 4px solid var(--gold);
       border-radius: var(--radius);
-      padding: 22px;
+      padding: 26px;
       display: grid;
-      gap: 12px;
+      gap: 14px;
     }
 
-    .insurance-legal-box h4 {
-      color: #6ee7b7;
-      font-size: 1rem;
-      font-weight: 800;
+    .valuation-promo-box h3 {
+      color: #ffffff;
+      font-size: 1.35rem;
+      font-weight: 850;
+      line-height: 1.25;
     }
 
-    .insurance-legal-box p {
-      font-size: 0.88rem;
+    .valuation-promo-box p {
+      font-size: 0.92rem;
       color: #cbd5e1;
       line-height: 1.55;
+    }
+
+    .valuation-pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 4px 0;
+    }
+
+    @media (max-width: 480px) {
+      .valuation-pricing-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .val-tier {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .val-tier.featured {
+      border-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .val-tier-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--emerald);
+      margin-bottom: 4px;
+    }
+
+    .val-tier.second .val-tier-tag {
+      color: var(--gold);
+    }
+
+    .val-tier-price {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .val-tier-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
     }
 
     /* ================= BANNER SUSCRIPCIÓN Y VIDEOTECA ================= */
@@ -1039,9 +1197,9 @@
 
     <div class="intro-layer intro-center">
       <div class="pill-tag">API N.º 4.173 · AICAT 14200 · CANAL TECNOLÓGICO</div>
-      <h1 class="intro-title">Consultoría patrimonial, operaciones inmobiliarias y asesoría en tiempo real</h1>
+      <h1 class="intro-title">Consultoría patrimonial, obra nueva VR/renders y comercialización en tiempo real</h1>
       <p class="intro-subtitle">
-        Discretos pero efectivos: selección cuidada de activos, valoraciones oficiales, seguros de hogar y comunidades, y ecosistema digital conectado con <strong>level-i</strong>.
+        Reportajes VR, renders, marketing de ventas para promociones de obra nueva en cualquier sector y zona, seguimiento en tiempo real y Proyecto Ejecutivo de Campaña conectado con <strong>level-i</strong>.
       </p>
       <div class="intro-actions">
         <button type="button" class="btn btn-gold" onclick="entrarConFadeOut()">
@@ -1057,7 +1215,7 @@
     </div>
 
     <div class="intro-layer intro-footer">
-      <span>LEVEL PUNTO IMMO 24365 SLU · NIF B-26745430 · API 4173 · AICAT 14200</span>
+      <span translate="no">LEVEL PUNTO IMMO 24365 SLU · NIF B-26745430 · API 4173 · AICAT 14200</span>
       <div class="legal-inline-links">
         <button type="button" class="link-plain" onclick="abrirModalLegal('aviso')">Aviso Legal</button>
         <button type="button" class="link-plain" onclick="abrirModalLegal('privacidad')">Privacidad y RGPD</button>
@@ -1074,26 +1232,27 @@
       </a>
 
       <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#promociones-vendedores">Vídeos y Vendedores</a>
+        <a href="#obra-nueva">Obra Nueva · VR y Renders</a>
         <a href="#activos-destacados">Propiedades</a>
-        <a href="#consultoria">Consultoría y Valoraciones</a>
-        <a href="#seguros">Seguros</a>
-        <a href="#profesionales">Profesionales</a>
+        <a href="https://app.level-i.com/consultoria/" target="_blank" rel="noopener noreferrer">Consultoría Técnica ↗</a>
+        <a href="#seguros">Seguros y Valoraciones</a>
         <a href="#contacto">Contacto</a>
       </nav>
 
       <div class="header-actions">
+        <a href="#captar-vendedor" class="btn btn-gold btn-sm">
+          🏷️ Publicar Propiedad
+        </a>
         <button type="button" class="btn btn-ghost btn-sm" onclick="verIntroDeNuevo()">
           ▶ Intro
         </button>
         <button type="button" class="btn btn-blue btn-sm" onclick="abrirModalSuscripcion()">
-          🔔 Suscribirse · Vídeos
+          🔔 Vídeos
         </button>
         <button type="button" class="btn btn-emerald btn-sm" onclick="abrirElenaIA()">
           💬 Elena IA
         </button>
-        <a href="https://app.level-i.com" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">
-          APP Level-i ↗
-        </a>
       </div>
     </div>
   </header>
@@ -1103,46 +1262,323 @@
     <section class="hero">
       <div class="container">
         <div class="pill-tag">API N.º 4.173 · AICAT 14200 · DISCRETOS PERO EFECTIVOS</div>
-        <h1>Consultoría patrimonial, operaciones inmobiliarias y servicios integrales a medida</h1>
+        <h1>Consultoría patrimonial, comercialización de obra nueva VR/renders y servicios inmobiliarios a medida</h1>
         <p class="lead">
-          No buscamos volumen masivo: seleccionamos y auditamos cada operación con rigor registral, criterio técnico, valoraciones oficiales y cobertura aseguradora conectada con <strong>level-i</strong>.
+          Impulsamos promociones de obra nueva en cualquier sector y zona geográfica con reportajes VR, renders, seguimiento en tiempo real y Proyecto Ejecutivo de Campaña, junto a compraventa, consultoría técnica y catastral, valoraciones, seguros y aplicaciones conectadas con <strong>level-i</strong>.
         </p>
         <div class="hero-cta">
-          <button type="button" class="btn btn-gold" onclick="abrirElenaIA('Comprar o vender inmueble (Mercado Real / Demanda Activa)')">
-            Solicitar asesoramiento con Elena IA
-          </button>
-          <a href="#activos-destacados" class="btn btn-ghost">Ver fichas de propiedades</a>
-          <a href="#seguros" class="btn btn-emerald">Seguros Hogar y Comunidades</a>
-          <button type="button" class="btn btn-blue" onclick="abrirModalSuscripcion()">
-            🎬 Suscribirse y ver vídeos promocionales
+          <a href="#captar-vendedor" class="btn btn-gold">
+            🔥 Que no se te adelanten · Publica tu Propiedad →
+          </a>
+          <a href="#obra-nueva" class="btn btn-blue">
+            🥽 Obra Nueva · VR, Renders y Campañas
+          </a>
+          <a href="https://app.level-i.com/consultoria/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+            📐 Consultoría y Valoración en el Acto ↗
+          </a>
+          <button type="button" class="btn btn-emerald" onclick="abrirElenaIA('Comprar o vender inmueble (Mercado Real / Demanda Activa)')">
+            Hablar con Elena IA Advisor
           </button>
         </div>
         <div class="hero-badges">
           <span class="hero-badge">Agente de la Propiedad Inmobiliaria (API)</span>
           <span class="hero-badge">AICAT Habilitado</span>
-          <span class="hero-badge">Valoraciones y Peritaciones</span>
-          <span class="hero-badge">Seguros de Hogar y Comunidades</span>
+          <span class="hero-badge">Reportajes VR y Renders Obra Nueva</span>
+          <span class="hero-badge">Seguimiento en Tiempo Real y Proyecto Ejecutivo</span>
         </div>
       </div>
     </section>
 
-    <!-- ESCAPARATE DE PROPIEDADES Y FICHAS REALES -->
-    <section id="activos-destacados" class="band">
+    <!-- BLOQUE SUPERIOR: VÍDEOS PROMOCIONALES + CAPTAR NUEVOS VENDEDORES -->
+    <section id="promociones-vendedores" class="band band-alt">
+      <div class="container">
+        <div class="promo-seller-grid">
+          <!-- VÍDEOS PROMOCIONALES ARRIBA (INCLUYE LA RÀPITA FICHA CIEGA 72K) -->
+          <div class="promo-videos-panel">
+            <div class="pill-tag" style="margin-bottom: 10px;">🎬 VÍDEOS PROMOCIONALES DESTACADOS</div>
+            <h2 style="font-size: 1.55rem; font-weight: 850; margin-bottom: 6px;">Así Presentamos y Movemos Nuestros Activos</h2>
+            <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 14px;">
+              Reproduce nuestras piezas promocionales de activos reales, fichas ciegas, suelo urbano y consultoría técnica.
+            </p>
+
+            <div class="video-grid" style="margin-top: 0;">
+              <div class="video-item" style="border-color: rgba(16, 185, 129, 0.45);">
+                <video controls muted playsinline preload="metadata">
+                  <source src="https://app.level-i.com/la-rapita/ficha-ciega/ofertafichaciega.mp4#t=0.5" type="video/mp4" />
+                  <source src="https://level-i.github.io/la-rapita/ficha-ciega/ofertafichaciega.mp4#t=0.5" type="video/mp4" />
+                </video>
+                <strong style="font-size:0.86rem;">🔒 La Ràpita · Local + Vivienda (72.000 €)</strong>
+                <span style="font-size:0.76rem; color:var(--text-muted);">Ficha Ciega · Negocio a pie de calle + vivienda reformada.</span>
+                <a href="https://app.level-i.com/la-rapita/ficha-ciega" target="_blank" rel="noopener noreferrer" class="card-link" style="font-size:0.78rem;">Abrir Ficha Ciega ↗</a>
+              </div>
+
+              <div class="video-item">
+                <video controls muted playsinline preload="metadata">
+                  <source src="https://app.level-i.com/les-cases-4.mp4#t=0.5" type="video/mp4" />
+                </video>
+                <strong style="font-size:0.86rem;">Les Cases d'Alcanar · Av. del Marjal</strong>
+                <span style="font-size:0.76rem; color:var(--text-muted);">Suelo urbano Clave 17 a1 y entorno de costa.</span>
+                <a href="https://app.level-i.com/lescases" target="_blank" rel="noopener noreferrer" class="card-link" style="font-size:0.78rem;">Abrir Dossier Suelo ↗</a>
+              </div>
+
+              <div class="video-item">
+                <video controls muted playsinline preload="metadata">
+                  <source src="https://level-i.github.io/barcelona/ciutat-vella/activo-angels/video-intro-bcn.mp4#t=0.5" type="video/mp4" />
+                </video>
+                <strong style="font-size:0.86rem;">Barcelona · Ciutat Vella (Eje Àngels)</strong>
+                <span style="font-size:0.76rem; color:var(--text-muted);">Activo patrimonial y auditoría técnica.</span>
+                <a href="https://app.level-i.com/barcelona/ciutat-vella/activo-angels" target="_blank" rel="noopener noreferrer" class="card-link" style="font-size:0.78rem;">Abrir Ficha Barcelona ↗</a>
+              </div>
+
+              <div class="video-item">
+                <video controls muted playsinline preload="metadata">
+                  <source src="https://level-i.github.io/consultoria/consultoria.mp4#t=0.5" type="video/mp4" />
+                </video>
+                <strong style="font-size:0.86rem;">Consultoría Técnica y Valoraciones</strong>
+                <span style="font-size:0.76rem; color:var(--text-muted);">Catastro, división horizontal y valoración en el acto.</span>
+                <a href="https://app.level-i.com/consultoria/" target="_blank" rel="noopener noreferrer" class="card-link" style="font-size:0.78rem;">Abrir Consultoría ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- CAPTAR NUEVOS VENDEDORES: "PUBLIQUE AHORA LA VENTA DE SU PROPIEDAD" + CTA CON GANCHO -->
+          <div id="captar-vendedor" class="seller-hook-card">
+            <div class="pill-tag" style="margin-bottom: 0;">PROPIETARIOS · CAPTACIÓN DIRECTA</div>
+            <h2 style="font-size: 1.55rem; font-weight: 900; line-height: 1.2;">
+              Publique ahora la venta de su Propiedad
+            </h2>
+            <div class="envy-hook-strip">
+              👀 <strong>Mientras otros siguen mirando escaparates, tu propiedad puede estar cerrando visitas cualificadas.</strong> No dejes que los de siempre se te adelanten: pon tu inmueble en movimiento con vídeo, ficha profesional y difusión activa.
+            </div>
+            <p style="font-size: 0.92rem; color: #cbd5e1;">
+              Empezamos por una <strong>valoración preliminar</strong>, te enviamos el <strong>informe</strong> y publicamos al <strong>precio que nos indiques más nuestros honorarios</strong>, con cálculo transparente del PVP.
+            </p>
+
+            <div class="seller-steps">
+              <div><strong>1. Valoración preliminar + informe:</strong> revisamos los datos de tu inmueble y te remitimos un informe preliminar.</div>
+              <div><strong>2. Precio deseado + honorarios:</strong> partimos del precio que nos digas y aplicamos honorarios desde <strong>6.000 € + IVA</strong> (mínimo) o <strong>3 % a partir de 200.000 €</strong>.</div>
+              <div><strong>3. Publicación coordinada:</strong> fijado el PVP con honorarios, preparamos y publicamos la propiedad.</div>
+            </div>
+
+            <div class="fee-banner">
+              <strong>Honorarios claros:</strong> mínimo de <strong>6.000 € + IVA</strong>; a partir de operaciones de <strong>200.000 €</strong>, el <strong>3 %</strong> (PVP calculado con honorarios).
+            </div>
+
+            <form id="vendedor-captacion-form" onsubmit="enviarPropiedadVendedor(event)" style="display:grid; gap:10px;">
+              <div class="grid-2" style="gap:10px;">
+                <div class="field">
+                  <label for="v-nombre">Tu nombre *</label>
+                  <input type="text" id="v-nombre" required placeholder="Nombre y apellidos" />
+                </div>
+                <div class="field">
+                  <label for="v-tel">Teléfono / WhatsApp *</label>
+                  <input type="tel" id="v-tel" required placeholder="+34 600 000 000" />
+                </div>
+              </div>
+
+              <div class="grid-2" style="gap:10px;">
+                <div class="field">
+                  <label for="v-email">Correo electrónico *</label>
+                  <input type="email" id="v-email" required placeholder="tu@correo.com" />
+                </div>
+                <div class="field">
+                  <label for="v-precio">Precio deseado para ti (€) *</label>
+                  <input type="number" id="v-precio" min="10000" step="500" required placeholder="Ej. 240000" oninput="actualizarVistaHonorarios()" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="v-inmueble">Ubicación y tipo de propiedad *</label>
+                <input type="text" id="v-inmueble" required placeholder="Ej. Piso 3 hab. en Vinaròs / Casa en Les Cases d'Alcanar" />
+              </div>
+
+              <div id="v-calculo-previo" style="font-size:0.82rem; color:#fcd34d; background:rgba(0,0,0,0.25); padding:8px 12px; border-radius:8px; border:1px solid rgba(212,175,55,0.25);">
+                Introduce el precio deseado para ver la estimación de honorarios (mín. 6.000 € + IVA · 3 % desde 200.000 €).
+              </div>
+
+              <label class="check-line">
+                <input type="checkbox" id="v-rgpd" required />
+                <span>Acepto el <button type="button" class="link-plain" onclick="abrirModalLegal('aviso')">Aviso Legal</button> y la <button type="button" class="link-plain" onclick="abrirModalLegal('privacidad')">Política de Privacidad</button> para recibir la valoración preliminar, el informe y la propuesta de publicación.</span>
+              </label>
+
+              <button type="submit" id="btn-enviar-vendedor" class="btn btn-gold">
+                🚀 Adelántate y Publica tu Propiedad Ahora →
+              </button>
+
+              <div id="vendedor-feedback" class="form-feedback"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OBRA NUEVA: REPORTAJES VR, RENDERS, MARKETING DE VENTAS Y PROYECTO EJECUTIVO DE CAMPAÑA -->
+    <section id="obra-nueva" class="band">
+      <div class="container">
+        <div class="section-head">
+          <div class="pill-tag" style="margin-bottom: 10px;">OBRA NUEVA · CUALQUIER SECTOR Y ZONA GEOGRÁFICA</div>
+          <h2>Reportajes VR, Renders y Comercialización Integral de Promociones de Obra Nueva</h2>
+          <p>
+            Diseñamos y ejecutamos la comercialización y el marketing de ventas para promociones de obra nueva en cualquier sector y ubicación geográfica, integrando producción visual inmersiva, herramientas de seguimiento en tiempo real y el <strong>Proyecto Ejecutivo de la Campaña</strong>.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card" style="border-color: rgba(56, 189, 248, 0.35);">
+            <div>
+              <div class="card-num">01 · PRODUCCIÓN INMERSIVA</div>
+              <h3>Reportajes VR 360° y Renders Fotorrealistas</h3>
+              <p>
+                Recorridos virtuales interactivos (VR), infografías y renders arquitectónicos de exteriores, interiores y zonas comunes para vender sobre plano con máxima claridad visual y rigor comercial.
+              </p>
+            </div>
+            <button type="button" class="btn btn-blue btn-sm" onclick="abrirElenaIA('Obra Nueva: Reportajes VR, Renders y Proyecto Ejecutivo de Campaña')">
+              Solicitar dossier VR y Renders →
+            </button>
+          </article>
+
+          <article class="card" style="border-color: rgba(56, 189, 248, 0.35);">
+            <div>
+              <div class="card-num">02 · MARKETING MULTISECTOR Y MULTIZONA</div>
+              <h3>Comercialización y Ventas en Cualquier Sector y Zona</h3>
+              <p>
+                Despliegue de landings con posicionamiento SEO, captación multilingüe y red comercial presencial y telemática para promociones residenciales, terciarias, comerciales, turísticas o industriales en cualquier territorio.
+              </p>
+            </div>
+            <button type="button" class="btn btn-gold btn-sm" onclick="abrirElenaIA('Obra Nueva: Reportajes VR, Renders y Proyecto Ejecutivo de Campaña')">
+              Planificar comercialización →
+            </button>
+          </article>
+
+          <article class="card" style="border-color: rgba(56, 189, 248, 0.35);">
+            <div>
+              <div class="card-num">03 · CONTROL Y TRAZABILIDAD</div>
+              <h3>Seguimiento en Tiempo Real y Proyecto Ejecutivo de Campaña</h3>
+              <p>
+                Herramientas de seguimiento en tiempo real de leads, visitas, reservas y evolución comercial, acompañadas del <strong>Proyecto Ejecutivo de la Campaña</strong> (cronograma, hitos, canales, piezas e indicadores).
+              </p>
+            </div>
+            <button type="button" class="btn btn-emerald btn-sm" onclick="abrirElenaIA('Obra Nueva: Reportajes VR, Renders y Proyecto Ejecutivo de Campaña')">
+              Solicitar Proyecto Ejecutivo →
+            </button>
+          </article>
+        </div>
+
+        <div class="obra-nueva-banner">
+          <div>
+            <div class="pill-tag" style="margin-bottom: 10px;">COBERTURA MULTISECTORIAL · ALCANCE NACIONAL E INTERNACIONAL</div>
+            <h3 style="font-size: 1.42rem; font-weight: 850; margin-bottom: 8px;">
+              De la infografía y el recorrido VR al cierre comercial con control en tiempo real
+            </h3>
+            <p style="color: #cbd5e1; font-size: 0.94rem;">
+              Coordinamos equipos de arquitectura visual, edición gráfica, verificación, captación digital y fuerza comercial para que cada promoción cuente con su hoja de ruta documentada en el <strong>Proyecto Ejecutivo de la Campaña</strong> y paneles de seguimiento en tiempo real.
+            </p>
+            <div class="sector-chips">
+              <span class="sector-chip">Residencial Plurifamiliar y Unifamiliar</span>
+              <span class="sector-chip">Terciario y Oficinas</span>
+              <span class="sector-chip">Comercial y Retail</span>
+              <span class="sector-chip">Turístico y Costero</span>
+              <span class="sector-chip">Industrial y Logístico</span>
+              <span class="sector-chip">Cualquier Zona Geográfica</span>
+            </div>
+          </div>
+
+          <div style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px; padding: 20px; display: grid; gap: 12px;">
+            <div style="font-size: 0.8rem; font-weight: 800; color: var(--gold); text-transform: uppercase; letter-spacing: 0.05em;">
+              Entregables clave de campaña
+            </div>
+            <ul style="list-style: none; display: grid; gap: 8px; font-size: 0.86rem; color: #e2e8f0;">
+              <li>✓ Reportajes VR 360° y batería de renders comerciales</li>
+              <li>✓ Landing de promoción con SEO y atención multilingüe</li>
+              <li>✓ Proyecto Ejecutivo de la Campaña por fases e hitos</li>
+              <li>✓ Herramientas de seguimiento en tiempo real de leads y ventas</li>
+            </ul>
+            <button type="button" class="btn btn-gold" onclick="abrirElenaIA('Obra Nueva: Reportajes VR, Renders y Proyecto Ejecutivo de Campaña')">
+              Solicitar Propuesta para Promoción →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESCAPARATE DE PROPIEDADES Y FICHAS REALES (4 ACTIVOS) -->
+    <section id="activos-destacados" class="band band-alt">
       <div class="container">
         <div class="section-head">
           <div class="pill-tag" style="margin-bottom: 10px;">CÓMO TRABAJAMOS · RIGOR Y CONFIDENCIALIDAD</div>
           <h2>Fichas de Propiedades y Activos Seleccionados</h2>
           <p>
-            Trabajamos cada propiedad con dossier técnico, auditoría registral, simulación financiera y protocolo de confidencialidad. Explora ejemplos reales de nuestra forma de presentar activos:
+            Presentación estructurada, verificación documental y acceso progresivo según perfil. Explora nuestros activos destacados:
           </p>
         </div>
 
         <div class="grid-2">
-          <!-- FICHA 1: ACTIVO ÀNGELS · CIUTAT VELLA (BARCELONA) -->
+          <!-- FICHA 1: LA RÀPITA · CENTRE (LOCAL + VIVIENDA 72.000 €) -->
+          <article class="asset-card">
+            <div class="asset-media">
+              <span class="asset-tag">🔒 La Ràpita · Centre · Ficha Ciega</span>
+              <span class="asset-price-badge">72.000 €</span>
+              <img src="https://level-i.github.io/la-rapita/ficha-ciega/foto_1.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80';" alt="Ficha Ciega La Ràpita · Local Comercial + Vivienda" />
+            </div>
+            <div class="asset-body">
+              <div>
+                <h3>Local Comercial + Vivienda Anexa Reformada · La Ràpita</h3>
+                <p>
+                  Local a pie de calle para profesional independiente con vivienda anexa totalmente reformada (2 habitaciones, cocina equipada y baño con ducha). Cédula de habitabilidad vigente (43,95 m² útiles) y CEE Clase G / E.
+                </p>
+                <div class="asset-specs">
+                  <span class="asset-spec">Local + Vivienda</span>
+                  <span class="asset-spec">Cédula 43,95 m²</span>
+                  <span class="asset-spec">Simulador Hipoteca y VAN</span>
+                </div>
+              </div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap; padding-top:8px;">
+                <a href="https://app.level-i.com/la-rapita/ficha-ciega" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">
+                  Abrir Ficha Ciega ↗
+                </a>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="abrirElenaIA('Ficha Ciega / Inversión Patrimonial')">
+                  Solicitar visita
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- FICHA 2: SUELO RESIDENCIAL LES CASES D'ALCANAR -->
+          <article class="asset-card">
+            <div class="asset-media">
+              <span class="asset-tag">Les Cases d'Alcanar · Av. del Marjal</span>
+              <span class="asset-price-badge">Desde 170.000 €</span>
+              <img src="https://level-i.github.io/suelo-residencial/montsia-baix-maestrat/suelo-urbano-marjal.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80';" alt="Suelo Residencial en Les Cases d'Alcanar · Av. del Marjal" />
+            </div>
+            <div class="asset-body">
+              <div>
+                <h3>Suelo Residencial · Av. del Marjal (Les Cases d'Alcanar)</h3>
+                <p>
+                  Suelo urbano consolidado (Clave 17 a1) a 300 m del mar. Parcelas de 460 m² (170.000 €) o finca completa de 920 m² (340.000 €) con simulador de división y cómputo orientativo.
+                </p>
+                <div class="asset-specs">
+                  <span class="asset-spec">460 m² / 920 m²</span>
+                  <span class="asset-spec">Clave 17 a1</span>
+                  <span class="asset-spec">Simulador Online</span>
+                </div>
+              </div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap; padding-top:8px;">
+                <a href="https://app.level-i.com/lescases" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">
+                  Abrir Les Cases ↗
+                </a>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="abrirElenaIA('Comprar o vender inmueble (Mercado Real / Demanda Activa)')">
+                  Consultar
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- FICHA 3: ACTIVO ÀNGELS · CIUTAT VELLA (BARCELONA) -->
           <article class="asset-card">
             <div class="asset-media">
               <span class="asset-tag">Barcelona · Ciutat Vella · Ficha Ciega</span>
-              <img src="https://level-i.github.io/barcelona/ciutat-vella/activo-angels/principal.jpg" alt="Activo Àngels · Ciutat Vella Barcelona" />
+              <span class="asset-price-badge">780.000 €</span>
+              <img src="https://level-i.github.io/barcelona/ciutat-vella/activo-angels/principal.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80';" alt="Activo Àngels · Ciutat Vella Barcelona" />
             </div>
             <div class="asset-body">
               <div>
@@ -1153,24 +1589,25 @@
                 <div class="asset-specs">
                   <span class="asset-spec">577 m² operativos</span>
                   <span class="asset-spec">ITE Auditada</span>
-                  <span class="asset-spec">Simulador ROI en vivo</span>
+                  <span class="asset-spec">Simulador ROI</span>
                 </div>
               </div>
               <div style="display:flex; gap:10px; flex-wrap:wrap; padding-top:8px;">
                 <a href="https://app.level-i.com/barcelona/ciutat-vella/activo-angels" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">
-                  Abrir Ficha Completa ↗
+                  Abrir Ficha ↗
                 </a>
                 <button type="button" class="btn btn-ghost btn-sm" onclick="abrirElenaIA('Ficha Ciega / Inversión Patrimonial')">
-                  Solicitar dossier con Elena IA
+                  Dossier
                 </button>
               </div>
             </div>
           </article>
 
-          <!-- FICHA 2: FINCA LES MALLADES · ALCANAR -->
+          <!-- FICHA 4: FINCA LES MALLADES · ALCANAR -->
           <article class="asset-card">
             <div class="asset-media">
               <span class="asset-tag">Alcanar · Les Mallades · Activo Singular</span>
+              <span class="asset-price-badge">A consultar</span>
               <img src="https://level-i.github.io/alcanar/les-mallades/principal.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80';" alt="Finca Les Mallades · Alcanar" />
             </div>
             <div class="asset-body">
@@ -1186,12 +1623,12 @@
                 </div>
               </div>
               <div style="display:flex; gap:10px; flex-wrap:wrap; padding-top:8px;">
-                <a href="https://app.level-i.com/alcanar/les-mallades" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">
-                  Abrir Ficha Les Mallades ↗
+                <a href="https://app.level-i.com/lesmallades" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">
+                  Abrir Les Mallades ↗
                 </a>
-                <a href="https://app.level-i.com/mercado-real" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
-                  Explorar Mercado Real ↗
-                </a>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="abrirElenaIA('Comprar o vender inmueble (Mercado Real / Demanda Activa)')">
+                  Consultar
+                </button>
               </div>
             </div>
           </article>
@@ -1225,130 +1662,180 @@
       </div>
     </section>
 
-    <!-- CONSULTORÍA Y VALORACIONES -->
-    <section id="consultoria" class="band band-alt">
+    <!-- CONSULTORÍA TÉCNICA Y CATASTRAL, VALORACIONES Y APPS DE ALQUILERES Y COMUNIDADES -->
+    <section id="consultoria" class="band">
       <div class="container">
         <div class="section-head">
-          <h2>Consultoría, Valoraciones y Operaciones a Medida</h2>
-          <p>Soluciones estructuradas para cada fase del ciclo inmobiliario, fiscal y patrimonial, conectadas directamente con nuestras consolas especializadas.</p>
+          <h2>Consultoría Técnica y Catastral, App de Alquileres y App de Comunidades</h2>
+          <p>Soluciones estructuradas para división horizontal, rectificación de catastro, gestión de alquileres y administración de comunidades de propietarios.</p>
         </div>
 
-        <div class="grid-3">
-          <article class="card">
+        <div class="grid-2" style="margin-bottom: 22px;">
+          <article class="card" style="border-color: var(--border-strong);">
             <div>
-              <div class="card-num">01 · VALORACIONES</div>
-              <h3>Valoraciones Inmobiliarias y Dossier de Mercado</h3>
-              <p>Informes ejecutivos de valoración en venta y alquiler (€/m²), cruce con Valor de Referencia oficial y certificación catastral para propietarios, herencias y sociedades.</p>
+              <div class="card-num">APP DE ALQUILERES · LEVEL-I</div>
+              <h3>App de Alquileres y Seguimiento de Arrendamientos</h3>
+              <p>
+                Herramienta digital pensada para el control y seguimiento de contratos, rentas, vencimientos, incidencias y documentación vinculada al alquiler de inmuebles.
+              </p>
             </div>
-            <div style="display:flex; gap:12px; flex-wrap:wrap;">
-              <a href="https://app.level-i.com/consultoria" target="_blank" rel="noopener noreferrer" class="card-link">Solicitar Dossier Valoración ↗</a>
-              <a href="javascript:void(0)" onclick="abrirElenaIA('Valoración Inmobiliaria / Dossier de Mercado')" class="card-link">Pedir valoración →</a>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+              <a href="https://app.level-i.com/gestion-de-alquileres" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">
+                Abrir App de Alquileres ↗
+              </a>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="abrirElenaIA('App de Alquileres')">
+                Solicitar información
+              </button>
             </div>
           </article>
 
-          <article class="card">
+          <article class="card" style="border-color: var(--border-strong);">
             <div>
-              <div class="card-num">02 · TÉCNICA Y CATASTRO</div>
-              <h3>División Horizontal, Segregaciones y Catastro</h3>
-              <p>Proyectos de división horizontal, segregación de fincas, alteración catastral para optimización de IBI, contratos con opción a compra e inscripción registral.</p>
+              <div class="card-num">APP DE COMUNIDADES · LEVEL-I</div>
+              <h3>App de Comunidades de Propietarios</h3>
+              <p>
+                Plataforma para la organización y seguimiento de comunidades de propietarios: comunicación, avisos, incidencias, cuentas/recibos y control de edificios.
+              </p>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+              <a href="https://app.level-i.com/comunidades-de-propietarios" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">
+                Abrir App de Comunidades ↗
+              </a>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="abrirElenaIA('App de Comunidades')">
+                Solicitar información
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <div class="grid-3">
+          <article class="card" style="border-color: var(--border-strong);">
+            <div>
+              <div class="card-num">01 · CONSULTORÍA TÉCNICA Y CATASTRO</div>
+              <h3>División Horizontal, Segregaciones y Rectificación Catastral</h3>
+              <p>Simulador de costes de división horizontal y catastro, conexión directa con la Sede Electrónica del Catastro, mapa satélite y valoración en el acto.</p>
             </div>
             <div style="display:flex; gap:12px; flex-wrap:wrap;">
-              <a href="https://app.level-i.com/consultoria" target="_blank" rel="noopener noreferrer" class="card-link">Abrir Consultoría Técnica ↗</a>
+              <a href="https://app.level-i.com/consultoria/" target="_blank" rel="noopener noreferrer" class="btn btn-emerald btn-sm">Abrir Consultoría Técnica ↗</a>
               <a href="javascript:void(0)" onclick="abrirElenaIA('Consultoría Técnica, Catastro o División Horizontal')" class="card-link">Consultar caso →</a>
             </div>
           </article>
 
           <article class="card">
             <div>
-              <div class="card-num">03 · FINANCIACIÓN Y COMPRA</div>
-              <h3>Demanda Activa y Préstamo Familiar 0%</h3>
-              <p>Publica tu demanda verificada, simula préstamo familiar al 0% (Modelo 600) o hipoteca y activa nuestra red de búsqueda antes de que salgan en portales.</p>
+              <div class="card-num">02 · VALORACIONES ONLINE</div>
+              <h3>Valoración de Propiedades (1.ª Gratis · 2.ª 10 € + IVA)</h3>
+              <p>Calcula y solicita la valoración online de tu inmueble. Tu primera valoración es gratuita y a partir de la segunda tiene un coste de 10 € + IVA.</p>
+            </div>
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+              <a href="https://app.level-i.com/valoraciones" target="_blank" rel="noopener noreferrer" class="card-link">Ir a Valoraciones Online ↗</a>
+              <a href="javascript:void(0)" onclick="abrirElenaIA('Valoración Inmobiliaria / Dossier de Mercado')" class="card-link">Consultar →</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-num">03 · DEMANDA Y OPERACIONES</div>
+              <h3>Demanda Activa y Estructuración de Compra</h3>
+              <p>Registra tu demanda verificada, revisa opciones de financiación o estructuración patrimonial y activa la búsqueda con nuestro equipo y red.</p>
             </div>
             <div style="display:flex; gap:12px; flex-wrap:wrap;">
               <a href="https://app.level-i.com/demanda-activa" target="_blank" rel="noopener noreferrer" class="card-link">Demanda Activa ↗</a>
-              <a href="https://app.level-i.com/donaciones-familiares" target="_blank" rel="noopener noreferrer" class="card-link">Préstamo 0% y Compra ↗</a>
+              <a href="https://app.level-i.com/mercado-real" target="_blank" rel="noopener noreferrer" class="card-link">Mercado Real ↗</a>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ESPACIO DEDICADO DE SEGUROS (HOGAR, COMUNITARIOS Y CORREDURÍA ADHERIDA) -->
-    <section id="seguros" class="band">
+    <!-- ESPACIO DE SEGUROS DEL HOGAR Y EDIFICIOS + ACCESO A VALORACIONES ONLINE -->
+    <section id="seguros" class="band band-alt">
       <div class="container">
         <div class="section-head">
-          <div class="pill-tag" style="margin-bottom: 10px;">SEGUROS DE HOGAR Y COMUNITARIOS · CORREDURÍA ADHERIDA</div>
-          <h2>Seguros de Hogar, Comunitarios y Propuesta a Medida</h2>
+          <div class="pill-tag" style="margin-bottom: 10px;">SEGUROS DEL HOGAR Y EDIFICIOS · VALORACIÓN ONLINE</div>
+          <h2>Seguros del Hogar y Edificios y Valoración de Propiedades</h2>
           <p>
-            Gestionamos tu solicitud a través de la <strong>Correduría de Seguros Adherida</strong> a nuestro Plan de Promoción de Servicios para que recibas propuesta, presupuesto y seguimiento del expediente.
+            Solicita propuesta y presupuesto para tu vivienda o edificio, o accede directamente a nuestra herramienta de valoración online de inmuebles.
           </p>
         </div>
 
         <div class="grid-3">
           <article class="card">
             <div>
-              <div class="card-num">HOGAR Y VIVIENDA</div>
-              <h3>Seguro de Hogar (Habitual, 2.ª Residencia o Alquiler)</h3>
-              <p>Cobertura adaptada al uso real del inmueble, continente, contenido, responsabilidad civil, daños por agua y defensa jurídica.</p>
+              <div class="card-num">SEGUROS DEL HOGAR</div>
+              <h3>Seguro del Hogar (Vivienda y Alquiler)</h3>
+              <p>Cobertura adaptada al uso del inmueble, continente, contenido, responsabilidad civil, daños y asistencia.</p>
             </div>
-            <button type="button" class="btn btn-emerald btn-sm" onclick="seleccionarTipoSeguro('Seguro de Hogar')">
-              Seleccionar Seguro de Hogar
+            <button type="button" class="btn btn-emerald btn-sm" onclick="seleccionarTipoSeguro('Seguro del Hogar')">
+              Seleccionar Seguro del Hogar
             </button>
           </article>
 
           <article class="card">
             <div>
-              <div class="card-num">COMUNIDADES Y EDIFICIOS</div>
-              <h3>Seguro Multirriesgo de Comunidades y Edificios</h3>
-              <p>Análisis de coberturas para comunidades de propietarios y fincas completas, con revisión de siniestralidad, responsabilidad civil y asistencia.</p>
+              <div class="card-num">SEGUROS DE EDIFICIOS</div>
+              <h3>Seguro de Edificios y Comunidades</h3>
+              <p>Revisión de coberturas para edificios y comunidades de propietarios, responsabilidad civil, siniestros y seguimiento de póliza.</p>
             </div>
-            <button type="button" class="btn btn-emerald btn-sm" onclick="seleccionarTipoSeguro('Seguro Comunitario / Edificio')">
-              Seleccionar Seguro Comunitario
+            <button type="button" class="btn btn-emerald btn-sm" onclick="seleccionarTipoSeguro('Seguro de Edificios / Comunidad')">
+              Seleccionar Seguro de Edificios
             </button>
           </article>
 
           <article class="card">
             <div>
-              <div class="card-num">CONSOLAS DE GESTIÓN</div>
-              <h3>Comunidades de Propietarios y Alquileres</h3>
-              <p>Control de recibos, saldos vivos, incidencias, juntas y vencimientos integrado con <strong>app.level-i.com</strong>.</p>
+              <div class="card-num">VALORACIONES ONLINE</div>
+              <h3>Valora tu Propiedad al Instante</h3>
+              <p>Accede a la plataforma de valoraciones: <strong>1.ª valoración gratuita</strong> y <strong>2.ª y sucesivas por 10 € + IVA</strong>.</p>
             </div>
-            <div style="display:flex; gap:10px; flex-wrap:wrap;">
-              <a href="https://app.level-i.com/comunidades-de-propietarios" target="_blank" rel="noopener noreferrer" class="card-link">Comunidades ↗</a>
-              <a href="https://app.level-i.com/gestion-de-alquileres" target="_blank" rel="noopener noreferrer" class="card-link">Gestión Alquileres ↗</a>
-            </div>
+            <a href="https://app.level-i.com/valoraciones" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">
+              Acceder a Valoraciones ↗
+            </a>
           </article>
         </div>
 
-        <!-- AVISO LEGAL PREVIO + FORMULARIO DE DIRECCIÓN PARA PROPUESTA, PRESUPUESTO Y SEGUIMIENTO -->
         <div class="insurance-layout">
-          <div class="insurance-legal-box">
-            <div class="pill-tag" style="margin-bottom: 0;">AVISO LEGAL PREVIO · PLAN DE PROMOCIÓN DE SERVICIOS</div>
-            <h4>Cómo funciona la tramitación con la Correduría de Seguros Adherida</h4>
+          <!-- ACCESO DIRECTO A VALORACIONES (1ª GRATIS, 2ª 10 € + IVA) -->
+          <div class="valuation-promo-box">
+            <div class="pill-tag" style="margin-bottom: 0;">HERRAMIENTA DE VALORACIÓN · APP.LEVEL-I.COM/VALORACIONES</div>
+            <h3>¿Quieres saber cuánto vale una propiedad?</h3>
             <p>
-              <strong>1. Naturaleza del servicio:</strong> <strong>LEVEL PUNTO IMMO 24365 SLU</strong> (NIF B-26745430 · API n.º 4.173 · AICAT 14200) actúa como canal de promoción y derivación de servicios. La elaboración de la propuesta o presupuesto de seguro, el asesoramiento asegurador y la tramitación de la póliza son realizados por la <strong>Correduría de Seguros Adherida</strong> debidamente habilitada.
+              Accede a nuestro sistema de valoración online de inmuebles para obtener una estimación estructurada y profesional de mercado antes de comprar, vender o asegurar.
             </p>
-            <p>
-              <strong>2. Valor orientativo:</strong> La facilitación de la dirección del inmueble y los datos de la consulta permite analizar el riesgo y preparar una propuesta o presupuesto, sin que el envío suponga contratación ni cobertura aseguradora automática.
-            </p>
-            <p>
-              <strong>3. Protección de datos (RGPD) y cesión:</strong> Al enviar el formulario, autorizas expresamente la comunicación de tus datos de contacto y de la dirección/consulta del inmueble a la <strong>Correduría de Seguros Adherida</strong> para elaborar tu propuesta/presupuesto y realizar el seguimiento de tu solicitud.
-            </p>
+
+            <div class="valuation-pricing-grid">
+              <div class="val-tier featured">
+                <div class="val-tier-tag">Primera valoración</div>
+                <div class="val-tier-price">GRATIS</div>
+                <div class="val-tier-desc">Tu primera consulta de valoración sin coste.</div>
+              </div>
+              <div class="val-tier second">
+                <div class="val-tier-tag">A partir de la segunda</div>
+                <div class="val-tier-price">10 € <span style="font-size:0.85rem; font-weight:700; color:var(--text-muted);">+ IVA</span></div>
+                <div class="val-tier-desc">Por cada valoración adicional solicitada.</div>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:4px;">
+              <a href="https://app.level-i.com/valoraciones" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+                📐 Valorar Propiedad Ahora →
+              </a>
+            </div>
           </div>
 
+          <!-- FORMULARIO DE SEGUROS DEL HOGAR Y EDIFICIOS -->
           <form id="seguros-form" class="contact-form" onsubmit="enviarSolicitudSeguro(event)">
-            <h3 style="color:#ffffff; margin-bottom:2px;">Solicitar propuesta, presupuesto y seguimiento</h3>
+            <h3 style="color:#ffffff; margin-bottom:2px;">Solicitar propuesta y presupuesto de seguro</h3>
             <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:4px;">
-              Rellena primero los datos del inmueble y tu contacto tras leer el aviso legal de la izquierda.
+              Indica la dirección del inmueble y tus datos de contacto para tramitar tu consulta.
             </p>
 
             <div class="grid-2" style="gap:12px;">
               <div class="field">
                 <label for="seg-tipo">Tipo de seguro *</label>
                 <select id="seg-tipo" required>
-                  <option value="Seguro de Hogar" selected>Seguro de Hogar</option>
-                  <option value="Seguro Comunitario / Edificio">Seguro Comunitario / Edificio</option>
-                  <option value="Seguro de Alquiler / Impago">Seguro de Alquiler / Impago</option>
+                  <option value="Seguro del Hogar" selected>Seguro del Hogar</option>
+                  <option value="Seguro de Edificios / Comunidad">Seguro de Edificios / Comunidad</option>
                 </select>
               </div>
               <div class="field">
@@ -1358,7 +1845,7 @@
             </div>
 
             <div class="field">
-              <label for="seg-direccion">Dirección completa del inmueble a asegurar *</label>
+              <label for="seg-direccion">Dirección del inmueble *</label>
               <input type="text" id="seg-direccion" required placeholder="Calle, número, escalera, piso o referencia" />
             </div>
 
@@ -1379,17 +1866,17 @@
             </div>
 
             <div class="field">
-              <label for="seg-notas">Detalles para el presupuesto (m², uso, coberturas o vencimiento actual)</label>
-              <textarea id="seg-notas" rows="2" placeholder="Ej. Piso 90 m², vivienda habitual, interés en cobertura de daños por agua y RC..."></textarea>
+              <label for="seg-notas">Detalles para propuesta y presupuesto</label>
+              <textarea id="seg-notas" rows="2" placeholder="Uso, superficie aprox., coberturas deseadas o vencimiento actual..."></textarea>
             </div>
 
             <label class="check-line">
               <input type="checkbox" id="seg-aviso-ok" required />
-              <span>He leído el <strong>Aviso Legal</strong> y acepto la <button type="button" class="link-plain" onclick="abrirModalLegal('privacidad')">Política de Privacidad</button>, autorizando el envío de estos datos a la <strong>Correduría de Seguros Adherida</strong> para propuesta, presupuesto y seguimiento.</span>
+              <span>He leído el <button type="button" class="link-plain" onclick="abrirModalLegal('aviso')">Aviso Legal</button> y acepto la <button type="button" class="link-plain" onclick="abrirModalLegal('privacidad')">Política de Privacidad</button> para tramitar mi solicitud y su seguimiento.</span>
             </label>
 
             <button type="submit" id="btn-enviar-seguro" class="btn btn-emerald">
-              Solicitar propuesta y presupuesto a la Correduría →
+              Tramitar solicitud de propuesta y presupuesto →
             </button>
 
             <div id="seguros-feedback" class="form-feedback"></div>
@@ -1398,49 +1885,77 @@
       </div>
     </section>
 
-    <!-- PANEL DE PROFESIONALES Y SUSCRIPCIÓN A VÍDEOS / SERVICIOS -->
-    <section id="profesionales" class="band band-alt">
+    <!-- RED DE COLABORADORES, PROFESIONALES Y SUSCRIPCIÓN -->
+    <section id="profesionales" class="band">
       <div class="container">
         <div class="section-head">
-          <h2>Panel de Profesionales y Canal de Suscripción</h2>
-          <p>Herramientas y canales diseñados para la colaboración ordenada con agentes, asesores, despachos y clientes suscritos.</p>
+          <div class="pill-tag" style="margin-bottom: 10px;">RED TERRITORIAL · HERRAMIENTAS Y COLABORACIÓN</div>
+          <h2>Red de Colaboradores, Especialistas y Tarjeta Fan Zone</h2>
+          <p>
+            Estructura operativa para Dirección General, Partners de Zona, Advisors de Zona, Advisors, especialistas externos (abogados, administradores de fincas, arquitectos, construcción/reforma, fotógrafos, diseñadores/editores gráficos, verificadores de imágenes) y simpatizantes de la Fan Zone, con licencia de uso territorial, estándares de respuesta y automatizaciones en el marco legal vigente.
+          </p>
         </div>
 
         <div class="grid-3">
           <article class="card">
             <div>
-              <h3>Advisors y Equipos de Zona</h3>
-              <p>Candidaturas, test de aptitud, simulador de ingresos y acceso a la red de Advisors en tu población o barrio.</p>
+              <div class="card-num">RED Y EXPANSIÓN</div>
+              <h3>Advisors, Partners y Colaboradores</h3>
+              <p>
+                Aportación de volumen de leads y herramientas configurables según actividad y territorio, con campus y talleres privados para matriculados con zona asignada y atención telemática en idiomas del Advisor.
+              </p>
             </div>
-            <a href="https://app.level-i.com/advisors" target="_blank" rel="noopener noreferrer" class="card-link">Ir a Advisors ↗</a>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <a href="https://app.level-i.com/advisors" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">
+                Ir a Advisors ↗
+              </a>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="abrirElenaIA('Unirme como Advisor / Colaborador / Chivatazo')">
+                Solicitar información
+              </button>
+            </div>
           </article>
 
           <article class="card">
             <div>
+              <div class="card-num">FAN ZONE · REFERIDOS</div>
               <h3>Chivatazo Nacional Club (CNC)</h3>
-              <p>Aporta oportunidades y contactos directos con seguimiento de referidos e incentivos según condiciones vigentes.</p>
+              <p>
+                Tarjeta digital Fan Zone para compartir referencias, registrar contactos y hacer seguimiento de colaboraciones cerradas y gratificaciones promocionales de empresa (como tarjetas regalo de 500 € sujetas a condiciones).
+              </p>
             </div>
-            <a href="javascript:void(0)" onclick="abrirElenaIA('Unirme como Advisor / Colaborador / Chivatazo')" class="card-link">Solicitar acceso Chivatazo →</a>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <a href="https://level-i.github.io/referidos/index.html" target="_blank" rel="noopener noreferrer" class="btn btn-emerald btn-sm">
+                Abrir Hub de Referidos ↗
+              </a>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="abrirElenaIA('Unirme como Advisor / Colaborador / Chivatazo')">
+                Participar
+              </button>
+            </div>
           </article>
 
           <article class="card">
             <div>
-              <h3>Despachos, Abogados y Administradores</h3>
-              <p>Acceso multi-rol con PIN de WhatsApp, expedientes trazables, informes ejecutivos y coordinación jurídica.</p>
+              <div class="card-num">ESPECIALISTAS Y VERIFICACIÓN</div>
+              <h3>Despachos, Técnicos y Verificadores</h3>
+              <p>
+                Derivación de gestiones a abogados, administradores de fincas, arquitectos, construcción y reforma, fotografía, edición gráfica y verificadores de imágenes bajo sus habilitaciones y trazabilidad de expediente.
+              </p>
             </div>
-            <a href="javascript:void(0)" onclick="abrirElenaIA('Comunidades de Propietarios o Gestión de Alquileres')" class="card-link">Solicitar alta profesional →</a>
+            <a href="https://app.level-i.com/consultoria/" target="_blank" rel="noopener noreferrer" class="btn btn-blue btn-sm">
+              Consultoría Técnica ↗
+            </a>
           </article>
         </div>
 
-        <!-- BANNER SUSCRIPCIÓN + VÍDEOS PROMOCIONALES -->
+        <!-- BANNER SUSCRIPCIÓN -->
         <div class="subscribe-banner" style="margin-top: 26px;">
           <div style="max-width: 680px;">
             <div class="pill-tag" style="margin-bottom: 8px;">
               CANAL AUDIOVISUAL Y NOVEDADES
             </div>
-            <h3 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 6px;">Suscríbete y accede a nuestros vídeos promocionales y servicios</h3>
+            <h3 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 6px;">Suscríbete para recibir novedades y ver el catálogo completo de vídeos</h3>
             <p style="color: #cbd5e1; font-size: 0.94rem;">
-              Visualiza nuestras presentaciones en vídeo sobre activos singulares, consultoría patrimonial, seguros y herramientas tecnológicas, y recibe avisos prioritarios sin correo basura.
+              Recibe avisos seleccionados sobre promociones de obra nueva, fichas ciegas, propiedades, valoraciones, seguros y aplicaciones.
             </p>
           </div>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
@@ -1451,13 +1966,13 @@
         </div>
 
         <div class="legal-note">
-          <strong>Cumplimiento normativo:</strong> Las operaciones inmobiliarias se realizan bajo colegiación API y registro AICAT. Cuando una operación requiera financiación hipotecaria, cobertura aseguradora o asesoramiento jurídico/fiscal específico, se canaliza con los profesionales o entidades habilitadas correspondientes conforme a la normativa vigente.
+          <strong>Marco operativo y normativo:</strong> Las operaciones inmobiliarias se realizan bajo colegiación API y registro AICAT. Cuando una gestión requiera actuación de entidades o profesionales habilitados, se canaliza conforme a la normativa aplicable y a las condiciones de cada colaboración.
         </div>
       </div>
     </section>
 
     <!-- CONTACTO DIRECTO -->
-    <section id="contacto" class="band">
+    <section id="contacto" class="band band-alt">
       <div class="container">
         <div class="section-head">
           <h2>Contacto directo</h2>
@@ -1468,7 +1983,7 @@
           <div class="card">
             <div>
               <h3>Datos de contacto</h3>
-              <ul class="info-list" style="margin-top: 14px;">
+              <ul class="info-list" style="margin-top: 14px;" translate="no">
                 <li><strong>Entidad:</strong> LEVEL PUNTO IMMO 24365 SLU</li>
                 <li><strong>NIF:</strong> B-26745430</li>
                 <li><strong>Acreditación:</strong> API n.º 4.173 · AICAT 14200</li>
@@ -1498,14 +2013,17 @@
               <label for="c-area">Asunto / Área de consulta *</label>
               <select id="c-area" required>
                 <option value="" selected disabled>Selecciona un asunto...</option>
+                <option value="Obra Nueva: Reportajes VR, Renders y Proyecto Ejecutivo de Campaña">Obra Nueva: Reportajes VR, Renders y Proyecto Ejecutivo de Campaña</option>
+                <option value="Publicar venta de propiedad (Valoración preliminar + informe)">Publicar venta de propiedad (Valoración preliminar + informe)</option>
+                <option value="Ficha Ciega La Ràpita · Local + Vivienda (72.000 €)">Ficha Ciega La Ràpita · Local + Vivienda (72.000 €)</option>
                 <option value="Comprar o vender inmueble (Mercado Real / Demanda Activa)">Comprar o vender inmueble (Mercado Real / Demanda Activa)</option>
                 <option value="Ficha Ciega / Inversión Patrimonial">Ficha Ciega / Inversión Patrimonial</option>
                 <option value="Valoración Inmobiliaria / Dossier de Mercado">Valoración Inmobiliaria / Dossier de Mercado</option>
-                <option value="Seguros de Hogar y Protección de Alquiler">Seguros de Hogar y Protección de Alquiler</option>
-                <option value="Seguros Comunitarios y Edificios">Seguros Comunitarios y Edificios</option>
-                <option value="Hipoteca / Financiación / Préstamo Familiar 0%">Hipoteca / Financiación / Préstamo Familiar 0%</option>
+                <option value="Seguros del Hogar">Seguros del Hogar</option>
+                <option value="Seguros de Edificios / Comunidad">Seguros de Edificios / Comunidad</option>
+                <option value="App de Alquileres">App de Alquileres</option>
+                <option value="App de Comunidades">App de Comunidades</option>
                 <option value="Consultoría Técnica, Catastro o División Horizontal">Consultoría Técnica, Catastro o División Horizontal</option>
-                <option value="Comunidades de Propietarios o Gestión de Alquileres">Comunidades de Propietarios o Gestión de Alquileres</option>
                 <option value="Unirme como Advisor / Colaborador / Chivatazo">Unirme como Advisor / Colaborador / Chivatazo</option>
                 <option value="Otra consulta">Otra consulta</option>
               </select>
@@ -1518,12 +2036,12 @@
 
             <label class="check-line">
               <input type="checkbox" id="c-privacidad" required />
-              <span>He leído y acepto la <button type="button" class="link-plain" onclick="abrirModalLegal('privacidad')">política de privacidad</button> y el tratamiento de mis datos para atender esta consulta conforme al RGPD.</span>
+              <span>He leído y acepto el <button type="button" class="link-plain" onclick="abrirModalLegal('aviso')">Aviso Legal</button> y la <button type="button" class="link-plain" onclick="abrirModalLegal('privacidad')">política de privacidad</button> para atender esta consulta conforme al RGPD.</span>
             </label>
 
             <label class="check-line">
               <input type="checkbox" id="c-cesion" />
-              <span>Autorizo, cuando el asunto lo requiera, compartir los datos necesarios con el profesional o entidad vinculada a mi solicitud.</span>
+              <span>Autorizo, cuando corresponda por la materia o el territorio, comunicar los datos necesarios al colaborador o entidad habilitada vinculada a mi solicitud.</span>
             </label>
 
             <button type="submit" id="btn-enviar-contacto" class="btn btn-gold">
@@ -1547,18 +2065,23 @@
               <span class="l-letter">L</span><span class="brand-dot"></span><span class="logo-text">Level.immo</span>
             </a>
           </div>
-          <p>LEVEL PUNTO IMMO 24365 SLU · NIF B-26745430 · API n.º 4.173 · AICAT 14200.</p>
+          <p translate="no">LEVEL PUNTO IMMO 24365 SLU · NIF B-26745430 · API n.º 4.173 · AICAT 14200.</p>
           <p style="margin-top: 6px;">Contacto: <a href="mailto:level@level.immo">level@level.immo</a></p>
         </div>
 
         <div class="footer-col">
-          <h4>Fichas y Servicios</h4>
+          <h4>Propiedades, Obra Nueva y Apps</h4>
           <ul>
+            <li><a href="#obra-nueva">Obra Nueva · VR, Renders y Campañas</a></li>
+            <li><a href="#captar-vendedor">Publicar venta de su Propiedad</a></li>
+            <li><a href="https://app.level-i.com/la-rapita/ficha-ciega" target="_blank" rel="noopener noreferrer">Ficha Ciega La Ràpita · 72.000 € ↗</a></li>
+            <li><a href="https://app.level-i.com/lescases" target="_blank" rel="noopener noreferrer">Les Cases d'Alcanar · Av. del Marjal ↗</a></li>
+            <li><a href="https://app.level-i.com/lesmallades" target="_blank" rel="noopener noreferrer">Les Mallades · Alcanar ↗</a></li>
             <li><a href="https://app.level-i.com/barcelona/ciutat-vella/activo-angels" target="_blank" rel="noopener noreferrer">Activo Àngels · Barcelona ↗</a></li>
-            <li><a href="https://app.level-i.com/alcanar/les-mallades" target="_blank" rel="noopener noreferrer">Les Mallades · Alcanar ↗</a></li>
-            <li><a href="#consultoria">Valoraciones y Consultoría</a></li>
-            <li><a href="#seguros">Seguros de Hogar y Comunidades</a></li>
-            <li><a href="javascript:void(0)" onclick="abrirModalSuscripcion()">Suscripción y Vídeos Promocionales</a></li>
+            <li><a href="https://app.level-i.com/consultoria/" target="_blank" rel="noopener noreferrer">Consultoría Técnica y Catastro ↗</a></li>
+            <li><a href="https://app.level-i.com/valoraciones" target="_blank" rel="noopener noreferrer">Valoraciones Online (1.ª Gratis) ↗</a></li>
+            <li><a href="https://app.level-i.com/gestion-de-alquileres" target="_blank" rel="noopener noreferrer">App de Alquileres ↗</a></li>
+            <li><a href="https://app.level-i.com/comunidades-de-propietarios" target="_blank" rel="noopener noreferrer">App de Comunidades ↗</a></li>
           </ul>
         </div>
 
@@ -1568,13 +2091,14 @@
             <li><a href="javascript:void(0)" onclick="abrirModalLegal('aviso')">Aviso Legal</a></li>
             <li><a href="javascript:void(0)" onclick="abrirModalLegal('privacidad')">Política de Privacidad y RGPD</a></li>
             <li><a href="javascript:void(0)" onclick="abrirModalLegal('cookies')">Política de Cookies e IA</a></li>
+            <li><a href="javascript:void(0)" onclick="abrirModalSuscripcion()">Suscripción y Vídeos Promocionales</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>© <span id="anio-actual">2026</span> LEVEL PUNTO IMMO 24365 SLU. Todos los derechos reservados.</span>
-        <span>level.immo · app.level-i.com</span>
+        <span translate="no">© <span id="anio-actual">2026</span> LEVEL PUNTO IMMO 24365 SLU. Todos los derechos reservados.</span>
+        <span translate="no">level.immo · app.level-i.com</span>
       </div>
     </div>
   </footer>
@@ -1588,7 +2112,7 @@
       </div>
 
       <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 14px;">
-        Suscríbete para recibir novedades seleccionadas sobre activos fuera de mercado, valoraciones, seguros y nuevos servicios, y reproduce nuestros vídeos corporativos:
+        Suscríbete para recibir novedades seleccionadas sobre obra nueva VR/renders, fichas ciegas, propiedades, valoraciones, seguros y aplicaciones, y reproduce nuestros vídeos:
       </p>
 
       <form id="form-suscripcion" onsubmit="enviarSuscripcion(event)" style="display:grid; gap:10px; background:var(--bg-input); padding:16px; border-radius:12px; border:1px solid var(--border);">
@@ -1611,10 +2135,14 @@
             <label for="s-interes">Interés principal</label>
             <select id="s-interes">
               <option value="Todos los servicios y vídeos">Todos los servicios y vídeos</option>
-              <option value="Inversión y Fichas Ciegas">Inversión y Fichas Ciegas</option>
+              <option value="Obra Nueva: VR, Renders y Campañas">Obra Nueva: VR, Renders y Campañas</option>
+              <option value="Publicar venta de propiedad">Publicar venta de propiedad</option>
+              <option value="Ficha Ciega La Ràpita · 72.000 €">Ficha Ciega La Ràpita · 72.000 €</option>
+              <option value="Propiedades y Suelos">Propiedades y Suelos</option>
               <option value="Valoraciones y Consultoría">Valoraciones y Consultoría</option>
-              <option value="Seguros Hogar y Comunidades">Seguros Hogar y Comunidades</option>
-              <option value="Red de Advisors / Colaboradores">Red de Advisors / Colaboradores</option>
+              <option value="Seguros Hogar y Edificios">Seguros Hogar y Edificios</option>
+              <option value="App de Alquileres y Comunidades">App de Alquileres y Comunidades</option>
+              <option value="Red de Colaboradores / Fan Zone">Red de Colaboradores / Fan Zone</option>
             </select>
           </div>
         </div>
@@ -1635,38 +2163,39 @@
         <div class="video-grid">
           <div class="video-item">
             <video controls muted playsinline preload="metadata">
-              <source src="https://level-i.github.io/videos/promoprime_.mp4" type="video/mp4" />
+              <source src="https://app.level-i.com/la-rapita/ficha-ciega/ofertafichaciega.mp4#t=0.5" type="video/mp4" />
+              <source src="https://level-i.github.io/la-rapita/ficha-ciega/ofertafichaciega.mp4#t=0.5" type="video/mp4" />
+            </video>
+            <strong style="font-size:0.88rem;">🔒 La Ràpita · Local + Vivienda (72.000 €)</strong>
+            <span style="font-size:0.78rem; color:var(--text-muted);">Ficha Ciega · Negocio + vivienda reformada.</span>
+          </div>
+          <div class="video-item">
+            <video controls muted playsinline preload="metadata">
+              <source src="https://level-i.github.io/videos/promoprime_.mp4#t=0.5" type="video/mp4" />
             </video>
             <strong style="font-size:0.88rem;">Presentación Corporativa Level.immo</strong>
-            <span style="font-size:0.78rem; color:var(--text-muted);">Ecosistema PropTech, transparencia y red nacional.</span>
+            <span style="font-size:0.78rem; color:var(--text-muted);">Ecosistema PropTech, servicios y red territorial.</span>
           </div>
           <div class="video-item">
             <video controls muted playsinline preload="metadata">
-              <source src="https://level-i.github.io/consultoria/consultoria.mp4" type="video/mp4" />
+              <source src="https://level-i.github.io/consultoria/consultoria.mp4#t=0.5" type="video/mp4" />
             </video>
             <strong style="font-size:0.88rem;">Consultoría Técnica, Valoraciones y Catastro</strong>
-            <span style="font-size:0.78rem; color:var(--text-muted);">División horizontal, segregaciones y estudios patrimoniales.</span>
+            <span style="font-size:0.78rem; color:var(--text-muted);">División horizontal, segregaciones y valoración en el acto.</span>
           </div>
           <div class="video-item">
             <video controls muted playsinline preload="metadata">
-              <source src="https://level-i.github.io/barcelona/ciutat-vella/activo-angels/video-intro-bcn.mp4" type="video/mp4" />
+              <source src="https://app.level-i.com/les-cases-4.mp4#t=0.5" type="video/mp4" />
             </video>
-            <strong style="font-size:0.88rem;">Barcelona · Ciutat Vella (Activo Àngels)</strong>
-            <span style="font-size:0.78rem; color:var(--text-muted);">Ejemplo de presentación patrimonial y auditoría técnica.</span>
-          </div>
-          <div class="video-item">
-            <video controls muted playsinline preload="metadata">
-              <source src="https://level-i.github.io/barcelona/ciutat-vella/activo-angels/joaquin%20costa-angels.mp4" type="video/mp4" />
-            </video>
-            <strong style="font-size:0.88rem;">Recorrido Interior · Activo Àngels</strong>
-            <span style="font-size:0.78rem; color:var(--text-muted);">Visita en vídeo a los 3 niveles y patio interior.</span>
+            <strong style="font-size:0.88rem;">Les Cases d'Alcanar · Av. del Marjal</strong>
+            <span style="font-size:0.78rem; color:var(--text-muted);">Suelo residencial urbano y entorno de costa.</span>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ================= MODAL LEGAL (AVISO LEGAL, PRIVACIDAD RGPD, COOKIES E IA) ================= -->
+  <!-- ================= MODAL LEGAL GENÉRICO ================= -->
   <div id="modal-legal" class="modal-backdrop" onclick="if(event.target === this) cerrarModalLegal()">
     <div class="modal-panel" style="max-width: 640px;">
       <div class="modal-head">
@@ -1677,7 +2206,7 @@
     </div>
   </div>
 
-  <!-- ================= ELENA IA ADVISOR ("LEAD AL CANTO") ================= -->
+  <!-- ================= ELENA IA ADVISOR FLOTANTE ("LEAD AL CANTO") ================= -->
   <button type="button" class="elena-fab" onclick="abrirElenaIA()">
     <span>💬</span>
     <span>Elena IA Advisor</span>
@@ -1716,6 +2245,7 @@
               <option value="+44">+44 UK</option>
               <option value="+49">+49 DE</option>
               <option value="+39">+39 IT</option>
+              <option value="+351">+351 PT</option>
               <option value="+1">+1 US</option>
             </select>
             <input type="tel" id="e-telefono" required placeholder="600 000 000" />
@@ -1731,14 +2261,17 @@
           <label for="e-asunto">Asunto *</label>
           <select id="e-asunto" required>
             <option value="" selected disabled>Elige el asunto...</option>
+            <option value="Obra Nueva: Reportajes VR, Renders y Proyecto Ejecutivo de Campaña">Obra Nueva: Reportajes VR, Renders y Proyecto Ejecutivo de Campaña</option>
+            <option value="Publicar venta de propiedad (Valoración preliminar + informe)">Publicar venta de propiedad (Valoración preliminar + informe)</option>
+            <option value="Ficha Ciega La Ràpita · Local + Vivienda (72.000 €)">Ficha Ciega La Ràpita · Local + Vivienda (72.000 €)</option>
             <option value="Comprar o vender inmueble (Mercado Real / Demanda Activa)">Comprar o vender inmueble (Mercado Real / Demanda Activa)</option>
             <option value="Ficha Ciega / Inversión Patrimonial">Ficha Ciega / Inversión Patrimonial</option>
             <option value="Valoración Inmobiliaria / Dossier de Mercado">Valoración Inmobiliaria / Dossier de Mercado</option>
-            <option value="Seguros de Hogar y Protección de Alquiler">Seguros de Hogar y Protección de Alquiler</option>
-            <option value="Seguros Comunitarios y Edificios">Seguros Comunitarios y Edificios</option>
-            <option value="Hipoteca / Financiación / Préstamo Familiar 0%">Hipoteca / Financiación / Préstamo Familiar 0%</option>
+            <option value="Seguros del Hogar">Seguros del Hogar</option>
+            <option value="Seguros de Edificios / Comunidad">Seguros de Edificios / Comunidad</option>
+            <option value="App de Alquileres">App de Alquileres</option>
+            <option value="App de Comunidades">App de Comunidades</option>
             <option value="Consultoría Técnica, Catastro o División Horizontal">Consultoría Técnica, Catastro o División Horizontal</option>
-            <option value="Comunidades de Propietarios o Gestión de Alquileres">Comunidades de Propietarios o Gestión de Alquileres</option>
             <option value="Unirme como Advisor / Colaborador / Chivatazo">Unirme como Advisor / Colaborador / Chivatazo</option>
             <option value="Otra consulta">Otra consulta</option>
           </select>
@@ -1836,7 +2369,95 @@
       }
     });
 
-    /* ================= SEGUROS (CORREDURÍA ADHERIDA) ================= */
+    /* ================= CAPTACIÓN DE VENDEDORES (PRECIO + HONORARIOS) ================= */
+    function calcularHonorariosBase(precioDeseado) {
+      const p = Number(precioDeseado) || 0;
+      if (p <= 0) return 0;
+      if (p >= 200000) return Math.round(p * 0.03);
+      return 6000;
+    }
+
+    function actualizarVistaHonorarios() {
+      const box = document.getElementById("v-calculo-previo");
+      const precio = Number(document.getElementById("v-precio").value) || 0;
+      if (!box) return;
+      if (precio < 10000) {
+        box.textContent = "Introduce el precio deseado para ver la estimación de honorarios (mín. 6.000 € + IVA · 3 % desde 200.000 €).";
+        return;
+      }
+      const honorarios = calcularHonorariosBase(precio);
+      const tramo = precio >= 200000 ? "3 % (desde 200.000 €)" : "Mínimo 6.000 € + IVA";
+      const pvpEstimado = precio + honorarios;
+      box.innerHTML = `Precio deseado: <strong>${precio.toLocaleString("es-ES")} €</strong> · Honorarios (${tramo}): <strong>${honorarios.toLocaleString("es-ES")} € + IVA</strong> · PVP orientativo: <strong>${pvpEstimado.toLocaleString("es-ES")} €</strong> (sujeto a informe y cálculo final).`;
+    }
+
+    async function enviarPropiedadVendedor(event) {
+      event.preventDefault();
+      const nombre = document.getElementById("v-nombre").value.trim();
+      const telefono = document.getElementById("v-tel").value.trim();
+      const email = document.getElementById("v-email").value.trim();
+      const precioDeseado = Number(document.getElementById("v-precio").value) || 0;
+      const inmueble = document.getElementById("v-inmueble").value.trim();
+      const rgpd = document.getElementById("v-rgpd").checked;
+      const fb = document.getElementById("vendedor-feedback");
+      const btn = document.getElementById("btn-enviar-vendedor");
+
+      fb.className = "form-feedback";
+      fb.style.display = "none";
+
+      if (!nombre || !telefono || !email.includes("@") || precioDeseado < 10000 || !inmueble || !rgpd) {
+        fb.className = "form-feedback err";
+        fb.textContent = "Completa tus datos, el precio deseado, el inmueble y acepta el aviso legal y la política de privacidad.";
+        return;
+      }
+
+      const honorarios = calcularHonorariosBase(precioDeseado);
+      const pvpEstimado = precioDeseado + honorarios;
+
+      btn.disabled = true;
+      btn.textContent = "Enviando solicitud...";
+
+      const payload = {
+        evento: "captacion_vendedor_valoracion_preliminar",
+        origen: "level.immo",
+        idioma: "es",
+        url_origen: window.location.href,
+        fecha_iso: new Date().toISOString(),
+        flujo: "valoracion_preliminar -> informe -> publicacion_con_honorarios",
+        regla_honorarios: "Minimo 6000 EUR + IVA; 3% desde 200000 EUR",
+        vendedor: {
+          nombre: nombre,
+          telefono: telefono,
+          email: email
+        },
+        propiedad: {
+          descripcion_ubicacion: inmueble,
+          precio_deseado_propietario: precioDeseado,
+          honorarios_base_estimados: honorarios,
+          pvp_orientativo_con_honorarios: pvpEstimado
+        }
+      };
+
+      try {
+        await fetch(WEBHOOK_MAKE_MASTER, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        fb.className = "form-feedback ok";
+        fb.innerHTML = `Solicitud registrada para <strong>${escaparTexto(inmueble)}</strong>. Iniciamos la valoración preliminar para enviarte el informe y coordinar el PVP con honorarios.`;
+        document.getElementById("vendedor-captacion-form").reset();
+        actualizarVistaHonorarios();
+      } catch (_) {
+        fb.className = "form-feedback err";
+        fb.textContent = "No se ha podido enviar en este momento. Inténtalo de nuevo o escribe a level@level.immo.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🚀 Adelántate y Publica tu Propiedad Ahora →";
+      }
+    }
+
+    /* ================= SEGUROS DEL HOGAR Y EDIFICIOS ================= */
     function seleccionarTipoSeguro(tipo) {
       const sel = document.getElementById("seg-tipo");
       if (sel) sel.value = tipo;
@@ -1871,12 +2492,11 @@
       }
 
       btn.disabled = true;
-      btn.textContent = "Enviando a la correduría...";
+      btn.textContent = "Enviando solicitud...";
 
       const payload = {
-        evento: "solicitud_seguro_correduria_adherida",
+        evento: "solicitud_seguro_hogar_edificios",
         origen: "level.immo",
-        canal_derivacion: "correduria_de_seguros_adherida",
         idioma: "es",
         url_origen: window.location.href,
         fecha_iso: new Date().toISOString(),
@@ -1885,7 +2505,7 @@
           cp_poblacion: cpPoblacion,
           direccion_inmueble: direccion,
           notas_presupuesto: notas,
-          aviso_legal_y_cesion_aceptada: avisoOk
+          aviso_previo_aceptado: avisoOk
         },
         contacto: {
           nombre: nombre,
@@ -1901,14 +2521,14 @@
           body: JSON.stringify(payload)
         });
         fb.className = "form-feedback ok";
-        fb.innerHTML = `Solicitud de <strong>${escaparTexto(tipoSeguro)}</strong> para <strong>${escaparTexto(direccion)}</strong> (${escaparTexto(cpPoblacion)}) registrada. La correduría adherida preparará tu propuesta/presupuesto y el seguimiento.`;
+        fb.innerHTML = `Solicitud de <strong>${escaparTexto(tipoSeguro)}</strong> para <strong>${escaparTexto(direccion)}</strong> (${escaparTexto(cpPoblacion)}) registrada para propuesta, presupuesto y seguimiento.`;
         document.getElementById("seguros-form").reset();
       } catch (_) {
         fb.className = "form-feedback err";
         fb.textContent = "No se ha podido enviar en este momento. Inténtalo de nuevo o escribe a level@level.immo.";
       } finally {
         btn.disabled = false;
-        btn.textContent = "Solicitar propuesta y presupuesto a la Correduría →";
+        btn.textContent = "Tramitar solicitud de propuesta y presupuesto →";
       }
     }
 
@@ -1970,7 +2590,7 @@
           body: JSON.stringify(payload)
         });
         fb.className = "form-feedback ok";
-        fb.textContent = "¡Suscripción activada! Ya puedes disfrutar de nuestros vídeos promocionales y recibirás novedades seleccionadas.";
+        fb.textContent = "¡Suscripción activada! Ya puedes ver nuestros vídeos promocionales y recibirás novedades seleccionadas.";
         document.getElementById("form-suscripcion").reset();
       } catch (_) {
         fb.className = "form-feedback err";
@@ -1981,7 +2601,7 @@
       }
     }
 
-    /* ================= MODAL LEGAL ================= */
+    /* ================= MODAL LEGAL GENÉRICO ================= */
     function abrirModalLegal(tipo) {
       const modal = document.getElementById("modal-legal");
       const titulo = document.getElementById("modal-legal-titulo");
@@ -1992,20 +2612,20 @@
         titulo.textContent = "Aviso Legal · LEVEL PUNTO IMMO 24365 SLU";
         cuerpo.innerHTML = `
           <p>En cumplimiento de la Ley 34/2002 (LSSI-CE), se informa que <strong>level.immo</strong> y <strong>app.level-i.com</strong> son titularidad de <strong>LEVEL PUNTO IMMO 24365 SLU</strong>, con NIF <strong>B-26745430</strong>, domicilio en Travessera de Gràcia, 56, 3-1a, 08006 Barcelona, Agente de la Propiedad Inmobiliaria colegiado <strong>API n.º 4.173</strong> y registro <strong>AICAT 14200</strong>.</p>
-          <p>En materia de seguros, <strong>LEVEL PUNTO IMMO 24365 SLU</strong> actúa como canal de promoción y derivación hacia la <strong>Correduría de Seguros Adherida</strong> habilitada, sin que el envío de una consulta suponga contratación ni cobertura aseguradora automática.</p>
+          <p>La plataforma pone a disposición de usuarios, clientes y profesionales herramientas tecnológicas, contenidos informativos y canales de gestión y colaboración en el marco legal vigente, sin que el envío de una consulta o solicitud online suponga por sí mismo contratación automática.</p>
           <p>Correo de contacto: <strong>level@level.immo</strong>.</p>
         `;
       } else if (tipo === "privacidad") {
         titulo.textContent = "Política de Privacidad y Protección de Datos (RGPD)";
         cuerpo.innerHTML = `
-          <p><strong>Responsable del tratamiento:</strong> LEVEL PUNTO IMMO 24365 SLU (NIF B-26745430 · level@level.immo).</p>
-          <p><strong>Finalidad y cesión consentida:</strong> Atender tus consultas inmobiliarias, de valoración, suscripción audiovisual o solicitudes de seguros (incluyendo la dirección del inmueble y detalles del riesgo), comunicando los datos necesarios a la <strong>Correduría de Seguros Adherida</strong> cuando solicites propuesta, presupuesto o seguimiento de seguros.</p>
+          <p><strong>Responsable del tratamiento:</strong> LEVEL PUNTO IMMO 24365 SLU (NIF B-26745430 · <strong>level@level.immo</strong>).</p>
+          <p><strong>Finalidad:</strong> Tratamos los datos facilitados para atender consultas, valoraciones, solicitudes sobre inmuebles o servicios, suscripciones y gestiones vinculadas a nuestra actividad y red operativa, comunicando únicamente los datos necesarios al profesional o entidad habilitada cuando la solicitud así lo requiera.</p>
           <p><strong>Derechos:</strong> Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a <strong>level@level.immo</strong>.</p>
         `;
       } else {
         titulo.textContent = "Política de Cookies e Inteligencia Artificial";
         cuerpo.innerHTML = `
-          <p>Este sitio utiliza almacenamiento técnico de sesión estrictamente necesario para recordar el estado de navegación y ofrecer la atención asistida mediante <strong>Elena IA Advisor</strong> bajo supervisión profesional de colegiados API 4173 · AICAT 14200.</p>
+          <p>Este sitio utiliza almacenamiento técnico de sesión y local necesario para el estado de navegación y ofrece atención asistida mediante <strong>Elena IA Advisor</strong> y automatizaciones operativas bajo supervisión y normativa aplicable.</p>
         `;
       }
 
@@ -2129,7 +2749,7 @@
       const area = document.getElementById("c-area").value;
       const mensaje = document.getElementById("c-mensaje").value.trim();
       const privacidad = document.getElementById("c-privacidad").checked;
-      const cesion = document.getElementById("c-cesion").checked;
+      const cesion = document.getElementByial ? document.getElementById("c-cesion").checked : false;
       const fb = document.getElementById("contacto-feedback");
       const btn = document.getElementById("btn-enviar-contacto");
 
@@ -2158,7 +2778,7 @@
           asunto: area,
           mensaje: mensaje,
           acepta_privacidad: privacidad,
-          autoriza_cesion_anunciante: cesion
+          autoriza_cesion_colaborador: cesion
         }
       };
 
