@@ -2749,7 +2749,7 @@
       const area = document.getElementById("c-area").value;
       const mensaje = document.getElementById("c-mensaje").value.trim();
       const privacidad = document.getElementById("c-privacidad").checked;
-      const cesion = document.getElementByial ? document.getElementById("c-cesion").checked : false;
+      const cesion = document.getElementById("c-cesion") ? document.getElementById("c-cesion").checked : false;
       const fb = document.getElementById("contacto-feedback");
       const btn = document.getElementById("btn-enviar-contacto");
 
@@ -2806,5 +2806,160 @@
       }[m]));
     }
   </script>
+  <!-- ================= MÚSICA CORPORATIVA + SELECTOR IDIOMA + COOKIES AEPD ================= -->
+<audio id="level-bg-music" loop preload="none">
+  <source src="https://level.immo/musica/A%20Night%20Alone%20-%20TrackTribe.m4a" type="audio/mp4">
+</audio>
+
+<style>
+  .level-float-controls {
+    position: fixed; left: 18px; bottom: 22px; z-index: 900;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .level-ctrl-btn {
+    background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(10px);
+    border: 1px solid rgba(16, 185, 129, 0.5); color: #f8fafc;
+    border-radius: 999px; padding: 9px 14px; font-size: 0.8rem; font-weight: 700;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.45); transition: all 0.2s;
+  }
+  .level-ctrl-btn:hover { border-color: #10b981; transform: translateY(-1px); }
+  .level-ctrl-btn.is-playing { background: rgba(16, 185, 129, 0.2); border-color: #10b981; color: #6ee7b7; }
+  .level-lang-select {
+    background: rgba(15, 23, 42, 0.9); color: #f8fafc;
+    border: 1px solid rgba(148, 163, 184, 0.35); border-radius: 999px;
+    padding: 8px 12px; font-size: 0.78rem; font-weight: 700; cursor: pointer; outline: none;
+  }
+  #aepd-cookie-banner {
+    display: none; position: fixed; left: 18px; right: 18px; bottom: 18px; z-index: 12000;
+    max-width: 920px; margin: 0 auto; background: #0f172a;
+    border: 1px solid rgba(16, 185, 129, 0.55); border-radius: 14px;
+    padding: 18px 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.85);
+    color: #e2e8f0; font-size: 0.84rem;
+  }
+  #aepd-cookie-banner.show { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+  .goog-te-banner-frame, .skiptranslate { display: none !important; }
+  body { top: 0 !important; }
+</style>
+
+<div class="level-float-controls" translate="no">
+  <button type="button" id="btn-bg-music" class="level-ctrl-btn" onclick="toggleBgMusic()">
+    🎵 Música: OFF
+  </button>
+  <select id="level-lang-picker" class="level-lang-select" aria-label="Idioma" onchange="cambiarIdiomaLevel(this.value)">
+    <option value="es">🇪🇸 ES</option>
+    <option value="ca">🇪🇸 CA</option>
+    <option value="en">🇬🇧 EN</option>
+    <option value="fr">🇫🇷 FR</option>
+    <option value="de">🇩🇪 DE</option>
+    <option value="it">🇮🇹 IT</option>
+    <option value="pt">🇵🇹 PT</option>
+  </select>
+</div>
+
+<div id="google_translate_element" style="display:none;"></div>
+
+<div id="aepd-cookie-banner" role="dialog" aria-label="Configuración de cookies">
+  <div style="flex:1; min-width:260px;">
+    <strong>🍪 Política de Cookies (AEPD):</strong> Utilizamos cookies técnicas necesarias para el funcionamiento y la memoria de idioma/audio, y opcionales de análisis/multimedia. Puedes aceptarlas todas, rechazarlas o revisar nuestra
+    <button type="button" class="link-plain" onclick="abrirModalLegal('cookies')">Política de Cookies</button>.
+  </div>
+  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+    <button type="button" class="btn btn-ghost btn-sm" onclick="guardarConsentimientoCookies('rejected')">Rechazar todas</button>
+    <button type="button" class="btn btn-emerald btn-sm" onclick="guardarConsentimientoCookies('accepted')">Aceptar todas</button>
+  </div>
+</div>
+
+<script>
+  /* === 1. COOKIES AEPD === */
+  (function initCookiesAEPD() {
+    if (!localStorage.getItem("level_cookies_consent")) {
+      document.getElementById("aepd-cookie-banner").classList.add("show");
+    }
+  })();
+  function guardarConsentimientoCookies(estado) {
+    localStorage.setItem("level_cookies_consent", estado);
+    document.getElementById("aepd-cookie-banner").classList.remove("show");
+  }
+
+  /* === 2. MÚSICA CORPORATIVA CON AUTO-DUCKING === */
+  const bgMusic = document.getElementById("level-bg-music");
+  const btnMusic = document.getElementById("btn-bg-music");
+  bgMusic.volume = 0.25;
+
+  function toggleBgMusic() {
+    if (bgMusic.paused) {
+      bgMusic.play().then(() => {
+        btnMusic.textContent = "🔊 Música: ON";
+        btnMusic.classList.add("is-playing");
+        sessionStorage.setItem("level_music_on", "1");
+      }).catch(() => {});
+    } else {
+      bgMusic.pause();
+      btnMusic.textContent = "🎵 Música: OFF";
+      btnMusic.classList.remove("is-playing");
+      sessionStorage.setItem("level_music_on", "0");
+    }
+  }
+
+  // Atenúa el fondo sin detenerlo cuando suena cualquier cuña <audio> o <video> con sonido
+  function vincularAutoDucking() {
+    document.querySelectorAll("audio:not(#level-bg-music), video:not(#intro-video)").forEach(media => {
+      media.addEventListener("play", () => { if (!bgMusic.paused) bgMusic.volume = 0.05; });
+      const restaurar = () => {
+        const algoSonando = [...document.querySelectorAll("audio:not(#level-bg-music), video:not(#intro-video)")].some(m => !m.paused && !m.muted);
+        if (!algoSonando && !bgMusic.paused) bgMusic.volume = 0.25;
+      };
+      media.addEventListener("pause", restaurar);
+      media.addEventListener("ended", restaurar);
+    });
+  }
+  window.addEventListener("DOMContentLoaded", vincularAutoDucking);
+
+  /* === 3. MEMORIA DE IDIOMA POR SESIÓN + PROPAGACIÓN A PÁGINAS INTERNAS === */
+  function googleTranslateElementInit() {
+    new google.translate.TranslateElement({ pageLanguage: "es", includedLanguages: "es,ca,en,fr,de,it,pt", autoDisplay: false }, "google_translate_element");
+  }
+  (function cargarTraductor() {
+    const s = document.createElement("script");
+    s.src = "//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+    document.body.appendChild(s);
+  })();
+
+  function propagarIdiomaEnEnlaces(lang) {
+    document.querySelectorAll('a[href*="app.level-i.com"], a[href*="level-i.github.io"]').forEach(a => {
+      try {
+        const url = new URL(a.href);
+        url.searchParams.set("lang", lang);
+        a.href = url.toString();
+      } catch (_) {}
+    });
+  }
+
+  function aplicarIdiomaCookie(lang) {
+    const val = lang === "es" ? "/es/es" : `/es/${lang}`;
+    document.cookie = `googtrans=${val}; path=/`;
+    document.cookie = `googtrans=${val}; path=/; domain=.${location.hostname}`;
+  }
+
+  function cambiarIdiomaLevel(lang) {
+    sessionStorage.setItem("level_lang", lang);
+    propagarIdiomaEnEnlaces(lang);
+    aplicarIdiomaCookie(lang);
+    location.reload();
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    const params = new URLSearchParams(location.search);
+    const lang = params.get("lang") || sessionStorage.getItem("level_lang") || "es";
+    sessionStorage.setItem("level_lang", lang);
+    const picker = document.getElementById("level-lang-picker");
+    if (picker) picker.value = lang;
+    propagarIdiomaEnEnlaces(lang);
+    if (lang !== "es" && !document.cookie.includes(`googtrans=/es/${lang}`)) {
+      aplicarIdiomaCookie(lang);
+    }
+  });
+</script>
 </body>
 </html>
