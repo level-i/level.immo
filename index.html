@@ -2465,10 +2465,8 @@
     </div>
   </aside>
 
-  <!-- ================= MÚSICA CORPORATIVA + SELECTOR IDIOMA + COOKIES AEPD ================= -->
-  <audio id="level-bg-music" loop preload="none">
-    <source src="https://level.immo/musica/A%20Night%20Alone%20-%20TrackTribe.m4a" type="audio/mp4">
-  </audio>
+  <!-- ================= MÚSICA CORPORATIVA (2 PISTAS ALEATORIAS EN BUCLE) + SELECTOR IDIOMA + COOKIES AEPD ================= -->
+  <audio id="level-bg-music" preload="none"></audio>
 
   <div class="level-float-controls" translate="no">
     <button type="button" class="level-orbit-top" title="Subir arriba" aria-label="Subir arriba" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
@@ -3039,15 +3037,31 @@
       document.getElementById("aepd-cookie-banner").classList.remove("show");
     }
 
-    /* ================= 2. MÚSICA CORPORATIVA CON AUTO-DUCKING ================= */
+    /* ================= 2. MÚSICA CORPORATIVA (2 PISTAS ALEATORIAS EN BUCLE + AUTO-DUCKING) ================= */
+    const LEVEL_PLAYLIST = [
+      { titulo: "A Night Alone - TrackTribe", url: "https://level.immo/musica/A%20Night%20Alone%20-%20TrackTribe.m4a" },
+      { titulo: "MyceliumBug - Autumn's Yellow", url: "https://level.immo/musica/MyceliumBug%20-%20Autumn's%20Yellow.mp3" }
+    ];
+    let currentTrackIdx = Math.floor(Math.random() * LEVEL_PLAYLIST.length);
     const bgMusic = document.getElementById("level-bg-music");
     const btnMusic = document.getElementById("btn-bg-music");
     bgMusic.volume = 0.25;
+    bgMusic.src = LEVEL_PLAYLIST[currentTrackIdx].url;
+    btnMusic.title = `Pista lista: ${LEVEL_PLAYLIST[currentTrackIdx].titulo}`;
+
+    bgMusic.addEventListener("ended", () => {
+      currentTrackIdx = (currentTrackIdx + 1) % LEVEL_PLAYLIST.length;
+      bgMusic.src = LEVEL_PLAYLIST[currentTrackIdx].url;
+      btnMusic.title = `Sonando: ${LEVEL_PLAYLIST[currentTrackIdx].titulo}`;
+      bgMusic.play().catch(() => {});
+    });
 
     function toggleBgMusic() {
       if (bgMusic.paused) {
+        if (!bgMusic.src) bgMusic.src = LEVEL_PLAYLIST[currentTrackIdx].url;
         bgMusic.play().then(() => {
           btnMusic.textContent = "🔊 Música: ON";
+          btnMusic.title = `Sonando: ${LEVEL_PLAYLIST[currentTrackIdx].titulo}`;
           btnMusic.classList.add("is-playing");
           try { sessionStorage.setItem("level_music_on", "1"); } catch (_) {}
         }).catch(() => {});
@@ -3122,3 +3136,6 @@
   </script>
 </body>
 </html>
+```[cite: 9]
+
+En cuanto lo tengas subido a `level.immo`, dime y te suelto el de **`valoraciones`** completo aquí mismo.
