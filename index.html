@@ -290,13 +290,84 @@
       font-size: 0.76rem;
       color: #6ee7b7;
       background: rgba(15, 23, 42, 0.85);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(16, 185, 129, 0.35);
       padding: 7px 11px;
       border-radius: 9px;
+      white-space: nowrap;
     }
 
-    @media (max-width: 1040px) {
-      .clock-pill { display: none; }
+    @media (max-width: 640px) {
+      .clock-pill {
+        font-size: 0.7rem;
+        padding: 5px 8px;
+      }
+    }
+
+    /* ================= SELLO API + QR DISCRETO (AMPLIABLE) ================= */
+    .api-discreet-seal {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      border-radius: 10px;
+      padding: 5px 10px;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.74rem;
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+    }
+
+    .api-discreet-seal:hover {
+      border-color: var(--gold);
+      background: rgba(19, 28, 49, 0.95);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .api-discreet-logo {
+      height: 24px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .api-discreet-qr {
+      width: 28px;
+      height: 28px;
+      border-radius: 5px;
+      background: #ffffff;
+      padding: 2px;
+      object-fit: contain;
+      display: block;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .qr-modal-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .qr-modal-img-wrap {
+      background: #ffffff;
+      padding: 14px;
+      border-radius: 16px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+      display: inline-flex;
+    }
+
+    .qr-modal-img-wrap img {
+      width: 250px;
+      height: 250px;
+      max-width: 72vw;
+      max-height: 72vw;
+      object-fit: contain;
+      display: block;
     }
 
     /* ================= BOTONES ================= */
@@ -1230,6 +1301,28 @@
       box-shadow: 0 0 8px #10b981;
     }
 
+    .level-spin-i-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s linear;
+    }
+
+    .level-spin-i {
+      display: inline-block;
+      font-weight: 900;
+      font-size: 1.18rem;
+      line-height: 1;
+      color: #ffffff;
+      text-shadow: 0 0 8px rgba(16, 185, 129, 0.85);
+      animation: levelOrbitSpin 5.5s linear infinite;
+    }
+
+    .level-orbit-top:hover .level-spin-i {
+      animation-duration: 1.4s;
+      color: #6ee7b7;
+    }
+
     @keyframes levelOrbitSpin {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
@@ -1433,11 +1526,19 @@
             🏛️ Consultoría Técnica ↗
           </a>
         </div>
-        <div class="hero-badges">
+        <div class="hero-badges" style="align-items:center;">
           <span class="hero-badge">Agente de la Propiedad Inmobiliaria (API)</span>
           <span class="hero-badge">AICAT Habilitado</span>
           <span class="hero-badge">Reportajes VR y Renders Obra Nueva</span>
           <span class="hero-badge">Lectura Catastral e Inteligencia de Mercado</span>
+          <button type="button" class="api-discreet-seal" onclick="abrirModalQrApi()" title="Ampliar QR oficial API n.º 4.173" aria-label="Ampliar QR oficial API 4173" translate="no">
+            <img src="https://level.immo/branding/logo%20api%20sin%20fondo.png" alt="Logo oficial API" class="api-discreet-logo" />
+            <img src="https://level.immo/branding/QR%20API%204173.png" alt="QR API 4173" class="api-discreet-qr" />
+            <span style="text-align:left; line-height:1.15;">
+              <strong style="color:#fcd34d; display:block; font-size:0.72rem;">API 4.173</strong>
+              <span style="font-size:0.66rem; color:#94a3b8;">Ampliar QR ↗</span>
+            </span>
+          </button>
         </div>
       </div>
     </section>
@@ -2150,6 +2251,16 @@
                 <li><strong>Correo electrónico:</strong> <a href="mailto:level@level.immo" style="color:var(--blue);">level@level.immo</a></li>
                 <li><strong>Plataforma:</strong> <a href="https://app.level-i.com" target="_blank" rel="noopener noreferrer" style="color:var(--blue);">app.level-i.com</a></li>
               </ul>
+              <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+                <button type="button" class="api-discreet-seal" onclick="abrirModalQrApi()" title="Ampliar QR de verificación colegial API 4173" translate="no">
+                  <img src="https://level.immo/branding/logo%20api%20sin%20fondo.png" alt="Logo API" class="api-discreet-logo" />
+                  <img src="https://level.immo/branding/QR%20API%204173.png" alt="QR API 4173" class="api-discreet-qr" />
+                  <span style="text-align:left; line-height:1.2;">
+                    <strong style="color:#f8fafc; display:block; font-size:0.74rem;">Acreditación API 4.173</strong>
+                    <span style="font-size:0.68rem; color:#6ee7b7;">Pulsa para ampliar QR</span>
+                  </span>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -2228,6 +2339,13 @@
           <p translate="no">LEVEL PUNTO IMMO 24365 SLU · NIF B-26745430 · API n.º 4.173 · AICAT 14200</p>
           <p style="margin-top: 4px;" translate="no">Travessera de Gràcia, 56, 3-1a, 08006 Barcelona</p>
           <p style="margin-top: 6px;">Contacto: <a href="mailto:level@level.immo">level@level.immo</a></p>
+          <div style="margin-top: 12px;">
+            <button type="button" class="api-discreet-seal" onclick="abrirModalQrApi()" title="Ampliar QR oficial API n.º 4.173" translate="no">
+              <img src="https://level.immo/branding/logo%20api%20sin%20fondo.png" alt="Logo API" class="api-discreet-logo" style="height:20px;" />
+              <img src="https://level.immo/branding/QR%20API%204173.png" alt="QR API 4173" class="api-discreet-qr" style="width:26px; height:26px;" />
+              <span style="font-size:0.72rem; color:#cbd5e1;">QR Colegiado API 4173</span>
+            </button>
+          </div>
         </div>
 
         <div class="footer-col">
@@ -2367,6 +2485,39 @@
     </div>
   </div>
 
+  <!-- ================= MODAL AMPLIACIÓN QR OFICIAL API 4173 ================= -->
+  <div id="modal-qr-api" class="modal-backdrop" onclick="if(event.target === this) cerrarModalQrApi()" role="dialog" aria-modal="true" aria-label="Código QR oficial API 4173">
+    <div class="modal-panel" style="max-width: 420px;">
+      <div class="modal-head">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <img src="https://level.immo/branding/logo%20api%20sin%20fondo.png" alt="Logo oficial API" style="height:28px; width:auto; object-fit:contain;" />
+          <h3 style="font-size:1.05rem;">Verificación Colegial API</h3>
+        </div>
+        <button type="button" class="elena-close" onclick="cerrarModalQrApi()" aria-label="Cerrar ventana QR">✕</button>
+      </div>
+      <div class="qr-modal-box">
+        <div class="qr-modal-img-wrap">
+          <img src="https://level.immo/branding/QR%20API%204173.png" alt="Código QR Verificación Oficial API n.º 4.173" />
+        </div>
+        <div style="font-size:0.86rem; color:#e2e8f0; line-height:1.45;" translate="no">
+          <strong style="color:#fcd34d;">API n.º 4.173 · AICAT 14200</strong><br />
+          <span style="color:#94a3b8; font-size:0.8rem;">LEVEL PUNTO IMMO 24365 SLU · NIF B-26745430</span>
+        </div>
+        <p style="font-size:0.8rem; color:var(--text-muted);">
+          Escanea el código con la cámara de tu móvil o verifica el certificado colegial directamente online:
+        </p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; width:100%;">
+          <a href="https://apiplataforma.com/endpoint/check_certificate_api?id=R46D___VOpFLvxVeiil10wVA==&lic=kkU3x---221UjbF3kaKFBojw==" target="_blank" rel="noopener noreferrer" class="btn btn-emerald btn-sm">
+            Verificar Certificado Online ↗
+          </a>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="cerrarModalQrApi()">
+            Cerrar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ================= ELENA IA ADVISOR FLOTANTE ("LEAD AL CANTO") ================= -->
   <button type="button" class="elena-fab" onclick="abrirElenaIA()">
     <span>💬</span>
@@ -2469,9 +2620,9 @@
   <audio id="level-bg-music" preload="none"></audio>
 
   <div class="level-float-controls" translate="no">
-    <button type="button" class="level-orbit-top" title="Subir arriba" aria-label="Subir arriba" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+    <button type="button" id="btn-scroll-top-i" class="level-orbit-top" title="Subir arriba" aria-label="Subir arriba" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
       <span class="level-orbit-ring"></span>
-      <span style="font-weight:900; font-size:0.82rem;">L<span style="color:#10b981;">·</span></span>
+      <span id="scroll-i-wrap" class="level-spin-i-wrap" aria-hidden="true"><span class="level-spin-i">i</span></span>
     </button>
     <button type="button" id="btn-bg-music" class="level-ctrl-btn" onclick="toggleBgMusic()">
       🎵 Música: OFF
@@ -2856,6 +3007,33 @@
       if (modal) modal.classList.remove("is-open");
     }
 
+    /* ================= MODAL AMPLIACIÓN QR OFICIAL API ================= */
+    function abrirModalQrApi() {
+      const modal = document.getElementById("modal-qr-api");
+      if (modal) modal.classList.add("is-open");
+    }
+
+    function cerrarModalQrApi() {
+      const modal = document.getElementById("modal-qr-api");
+      if (modal) modal.classList.remove("is-open");
+    }
+
+    document.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape") {
+        cerrarModalQrApi();
+        cerrarModalLegal();
+        cerrarModalSuscripcion();
+      }
+    });
+
+    /* ================= GIRO EXTRA DE LA 'i' AL HACER SCROLL ================= */
+    window.addEventListener("scroll", () => {
+      const wrap = document.getElementById("scroll-i-wrap");
+      if (wrap) {
+        wrap.style.transform = `rotate(${Math.round(window.scrollY * 0.45)}deg)`;
+      }
+    }, { passive: true });
+
     /* ================= ELENA IA ADVISOR ("LEAD AL CANTO") ================= */
     function abrirElenaIA(asuntoPreseleccionado) {
       const drawer = document.getElementById("elena-drawer");
@@ -3136,6 +3314,3 @@
   </script>
 </body>
 </html>
-```[cite: 9]
-
-En cuanto lo tengas subido a `level.immo`, dime y te suelto el de **`valoraciones`** completo aquí mismo.
