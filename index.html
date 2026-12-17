@@ -3312,5 +3312,139 @@
       }
     });
   </script>
+  <!-- Barra superior Level-i: Accesos Apps + Campus -->
+<script>
+(function () {
+  const LEVEL_BAR_LINKS = [
+    {
+      label: "App Alquileres",
+      href: "https://app.level-i.com/alquileres",
+      icon: "🏠",
+      variant: "ghost"
+    },
+    {
+      label: "App Comunidades",
+      href: "https://app.level-i.com/comunidades",
+      icon: "🏢",
+      variant: "ghost"
+    },
+    {
+      label: "Campus Advisors",
+      href: "https://app.level-i.com/campus",
+      icon: "🎓",
+      variant: "gold"
+    },
+    {
+      label: "Entre Particulares",
+      href: "https://app.level-i.com/entre-particulares",
+      icon: "⚖️",
+      variant: "subtle" // Borra este bloque si prefieres dejar solo los 3 botones
+    }
+  ];
+
+  function injectStyles() {
+    if (document.getElementById("level-i-topbar-css")) return;
+    const style = document.createElement("style");
+    style.id = "level-i-topbar-css";
+    style.textContent = `
+      #level-i-extra-apps {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-left: 10px;
+        flex-wrap: wrap;
+      }
+      .li-app-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 13px;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      }
+      .li-app-btn:hover {
+        transform: translateY(-1px);
+      }
+      .li-app-btn--ghost {
+        color: #f1f5f9;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+      }
+      .li-app-btn--ghost:hover {
+        background: rgba(255, 255, 255, 0.14);
+        border-color: rgba(255, 255, 255, 0.35);
+      }
+      .li-app-btn--gold {
+        color: #fbbf24;
+        background: rgba(234, 179, 8, 0.12);
+        border: 1px solid rgba(234, 179, 8, 0.55);
+      }
+      .li-app-btn--gold:hover {
+        background: rgba(234, 179, 8, 0.24);
+        border-color: #facc15;
+        color: #fef08a;
+      }
+      .li-app-btn--subtle {
+        color: #cbd5e1;
+        background: rgba(16, 185, 129, 0.10);
+        border: 1px solid rgba(16, 185, 129, 0.38);
+      }
+      .li-app-btn--subtle:hover {
+        background: rgba(16, 185, 129, 0.22);
+        color: #ffffff;
+      }
+      @media (max-width: 900px) {
+        #level-i-extra-apps {
+          margin-left: 0;
+          margin-top: 8px;
+          width: 100%;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  function mountBar() {
+    if (document.getElementById("level-i-extra-apps")) return;
+
+    // Busca el botón "Elena IA" específicamente en la franja superior (evita el widget flotante inferior)
+    const candidates = Array.from(document.querySelectorAll("a, button"));
+    const elenaTopBtn = candidates.find((el) => {
+      const text = (el.textContent || "").trim().toLowerCase();
+      const rect = el.getBoundingClientRect();
+      return text.includes("elena ia") && rect.top >= 0 && rect.top < 160;
+    });
+
+    if (!elenaTopBtn || !elenaTopBtn.parentElement) return;
+
+    injectStyles();
+
+    const wrapper = document.createElement("div");
+    wrapper.id = "level-i-extra-apps";
+
+    LEVEL_BAR_LINKS.forEach((item) => {
+      const a = document.createElement("a");
+      a.href = item.href;
+      a.className = `li-app-btn li-app-btn--${item.variant}`;
+      a.innerHTML = `<span>${item.icon}</span><span>${item.label}</span>`;
+      wrapper.appendChild(a);
+    });
+
+    elenaTopBtn.insertAdjacentElement("afterend", wrapper);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", mountBar);
+  } else {
+    mountBar();
+  }
+})();
+</script>
 </body>
 </html>
