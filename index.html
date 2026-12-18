@@ -1056,7 +1056,7 @@
       font-size: 0.8rem;
     }
 
-    /* ================= MODALES (SUSCRIPCIÓN / VÍDEOS Y LEGAL) ================= */
+    /* ================= MODALES (SUSCRIPCIÓN / VÍDEOS, CONSOLAS Y LEGAL) ================= */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -1101,6 +1101,58 @@
     .modal-head h3 {
       font-size: 1.2rem;
       color: #ffffff;
+    }
+
+    .consola-role-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .consola-role-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .consola-role-card {
+      display: block;
+      text-decoration: none;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+      color: var(--text-main);
+      transition: border-color 0.2s, transform 0.2s, background 0.2s;
+    }
+
+    .consola-role-card:hover {
+      border-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .consola-role-card.gold-accent:hover {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    .consola-role-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: #6ee7b7;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .consola-role-card.gold-accent .consola-role-badge {
+      background: var(--gold-soft);
+      color: var(--gold);
     }
 
     .video-grid {
@@ -1411,6 +1463,337 @@
     .goog-te-banner-frame, .skiptranslate {
       display: none !important;
     }
+
+    /* ================= MODAL CINEMATOGRÁFICO "MERCADO INVERSO" (RITMO PAUSADO) ================= */
+    .lvl-cine-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: #03060c;
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+    .lvl-cine-overlay.is-open {
+      display: flex;
+      opacity: 1;
+    }
+    .lvl-cine-bg-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.26;
+      filter: grayscale(40%) contrast(1.08) brightness(0.55);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .lvl-cine-bg-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(0, 168, 143, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 82% 78%, rgba(217, 155, 38, 0.13) 0%, transparent 48%),
+        linear-gradient(180deg, rgba(3, 6, 12, 0.88) 0%, rgba(4, 9, 18, 0.80) 50%, rgba(3, 6, 12, 0.94) 100%);
+    }
+    .lvl-cine-flash {
+      position: absolute;
+      inset: 0;
+      z-index: 8;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.24) 0%, rgba(0, 168, 143, 0.11) 38%, transparent 75%);
+    }
+    .lvl-cine-flash.trigger {
+      animation: lvlCineFlashAnim 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes lvlCineFlashAnim {
+      0%   { opacity: 0; transform: scale(0.96); }
+      22%  { opacity: 1; transform: scale(1.02); }
+      100% { opacity: 0; transform: scale(1.06); }
+    }
+    .lvl-cine-progress-wrap {
+      position: absolute;
+      top: 20px;
+      left: 24px;
+      right: 92px;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .lvl-cine-prog-track {
+      height: 3px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .lvl-cine-prog-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #00A88F, #D99B26);
+      border-radius: 999px;
+    }
+    .lvl-cine-prog-track.is-done .lvl-cine-prog-fill {
+      width: 100% !important;
+      transition: none !important;
+    }
+    .lvl-cine-brand {
+      position: absolute;
+      top: 38px;
+      left: 24px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+    }
+    .lvl-cine-brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #00A88F;
+      box-shadow: 0 0 12px #00A88F;
+    }
+    .lvl-cine-brand-sub {
+      color: #D99B26;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border-left: 1px solid rgba(255, 255, 255, 0.22);
+      padding-left: 10px;
+    }
+    .lvl-cine-close {
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      z-index: 12;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1px solid rgba(217, 155, 38, 0.55);
+      background: rgba(10, 25, 47, 0.68);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .lvl-cine-close::before,
+    .lvl-cine-close::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #ffffff, #D99B26);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
+    }
+    .lvl-cine-close::before { transform: rotate(45deg); }
+    .lvl-cine-close::after  { transform: rotate(-45deg); }
+    .lvl-cine-close:hover {
+      transform: rotate(90deg) scale(1.06);
+      border-color: #00A88F;
+      box-shadow: 0 0 22px rgba(0, 168, 143, 0.45);
+    }
+    .lvl-cine-close:hover::before,
+    .lvl-cine-close:hover::after { background: #00A88F; }
+    .lvl-cine-close-ring {
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      border: 1px dashed rgba(0, 168, 143, 0.35);
+      animation: lvlCineSpinSlow 18s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes lvlCineSpinSlow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    .lvl-cine-stage {
+      position: relative;
+      z-index: 6;
+      width: 100%;
+      max-width: 920px;
+      padding: 96px 28px 104px;
+      margin: 0 auto;
+    }
+    .lvl-cine-slide {
+      display: none;
+      flex-direction: column;
+      gap: 34px;
+    }
+    .lvl-cine-slide.is-active { display: flex; }
+    .lvl-cine-line { opacity: 0; transform: translateY(18px); }
+    .lvl-cine-slide.is-active .lvl-cine-line-1 {
+      animation: lvlCineTextIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+    }
+    .lvl-cine-slide.is-active .lvl-cine-line-2 {
+      animation: lvlCineTextIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) 1.85s forwards;
+    }
+    @keyframes lvlCineTextIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .lvl-cine-speaker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .lvl-cine-speaker-1 { color: #94a3b8; }
+    .lvl-cine-speaker-2 { color: #00A88F; }
+    .lvl-cine-speaker::before {
+      content: "";
+      width: 18px;
+      height: 2px;
+      background: currentColor;
+    }
+    .lvl-cine-quote {
+      margin: 0;
+      font-size: clamp(1.55rem, 3.6vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+    }
+    .lvl-cine-quote-1 { color: #f8fafc; max-width: 24ch; }
+    .lvl-cine-quote-2 {
+      color: #e2e8f0;
+      padding-left: 22px;
+      border-left: 4px solid #00A88F;
+    }
+    .lvl-cine-accent { color: #00A88F; }
+    .lvl-cine-gold   { color: #D99B26; }
+    .lvl-cine-cta-box { text-align: left; max-width: 760px; }
+    .lvl-cine-cta-eyebrow {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: #D99B26;
+      background: rgba(217, 155, 38, 0.12);
+      border: 1px solid rgba(217, 155, 38, 0.4);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .lvl-cine-cta-title {
+      margin: 0 0 16px;
+      font-size: clamp(1.85rem, 4.3vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+    }
+    .lvl-cine-cta-desc {
+      margin: 0 0 28px;
+      font-size: clamp(1rem, 1.8vw, 1.25rem);
+      line-height: 1.55;
+      color: #cbd5e1;
+      font-weight: 500;
+    }
+    .lvl-cine-cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+    .lvl-cine-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #00A88F;
+      color: #041e1a;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 900;
+      padding: 16px 28px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 12px 32px rgba(0, 168, 143, 0.35);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .lvl-cine-btn-primary:hover { background: #10b981; transform: translateY(-2px); }
+    .lvl-cine-btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 14px 18px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .lvl-cine-btn-ghost:hover { border-color: #D99B26; color: #D99B26; }
+    .lvl-cine-footer {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 22px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .lvl-cine-nav-group { display: flex; align-items: center; gap: 8px; }
+    .lvl-cine-ctrl-btn {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .lvl-cine-ctrl-btn:hover { border-color: #00A88F; color: #ffffff; }
+    .lvl-cine-skip-link {
+      color: #94a3b8;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+    .lvl-cine-skip-link:hover { color: #00A88F; }
+    @media (max-width: 640px) {
+      .lvl-cine-progress-wrap { top: 14px; left: 14px; right: 74px; }
+      .lvl-cine-brand { top: 30px; left: 14px; }
+      .lvl-cine-brand-sub { display: none; }
+      .lvl-cine-close { top: 12px; right: 14px; width: 44px; height: 44px; }
+      .lvl-cine-stage { padding: 82px 18px 90px; }
+      .lvl-cine-slide { gap: 24px; }
+      .lvl-cine-quote-2 { padding-left: 14px; border-left-width: 3px; }
+      .lvl-cine-btn-primary { width: 100%; justify-content: center; }
+    }
   </style>
 </head>
 <body>
@@ -1429,6 +1812,9 @@
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button type="button" id="btn-intro-sound" class="btn btn-ghost btn-sm" onclick="toggleIntroSound()">
           🔊 Activar sonido
+        </button>
+        <button type="button" class="btn btn-emerald btn-sm" onclick="entrarConFadeOut('historia')">
+          ✨ Mercado Inverso
         </button>
         <button type="button" class="btn btn-blue btn-sm" onclick="abrirModalSuscripcion()">
           🔔 Suscribirse y Vídeos
@@ -1449,11 +1835,11 @@
         <button type="button" class="btn btn-gold" onclick="entrarConFadeOut()">
           Acceder a Level.immo →
         </button>
-        <button type="button" class="btn btn-emerald" onclick="entrarConFadeOut('elena')">
-          Hablar con Elena IA Advisor
+        <button type="button" class="btn btn-emerald" onclick="entrarConFadeOut('historia')">
+          ✨ ¿Vendes tu casa? Empieza aquí →
         </button>
-        <button type="button" class="btn btn-blue" onclick="abrirModalSuscripcion()">
-          🎬 Vídeos Promocionales y Suscripción
+        <button type="button" class="btn btn-blue" onclick="entrarConFadeOut('elena')">
+          Hablar con Elena IA Advisor
         </button>
       </div>
     </div>
@@ -1487,17 +1873,17 @@
 
       <div class="header-actions">
         <span id="fecha-hora-top" class="clock-pill" translate="no">--/--/---- · --:--:--</span>
-        <a href="#captar-vendedor" class="btn btn-gold btn-sm">
-          🏷️ Publicar Propiedad
-        </a>
+        <button type="button" class="btn btn-gold btn-sm" onclick="abrirModalAccesoConsolas()">
+          🔑 Acceso Consolas
+        </button>
+        <button type="button" class="btn btn-emerald btn-sm" onclick="LevelCineModal.open()">
+          ✨ Empieza Aquí
+        </button>
         <button type="button" class="btn btn-ghost btn-sm" onclick="verIntroDeNuevo()">
           ▶ Intro
         </button>
         <button type="button" class="btn btn-blue btn-sm" onclick="abrirModalSuscripcion()">
           🔔 Vídeos
-        </button>
-        <button type="button" class="btn btn-emerald btn-sm" onclick="abrirElenaIA()">
-          💬 Elena IA
         </button>
       </div>
     </div>
@@ -1513,10 +1899,10 @@
           Impulsamos promociones de obra nueva en cualquier sector y zona geográfica con reportajes VR, renders, seguimiento en tiempo real y Proyecto Ejecutivo de Campaña, junto a compraventa, consultoría técnica y catastral, valoraciones con lectura oficial de Catastro, seguros y aplicaciones conectadas con <strong>level-i</strong>.
         </p>
         <div class="hero-cta">
-          <a href="#captar-vendedor" class="btn btn-gold">
-            🔥 Que no se te adelanten · Publica tu Propiedad →
-          </a>
-          <a href="https://app.level-i.com/valoraciones" target="_blank" rel="noopener noreferrer" class="btn btn-emerald">
+          <button type="button" class="btn btn-emerald" onclick="LevelCineModal.open()">
+            ✨ Mercado Inverso · ¿Cómo funciona en 20 s? →
+          </button>
+          <a href="https://app.level-i.com/valoraciones" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
             📐 Valoración Online + Catastro (1.ª Gratis) ↗
           </a>
           <a href="#obra-nueva" class="btn btn-blue">
@@ -1532,8 +1918,8 @@
           <span class="hero-badge">Reportajes VR y Renders Obra Nueva</span>
           <span class="hero-badge">Lectura Catastral e Inteligencia de Mercado</span>
           <button type="button" class="api-discreet-seal" onclick="abrirModalQrApi()" title="Ampliar QR oficial API n.º 4.173" aria-label="Ampliar QR oficial API 4173" translate="no">
-            <img src="https://level.immo/branding/logo%20api%20sin%20fondo.png" alt="Logo oficial API" class="api-discreet-logo" />
-            <img src="https://level.immo/branding/QR%20API%204173.png" alt="QR API 4173" class="api-discreet-qr" />
+            <img src="https://level.immo/branding/logo-api-4173.png.png" alt="Logo oficial API" class="api-discreet-logo" />
+            <img src="https://level.immo/branding/qr-api-4173.png" alt="QR API 4173" class="api-discreet-qr" />
             <span style="text-align:left; line-height:1.15;">
               <strong style="color:#fcd34d; display:block; font-size:0.72rem;">API 4.173</strong>
               <span style="font-size:0.66rem; color:#94a3b8;">Ampliar QR ↗</span>
@@ -1983,7 +2369,7 @@
             </div>
             <div style="display:flex; gap:12px; flex-wrap:wrap;">
               <a href="https://app.level-i.com/valoraciones" target="_blank" rel="noopener noreferrer" class="card-link">Ir a Valoraciones Online ↗</a>
-              <button type="button" class="link-plain" style="color:var(--blue); text-decoration:none;" onclick="abrirElenaIA('Valoración Inmobiliaria / Dossier de Mercado')">Consultar →</button>
+              <button type="button" class="link-plain" style="color:var(--blue); text-decoration:none;" onclick="LevelCineModal.open()">Ver cómo funciona →</button>
             </div>
           </article>
 
@@ -2074,6 +2460,9 @@
               <a href="https://app.level-i.com/valoraciones" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
                 📐 Valorar Propiedad Ahora →
               </a>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="LevelCineModal.open()">
+                ✨ Ver Mercado Inverso
+              </button>
             </div>
           </div>
 
@@ -2253,8 +2642,8 @@
               </ul>
               <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
                 <button type="button" class="api-discreet-seal" onclick="abrirModalQrApi()" title="Ampliar QR de verificación colegial API 4173" translate="no">
-                  <img src="https://level.immo/branding/logo%20api%20sin%20fondo.png" alt="Logo API" class="api-discreet-logo" />
-                  <img src="https://level.immo/branding/QR%20API%204173.png" alt="QR API 4173" class="api-discreet-qr" />
+                  <img src="https://level.immo/branding/logo-api-4173.png.png" alt="Logo API" class="api-discreet-logo" />
+                  <img src="https://level.immo/branding/qr-api-4173.png" alt="QR API 4173" class="api-discreet-qr" />
                   <span style="text-align:left; line-height:1.2;">
                     <strong style="color:#f8fafc; display:block; font-size:0.74rem;">Acreditación API 4.173</strong>
                     <span style="font-size:0.68rem; color:#6ee7b7;">Pulsa para ampliar QR</span>
@@ -2341,8 +2730,8 @@
           <p style="margin-top: 6px;">Contacto: <a href="mailto:level@level.immo">level@level.immo</a></p>
           <div style="margin-top: 12px;">
             <button type="button" class="api-discreet-seal" onclick="abrirModalQrApi()" title="Ampliar QR oficial API n.º 4.173" translate="no">
-              <img src="https://level.immo/branding/logo%20api%20sin%20fondo.png" alt="Logo API" class="api-discreet-logo" style="height:20px;" />
-              <img src="https://level.immo/branding/QR%20API%204173.png" alt="QR API 4173" class="api-discreet-qr" style="width:26px; height:26px;" />
+              <img src="https://level.immo/branding/logo-api-4173.png.png" alt="Logo API" class="api-discreet-logo" style="height:20px;" />
+              <img src="https://level.immo/branding/qr-api-4173.png" alt="QR API 4173" class="api-discreet-qr" style="width:26px; height:26px;" />
               <span style="font-size:0.72rem; color:#cbd5e1;">QR Colegiado API 4173</span>
             </button>
           </div>
@@ -2351,6 +2740,7 @@
         <div class="footer-col">
           <h4>Propiedades, Obra Nueva y Apps</h4>
           <ul>
+            <li><a href="https://level.immo/empieza">Mercado Inverso · Empieza aquí</a></li>
             <li><a href="#obra-nueva">Obra Nueva · VR, Renders y Campañas</a></li>
             <li><a href="#captar-vendedor">Publicar venta de su Propiedad</a></li>
             <li><a href="https://app.level-i.com/la-rapita/ficha-ciega" target="_blank" rel="noopener noreferrer">Ficha Ciega La Ràpita · 72.000 € ↗</a></li>
@@ -2359,14 +2749,15 @@
             <li><a href="https://app.level-i.com/barcelona/ciutat-vella/activo-angels" target="_blank" rel="noopener noreferrer">Activo Àngels · Barcelona ↗</a></li>
             <li><a href="https://app.level-i.com/consultoria/" target="_blank" rel="noopener noreferrer">Consultoría Técnica y Catastro ↗</a></li>
             <li><a href="https://app.level-i.com/valoraciones" target="_blank" rel="noopener noreferrer">Valoraciones Online (1.ª Gratis) ↗</a></li>
-            <li><a href="https://app.level-i.com/gestion-de-alquileres" target="_blank" rel="noopener noreferrer">App de Alquileres ↗</a></li>
+            <li><a href="https://app.level-i.com/gestion-de-inquilinos" target="_blank" rel="noopener noreferrer">App de Alquileres ↗</a></li>
             <li><a href="https://app.level-i.com/comunidades-de-propietarios" target="_blank" rel="noopener noreferrer">App de Comunidades ↗</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Información Legal</h4>
+          <h4>Información Legal y Accesos</h4>
           <ul>
+            <li><button type="button" class="link-plain" style="text-decoration:none; color:var(--gold); font-weight:700;" onclick="abrirModalAccesoConsolas()">🔑 Acceso Consolas (Multi-Rol)</button></li>
             <li><button type="button" class="link-plain" style="text-decoration:none; color:var(--text-muted);" onclick="abrirModalLegal('aviso')">Aviso Legal</button></li>
             <li><button type="button" class="link-plain" style="text-decoration:none; color:var(--text-muted);" onclick="abrirModalLegal('privacidad')">Política de Privacidad y RGPD</button></li>
             <li><button type="button" class="link-plain" style="text-decoration:none; color:var(--text-muted);" onclick="abrirModalLegal('cookies')">Política de Cookies e IA</button></li>
@@ -2381,6 +2772,48 @@
       </div>
     </div>
   </footer>
+
+  <!-- ================= MODAL UNIFICADO: ACCESO CONSOLAS ================= -->
+  <div id="modal-acceso-consolas" class="modal-backdrop" onclick="if(event.target === this) cerrarModalAccesoConsolas()" role="dialog" aria-modal="true" aria-label="Acceso Consolas Level.immo">
+    <div class="modal-panel" style="max-width: 700px; border-color: rgba(212, 175, 55, 0.55);">
+      <div class="modal-head">
+        <div>
+          <div style="font-size:0.7rem; font-weight:800; color:var(--gold); text-transform:uppercase; letter-spacing:0.08em;">Ecosistema Privado · Level.immo</div>
+          <h3>🔑 Acceso Consolas · Selecciona tu Perfil</h3>
+        </div>
+        <button type="button" class="elena-close" onclick="cerrarModalAccesoConsolas()" aria-label="Cerrar">✕</button>
+      </div>
+      <p style="font-size: 0.88rem; color: var(--text-muted);">
+        Accede directamente a la consola habilitada para tu perfil de usuario o empresa registrada en <strong>Level.immo</strong>:
+      </p>
+      <div class="consola-role-grid">
+        <a href="https://app.level-i.com/valoraciones/?consola=1" class="consola-role-card">
+          <span class="consola-role-badge">Activo</span>
+          <div style="font-weight:800; font-size:0.96rem; margin-bottom:4px;">🏠 Propietario Vendedor</div>
+          <div style="font-size:0.8rem; color:var(--text-muted);">Valoraciones con Catastro, simulador de precio neto, verificación documental y mandato.</div>
+        </a>
+        <a href="https://app.level-i.com/entre-particulares" class="consola-role-card gold-accent">
+          <span class="consola-role-badge">2.490 € + IVA</span>
+          <div style="font-weight:800; font-size:0.96rem; margin-bottom:4px;">🤝 Compra / Venta Entre Particulares</div>
+          <div style="font-size:0.8rem; color:var(--text-muted);">Checking documental, calculador de gastos, arras telemáticas o notariales y firma.</div>
+        </a>
+        <a href="https://level-i.github.io/referidos/index.html" target="_blank" rel="noopener noreferrer" class="consola-role-card">
+          <span class="consola-role-badge">Colaboradores</span>
+          <div style="font-weight:800; font-size:0.96rem; margin-bottom:4px;">📣 Fan Zone · Chivatazo Nacional</div>
+          <div style="font-size:0.8rem; color:var(--text-muted);">Tarjeta digital, envío de valoraciones de cortesía, invitados y premios de red.</div>
+        </a>
+        <a href="https://app.level-i.com/gestion-de-inquilinos" class="consola-role-card">
+          <span class="consola-role-badge">Multi-Rol</span>
+          <div style="font-weight:800; font-size:0.96rem; margin-bottom:4px;">🔑 Gestión Autónoma de Alquileres</div>
+          <div style="font-size:0.8rem; color:var(--text-muted);">Propietario, inquilino o despacho jurídico: saldo vivo, recibos PDF e incidencias.</div>
+        </a>
+      </div>
+      <div style="margin-top:16px; padding-top:12px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:0.78rem; color:var(--text-muted);">
+        <span>API n.º 4.173 · AICAT 14200</span>
+        <a href="https://app.level-i.com/valoraciones" style="color:var(--emerald); font-weight:700; text-decoration:none;">Entrar al Área Técnica de Valoraciones →</a>
+      </div>
+    </div>
+  </div>
 
   <!-- ================= MODAL DE SUSCRIPCIÓN + VÍDEOS PROMOCIONALES ================= -->
   <div id="modal-suscripcion" class="modal-backdrop" onclick="if(event.target === this) cerrarModalSuscripcion()">
@@ -2490,14 +2923,14 @@
     <div class="modal-panel" style="max-width: 420px;">
       <div class="modal-head">
         <div style="display:flex; align-items:center; gap:10px;">
-          <img src="https://level.immo/branding/logo%20api%20sin%20fondo.png" alt="Logo oficial API" style="height:28px; width:auto; object-fit:contain;" />
+          <img src="https://level.immo/branding/logo-api-4173.png.png" alt="Logo oficial API" style="height:28px; width:auto; object-fit:contain;" />
           <h3 style="font-size:1.05rem;">Verificación Colegial API</h3>
         </div>
         <button type="button" class="elena-close" onclick="cerrarModalQrApi()" aria-label="Cerrar ventana QR">✕</button>
       </div>
       <div class="qr-modal-box">
         <div class="qr-modal-img-wrap">
-          <img src="https://level.immo/branding/QR%20API%204173.png" alt="Código QR Verificación Oficial API n.º 4.173" />
+          <img src="https://level.immo/branding/qr-api-4173.png" alt="Código QR Verificación Oficial API n.º 4.173" />
         </div>
         <div style="font-size:0.86rem; color:#e2e8f0; line-height:1.45;" translate="no">
           <strong style="color:#fcd34d;">API n.º 4.173 · AICAT 14200</strong><br />
@@ -2616,6 +3049,98 @@
     </div>
   </aside>
 
+  <!-- ================= VENTANA FLOTANTE CINEMATOGRÁFICA: MERCADO INVERSO ================= -->
+  <div id="lvl-cine-modal" class="lvl-cine-overlay" role="dialog" aria-modal="true" aria-label="Presentación Mercado Inverso Level.immo">
+    <video id="lvl-cine-video" class="lvl-cine-bg-video" autoplay muted loop playsinline preload="metadata"></video>
+    <div class="lvl-cine-bg-scrim"></div>
+    <div id="lvl-cine-flash" class="lvl-cine-flash" aria-hidden="true"></div>
+
+    <div class="lvl-cine-progress-wrap" id="lvl-cine-progress">
+      <div class="lvl-cine-prog-track"><div class="lvl-cine-prog-fill"></div></div>
+      <div class="lvl-cine-prog-track"><div class="lvl-cine-prog-fill"></div></div>
+      <div class="lvl-cine-prog-track"><div class="lvl-cine-prog-fill"></div></div>
+      <div class="lvl-cine-prog-track"><div class="lvl-cine-prog-fill"></div></div>
+    </div>
+
+    <div class="lvl-cine-brand" translate="no">
+      <span class="lvl-cine-brand-dot"></span>
+      <span>Level.immo</span>
+      <span class="lvl-cine-brand-sub">Mercado Inverso · API 4173 · AICAT 14200</span>
+    </div>
+
+    <button type="button" class="lvl-cine-close" id="lvl-cine-close-btn" aria-label="Cerrar presentación" title="Cerrar (ESC)">
+      <span class="lvl-cine-close-ring"></span>
+    </button>
+
+    <div class="lvl-cine-stage">
+      <!-- PANTALLA 1 (7.0 s) -->
+      <div class="lvl-cine-slide" data-duration="7000">
+        <div class="lvl-cine-line lvl-cine-line-1">
+          <div class="lvl-cine-speaker lvl-cine-speaker-1">Propietaria</div>
+          <p class="lvl-cine-quote lvl-cine-quote-1">«Quiero vender mi casa, pero paso de regalar comisiones ni poner un precio a ojo… ¿sabes de alguien serio?»</p>
+        </div>
+        <div class="lvl-cine-line lvl-cine-line-2">
+          <div class="lvl-cine-speaker lvl-cine-speaker-2">Vecina</div>
+          <p class="lvl-cine-quote lvl-cine-quote-2">«Sí. <span class="lvl-cine-accent">Level.immo</span> te saca una valoración estimativa al momento con datos reales de Catastro.»</p>
+        </div>
+      </div>
+
+      <!-- PANTALLA 2 (7.2 s) -->
+      <div class="lvl-cine-slide" data-duration="7200">
+        <div class="lvl-cine-line lvl-cine-line-1">
+          <div class="lvl-cine-speaker lvl-cine-speaker-1">Propietaria</div>
+          <p class="lvl-cine-quote lvl-cine-quote-1">«¿Y luego te fríen a llamadas o te obligan a pagar por adelantado?»</p>
+        </div>
+        <div class="lvl-cine-line lvl-cine-line-2">
+          <div class="lvl-cine-speaker lvl-cine-speaker-2">Vecina</div>
+          <p class="lvl-cine-quote lvl-cine-quote-2">«Al revés. Es <span class="lvl-cine-gold">Mercado Inverso</span>: la valoras hoy sin coste inicial y los compradores verificados vienen a ti.»</p>
+        </div>
+      </div>
+
+      <!-- PANTALLA 3 (6.8 s) -->
+      <div class="lvl-cine-slide" data-duration="6800">
+        <div class="lvl-cine-line lvl-cine-line-1">
+          <div class="lvl-cine-speaker lvl-cine-speaker-1">Propietaria</div>
+          <p class="lvl-cine-quote lvl-cine-quote-1">«Espera… ¿y quién decide lo que cobro yo limpio por mi vivienda?»</p>
+        </div>
+        <div class="lvl-cine-line lvl-cine-line-2">
+          <div class="lvl-cine-speaker lvl-cine-speaker-2">Vecina</div>
+          <p class="lvl-cine-quote lvl-cine-quote-2">«<span class="lvl-cine-accent">Tú fijas tu precio neto.</span> Colegiados API 4173 y AICAT 14200. Así de claro.»</p>
+        </div>
+      </div>
+
+      <!-- PANTALLA 4 · CTA ÁREA TÉCNICA -->
+      <div class="lvl-cine-slide" data-duration="0">
+        <div class="lvl-cine-line lvl-cine-line-1 lvl-cine-cta-box">
+          <span class="lvl-cine-cta-eyebrow">Área Técnica · API 4173 · AICAT 14200</span>
+          <h2 class="lvl-cine-cta-title">Ahora te derivamos a nuestra <span class="lvl-cine-accent">Área Técnica</span>.</h2>
+          <p class="lvl-cine-cta-desc">
+            En menos de un minuto prepararemos tu <strong>valoración estimativa preliminar</strong> cruzando Catastro oficial, entorno real y 3 escenarios de precio de mercado. <span style="color:#D99B26;font-weight:700;">1.ª valoración gratuita por cortesía.</span>
+          </p>
+          <div class="lvl-cine-cta-actions">
+            <a id="lvl-cine-cta-link" href="https://app.level-i.com/valoraciones" class="lvl-cine-btn-primary">
+              Entrar al Área Técnica · Valorar mi vivienda →
+            </a>
+            <button type="button" class="lvl-cine-btn-ghost" id="lvl-cine-replay-btn">
+              ↺ Repetir diálogo
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lvl-cine-footer">
+      <div class="lvl-cine-nav-group">
+        <button type="button" class="lvl-cine-ctrl-btn" id="lvl-cine-prev-btn">← Anterior</button>
+        <button type="button" class="lvl-cine-ctrl-btn" id="lvl-cine-pause-btn">❚❚ Pausar</button>
+        <button type="button" class="lvl-cine-ctrl-btn" id="lvl-cine-next-btn">Siguiente →</button>
+      </div>
+      <button type="button" class="lvl-cine-skip-link" id="lvl-cine-skip-btn">
+        Ir directo al Área Técnica →
+      </button>
+    </div>
+  </div>
+
   <!-- ================= MÚSICA CORPORATIVA (2 PISTAS ALEATORIAS EN BUCLE) + SELECTOR IDIOMA + COOKIES AEPD ================= -->
   <audio id="level-bg-music" preload="none"></audio>
 
@@ -2675,11 +3200,27 @@
     actualizarRelojCabecera();
     setInterval(actualizarRelojCabecera, 1000);
 
+    /* ================= MODAL UNIFICADO: ACCESO CONSOLAS ================= */
+    function abrirModalAccesoConsolas() {
+      const modal = document.getElementById("modal-acceso-consolas");
+      if (modal) modal.classList.add("is-open");
+    }
+
+    function cerrarModalAccesoConsolas() {
+      const modal = document.getElementById("modal-acceso-consolas");
+      if (modal) modal.classList.remove("is-open");
+    }
+
     /* ================= INTRO CON FADE-OUT ================= */
     function entrarConFadeOut(modoTrasEntrar) {
       const screen = document.getElementById("intro-fade-screen");
       const video = document.getElementById("intro-video");
       try { sessionStorage.setItem("level_immo_intro_visto", "1"); } catch (_) {}
+
+      const ejecutarAccion = () => {
+        if (modoTrasEntrar === "elena") abrirElenaIA();
+        else if (modoTrasEntrar === "historia" && window.LevelCineModal) window.LevelCineModal.open();
+      };
 
       if (screen) {
         screen.classList.add("is-fading-out");
@@ -2689,12 +3230,10 @@
             video.pause();
             video.muted = true;
           }
-          if (modoTrasEntrar === "elena") {
-            abrirElenaIA();
-          }
+          ejecutarAccion();
         }, 660);
-      } else if (modoTrasEntrar === "elena") {
-        abrirElenaIA();
+      } else {
+        ejecutarAccion();
       }
     }
 
@@ -2724,9 +3263,11 @@
     window.addEventListener("DOMContentLoaded", () => {
       const screen = document.getElementById("intro-fade-screen");
       const video = document.getElementById("intro-video");
+      const urlParams = new URLSearchParams(window.location.search);
+      const abreHistoria = urlParams.get("historia") === "1";
       let yaVisto = false;
       try { yaVisto = sessionStorage.getItem("level_immo_intro_visto") === "1"; } catch (_) {}
-      if (yaVisto && screen) {
+      if ((yaVisto || abreHistoria) && screen) {
         screen.style.display = "none";
         screen.classList.add("is-fading-out");
       } else if (video) {
@@ -3023,6 +3564,7 @@
         cerrarModalQrApi();
         cerrarModalLegal();
         cerrarModalSuscripcion();
+        cerrarModalAccesoConsolas();
       }
     });
 
@@ -3253,12 +3795,12 @@
 
     function actualizarAutoDucking() {
       if (bgMusic.paused) return;
-      const algoSonando = [...document.querySelectorAll("audio:not(#level-bg-music), video:not(#intro-video)")].some(m => !m.paused && !m.muted);
+      const algoSonando = [...document.querySelectorAll("audio:not(#level-bg-music), video:not(#intro-video):not(#lvl-cine-video)")].some(m => !m.paused && !m.muted);
       bgMusic.volume = algoSonando ? 0.05 : 0.25;
     }
 
     function vincularAutoDucking() {
-      document.querySelectorAll("audio:not(#level-bg-music), video:not(#intro-video)").forEach(media => {
+      document.querySelectorAll("audio:not(#level-bg-music), video:not(#intro-video):not(#lvl-cine-video)").forEach(media => {
         media.addEventListener("play", actualizarAutoDucking);
         media.addEventListener("volumechange", actualizarAutoDucking);
         media.addEventListener("pause", actualizarAutoDucking);
@@ -3311,24 +3853,138 @@
         aplicarIdiomaCookie(lang);
       }
     });
-  </script>
-  <!-- Tu script original de level.immo (NO LO TOQUES) -->
-  <script>
-    ...tu código de siempre...
-  </script>
 
-  <!-- 👇 BORRA LO ANTERIOR Y PEGA AQUÍ SOLO EL SCRIPT 1 (Cabecera ejecutiva Level.immo) -->
-  <!-- Cabecera ejecutiva Level.immo · 2 filas limpias ... -->
-  <script>
+    /* ================= 4. MODAL CINEMATOGRÁFICO "MERCADO INVERSO" (RITMO PAUSADO) ================= */
     (function () {
-      const CONFIG = {
-        ...
+      var CONFIG = {
+        VIDEO_BG_URL: "https://level-i.github.io/videos/promoprime_.mp4",
+        URL_VALORACIONES: "https://app.level-i.com/valoraciones",
+        AUTO_OPEN_PARAM: "historia"
       };
-      ...
+
+      var modal = document.getElementById("lvl-cine-modal");
+      var videoEl = document.getElementById("lvl-cine-video");
+      var flashEl = document.getElementById("lvl-cine-flash");
+      var slides = Array.prototype.slice.call(modal.querySelectorAll(".lvl-cine-slide"));
+      var tracks = Array.prototype.slice.call(modal.querySelectorAll(".lvl-cine-prog-track"));
+      var ctaLink = document.getElementById("lvl-cine-cta-link");
+      var pauseBtn = document.getElementById("lvl-cine-pause-btn");
+
+      var currentIndex = 0;
+      var timer = null;
+      var isPaused = false;
+
+      var params = new URLSearchParams(window.location.search);
+      var ref = params.get("ref");
+      if (ctaLink) {
+        ctaLink.href = ref
+          ? CONFIG.URL_VALORACIONES + (CONFIG.URL_VALORACIONES.indexOf("?") === -1 ? "?" : "&") + "ref=" + encodeURIComponent(ref)
+          : CONFIG.URL_VALORACIONES;
+      }
+
+      if (CONFIG.VIDEO_BG_URL && videoEl) {
+        videoEl.src = CONFIG.VIDEO_BG_URL;
+      } else if (videoEl) {
+        videoEl.style.display = "none";
+      }
+
+      function triggerFlash() {
+        flashEl.classList.remove("trigger");
+        void flashEl.offsetWidth;
+        flashEl.classList.add("trigger");
+      }
+
+      function clearSlideTimer() {
+        if (timer) { clearTimeout(timer); timer = null; }
+      }
+
+      function showSlide(index) {
+        clearSlideTimer();
+        isPaused = false;
+        pauseBtn.textContent = "❚❚ Pausar";
+        currentIndex = Math.max(0, Math.min(index, slides.length - 1));
+        triggerFlash();
+
+        slides.forEach(function (s, i) { s.classList.toggle("is-active", i === currentIndex); });
+        var duration = parseInt(slides[currentIndex].getAttribute("data-duration"), 10) || 0;
+
+        tracks.forEach(function (t, i) {
+          var fill = t.querySelector(".lvl-cine-prog-fill");
+          t.classList.remove("is-done");
+          fill.style.transition = "none";
+          fill.style.width = "0%";
+          if (i < currentIndex) {
+            t.classList.add("is-done");
+          } else if (i === currentIndex) {
+            if (duration > 0) {
+              void fill.offsetWidth;
+              fill.style.transition = "width " + duration + "ms linear";
+              fill.style.width = "100%";
+            } else {
+              fill.style.width = "100%";
+            }
+          }
+        });
+
+        if (duration > 0) {
+          timer = setTimeout(function () {
+            if (!isPaused && currentIndex < slides.length - 1) showSlide(currentIndex + 1);
+          }, duration);
+        }
+      }
+
+      function openModal() {
+        document.body.style.overflow = "hidden";
+        modal.classList.add("is-open");
+        if (videoEl && CONFIG.VIDEO_BG_URL) videoEl.play().catch(function () {});
+        showSlide(0);
+      }
+
+      function closeModal() {
+        clearSlideTimer();
+        modal.classList.remove("is-open");
+        document.body.style.overflow = "";
+        if (videoEl && CONFIG.VIDEO_BG_URL) videoEl.pause();
+      }
+
+      document.getElementById("lvl-cine-close-btn").addEventListener("click", closeModal);
+      document.getElementById("lvl-cine-prev-btn").addEventListener("click", function () { showSlide(currentIndex - 1); });
+      document.getElementById("lvl-cine-next-btn").addEventListener("click", function () { showSlide(currentIndex + 1); });
+      document.getElementById("lvl-cine-skip-btn").addEventListener("click", function () { showSlide(slides.length - 1); });
+      document.getElementById("lvl-cine-replay-btn").addEventListener("click", function () { showSlide(0); });
+
+      pauseBtn.addEventListener("click", function () {
+        if (currentIndex === slides.length - 1) return;
+        isPaused = !isPaused;
+        if (isPaused) {
+          clearSlideTimer();
+          var fill = tracks[currentIndex].querySelector(".lvl-cine-prog-fill");
+          var pct = (fill.getBoundingClientRect().width / tracks[currentIndex].getBoundingClientRect().width) * 100;
+          fill.style.transition = "none";
+          fill.style.width = pct + "%";
+          pauseBtn.textContent = "▶ Seguir";
+        } else {
+          showSlide(currentIndex);
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (!modal.classList.contains("is-open")) return;
+        if (e.key === "Escape") closeModal();
+        if (e.key === "ArrowRight") showSlide(currentIndex + 1);
+        if (e.key === "ArrowLeft") showSlide(currentIndex - 1);
+      });
+
+      window.LevelCineModal = { open: openModal, close: closeModal, goTo: showSlide };
+
+      if (params.get(CONFIG.AUTO_OPEN_PARAM) === "1") {
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", openModal);
+        } else {
+          openModal();
+        }
+      }
     })();
   </script>
-</body>
-</html>
-</script>
 </body>
 </html>
