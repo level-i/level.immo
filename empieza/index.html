@@ -1,1 +1,571 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Level.immo · Mercado Inverso · Valoración Estimativa Gratuita</title>
+  <meta name="description" content="1.ª valoración estimativa preliminar gratis con datos reales de Catastro. Mercado Inverso · Tú fijas tu neto. API 4173 · AICAT 14200.">
 
+  <!-- Vista previa para WhatsApp, LinkedIn y Redes -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://level.immo/empieza">
+  <meta property="og:title" content="Level.immo · Mercado Inverso · Valora tu vivienda al instante">
+  <meta property="og:description" content="1.ª valoración estimativa preliminar gratis con datos reales de Catastro. Tú fijas tu precio neto. API 4173 · AICAT 14200.">
+  <meta property="og:image" content="https://level.immo/branding/logo-api-4173.png.png">
+  <meta name="theme-color" content="#03060c">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #03060c;
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .lvl-cine-overlay {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #03060c;
+      overflow: hidden;
+    }
+
+    .lvl-cine-bg-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.32;
+      filter: grayscale(35%) contrast(1.08) brightness(0.65);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .lvl-cine-bg-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(0, 168, 143, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 82% 78%, rgba(217, 155, 38, 0.13) 0%, transparent 48%),
+        linear-gradient(180deg, rgba(3, 6, 12, 0.84) 0%, rgba(4, 9, 18, 0.76) 50%, rgba(3, 6, 12, 0.92) 100%);
+    }
+
+    .lvl-cine-flash {
+      position: absolute;
+      inset: 0;
+      z-index: 8;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.26) 0%, rgba(0, 168, 143, 0.12) 38%, transparent 75%);
+    }
+    .lvl-cine-flash.trigger {
+      animation: lvlCineFlashAnim 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes lvlCineFlashAnim {
+      0%   { opacity: 0; transform: scale(0.96); }
+      22%  { opacity: 1; transform: scale(1.02); }
+      100% { opacity: 0; transform: scale(1.06); }
+    }
+
+    .lvl-cine-progress-wrap {
+      position: absolute;
+      top: 20px;
+      left: 24px;
+      right: 92px;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .lvl-cine-prog-track {
+      height: 3px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .lvl-cine-prog-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #00A88F, #D99B26);
+      border-radius: 999px;
+    }
+    .lvl-cine-prog-track.is-done .lvl-cine-prog-fill {
+      width: 100% !important;
+      transition: none !important;
+    }
+
+    .lvl-cine-brand {
+      position: absolute;
+      top: 38px;
+      left: 24px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      text-decoration: none;
+    }
+    .lvl-cine-brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #00A88F;
+      box-shadow: 0 0 12px #00A88F;
+    }
+    .lvl-cine-brand-sub {
+      color: #D99B26;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border-left: 1px solid rgba(255, 255, 255, 0.22);
+      padding-left: 10px;
+    }
+
+    .lvl-cine-close {
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      z-index: 12;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1px solid rgba(217, 155, 38, 0.55);
+      background: rgba(10, 25, 47, 0.68);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .lvl-cine-close::before,
+    .lvl-cine-close::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #ffffff, #D99B26);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
+    }
+    .lvl-cine-close::before { transform: rotate(45deg); }
+    .lvl-cine-close::after  { transform: rotate(-45deg); }
+    .lvl-cine-close:hover {
+      transform: rotate(90deg) scale(1.06);
+      border-color: #00A88F;
+      box-shadow: 0 0 22px rgba(0, 168, 143, 0.45);
+    }
+    .lvl-cine-close:hover::before,
+    .lvl-cine-close:hover::after { background: #00A88F; }
+    .lvl-cine-close-ring {
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      border: 1px dashed rgba(0, 168, 143, 0.35);
+      animation: lvlCineSpinSlow 18s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes lvlCineSpinSlow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .lvl-cine-stage {
+      position: relative;
+      z-index: 6;
+      width: 100%;
+      max-width: 920px;
+      padding: 96px 28px 104px;
+      margin: 0 auto;
+    }
+    .lvl-cine-slide {
+      display: none;
+      flex-direction: column;
+      gap: 34px;
+    }
+    .lvl-cine-slide.is-active { display: flex; }
+
+    .lvl-cine-line { opacity: 0; transform: translateY(16px); }
+    .lvl-cine-slide.is-active .lvl-cine-line-1 {
+      animation: lvlCineTextIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
+    }
+    .lvl-cine-slide.is-active .lvl-cine-line-2 {
+      animation: lvlCineTextIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.95s forwards;
+    }
+    @keyframes lvlCineTextIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .lvl-cine-speaker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .lvl-cine-speaker-1 { color: #94a3b8; }
+    .lvl-cine-speaker-2 { color: #00A88F; }
+    .lvl-cine-speaker::before {
+      content: "";
+      width: 18px;
+      height: 2px;
+      background: currentColor;
+    }
+
+    .lvl-cine-quote {
+      font-size: clamp(1.55rem, 3.6vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+    }
+    .lvl-cine-quote-1 { color: #f8fafc; max-width: 24ch; }
+    .lvl-cine-quote-2 {
+      color: #e2e8f0;
+      padding-left: 22px;
+      border-left: 4px solid #00A88F;
+    }
+    .lvl-cine-accent { color: #00A88F; }
+    .lvl-cine-gold   { color: #D99B26; }
+
+    .lvl-cine-cta-box { text-align: left; max-width: 760px; }
+    .lvl-cine-cta-eyebrow {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: #D99B26;
+      background: rgba(217, 155, 38, 0.12);
+      border: 1px solid rgba(217, 155, 38, 0.4);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .lvl-cine-cta-title {
+      margin: 0 0 16px;
+      font-size: clamp(1.85rem, 4.3vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+    }
+    .lvl-cine-cta-desc {
+      margin: 0 0 28px;
+      font-size: clamp(1rem, 1.8vw, 1.25rem);
+      line-height: 1.55;
+      color: #cbd5e1;
+      font-weight: 500;
+    }
+    .lvl-cine-cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+    .lvl-cine-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #00A88F;
+      color: #041e1a;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 900;
+      padding: 16px 28px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 12px 32px rgba(0, 168, 143, 0.35);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .lvl-cine-btn-primary:hover { background: #10b981; transform: translateY(-2px); }
+    .lvl-cine-btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 14px 18px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .lvl-cine-btn-ghost:hover { border-color: #D99B26; color: #D99B26; }
+
+    .lvl-cine-footer {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 22px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .lvl-cine-nav-group { display: flex; align-items: center; gap: 8px; }
+    .lvl-cine-ctrl-btn {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .lvl-cine-ctrl-btn:hover { border-color: #00A88F; color: #ffffff; }
+    .lvl-cine-skip-link {
+      color: #94a3b8;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+    .lvl-cine-skip-link:hover { color: #00A88F; }
+
+    @media (max-width: 640px) {
+      .lvl-cine-progress-wrap { top: 14px; left: 14px; right: 74px; }
+      .lvl-cine-brand { top: 30px; left: 14px; }
+      .lvl-cine-brand-sub { display: none; }
+      .lvl-cine-close { top: 12px; right: 14px; width: 44px; height: 44px; }
+      .lvl-cine-stage { padding: 82px 18px 90px; }
+      .lvl-cine-slide { gap: 24px; }
+      .lvl-cine-quote-2 { padding-left: 14px; border-left-width: 3px; }
+      .lvl-cine-btn-primary { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<main class="lvl-cine-overlay" role="main" aria-label="Presentación Mercado Inverso Level.immo">
+  <video id="lvl-cine-video" class="lvl-cine-bg-video" autoplay muted loop playsinline preload="metadata"></video>
+  <div class="lvl-cine-bg-scrim"></div>
+  <div id="lvl-cine-flash" class="lvl-cine-flash" aria-hidden="true"></div>
+
+  <div class="lvl-cine-progress-wrap">
+    <div class="lvl-cine-prog-track"><div class="lvl-cine-prog-fill"></div></div>
+    <div class="lvl-cine-prog-track"><div class="lvl-cine-prog-fill"></div></div>
+    <div class="lvl-cine-prog-track"><div class="lvl-cine-prog-fill"></div></div>
+    <div class="lvl-cine-prog-track"><div class="lvl-cine-prog-fill"></div></div>
+  </div>
+
+  <a href="https://level.immo" class="lvl-cine-brand">
+    <span class="lvl-cine-brand-dot"></span>
+    <span>Level.immo</span>
+    <span class="lvl-cine-brand-sub">Mercado Inverso · API 4173 · AICAT 14200</span>
+  </a>
+
+  <button type="button" class="lvl-cine-close" id="lvl-cine-close-btn" aria-label="Ir a Level.immo" title="Ir a Level.immo (ESC)">
+    <span class="lvl-cine-close-ring"></span>
+  </button>
+
+  <div class="lvl-cine-stage">
+    <!-- PANTALLA 1 -->
+    <div class="lvl-cine-slide" data-duration="5000">
+      <div class="lvl-cine-line lvl-cine-line-1">
+        <div class="lvl-cine-speaker lvl-cine-speaker-1">Propietaria</div>
+        <p class="lvl-cine-quote lvl-cine-quote-1">«Quiero vender mi casa, pero paso de regalar comisiones ni poner un precio a ojo… ¿sabes de alguien serio?»</p>
+      </div>
+      <div class="lvl-cine-line lvl-cine-line-2">
+        <div class="lvl-cine-speaker lvl-cine-speaker-2">Vecina</div>
+        <p class="lvl-cine-quote lvl-cine-quote-2">«Sí. <span class="lvl-cine-accent">Level.immo</span> te saca una valoración estimativa al momento con datos reales de Catastro.»</p>
+      </div>
+    </div>
+
+    <!-- PANTALLA 2 -->
+    <div class="lvl-cine-slide" data-duration="5200">
+      <div class="lvl-cine-line lvl-cine-line-1">
+        <div class="lvl-cine-speaker lvl-cine-speaker-1">Propietaria</div>
+        <p class="lvl-cine-quote lvl-cine-quote-1">«¿Y luego te fríen a llamadas o te obligan a pagar por adelantado?»</p>
+      </div>
+      <div class="lvl-cine-line lvl-cine-line-2">
+        <div class="lvl-cine-speaker lvl-cine-speaker-2">Vecina</div>
+        <p class="lvl-cine-quote lvl-cine-quote-2">«Al revés. Es <span class="lvl-cine-gold">Mercado Inverso</span>: la valoras hoy sin coste inicial y los compradores verificados vienen a ti.»</p>
+      </div>
+    </div>
+
+    <!-- PANTALLA 3 -->
+    <div class="lvl-cine-slide" data-duration="5000">
+      <div class="lvl-cine-line lvl-cine-line-1">
+        <div class="lvl-cine-speaker lvl-cine-speaker-1">Propietaria</div>
+        <p class="lvl-cine-quote lvl-cine-quote-1">«Espera… ¿y quién decide lo que cobro yo limpio por mi vivienda?»</p>
+      </div>
+      <div class="lvl-cine-line lvl-cine-line-2">
+        <div class="lvl-cine-speaker lvl-cine-speaker-2">Vecina</div>
+        <p class="lvl-cine-quote lvl-cine-quote-2">«<span class="lvl-cine-accent">Tú fijas tu precio neto.</span> Colegiados API 4173 y AICAT 14200. Así de claro.»</p>
+      </div>
+    </div>
+
+    <!-- PANTALLA 4 · CTA ÁREA TÉCNICA -->
+    <div class="lvl-cine-slide" data-duration="0">
+      <div class="lvl-cine-line lvl-cine-line-1 lvl-cine-cta-box">
+        <span class="lvl-cine-cta-eyebrow">Área Técnica · API 4173 · AICAT 14200</span>
+        <h1 class="lvl-cine-cta-title">Ahora te derivamos a nuestra <span class="lvl-cine-accent">Área Técnica</span>.</h1>
+        <p class="lvl-cine-cta-desc">
+          En menos de un minuto prepararemos tu <strong>valoración estimativa preliminar</strong> cruzando Catastro oficial, entorno real y 3 escenarios de precio de mercado. <span style="color:#D99B26;font-weight:700;">1.ª valoración gratuita por cortesía.</span>
+        </p>
+        <div class="lvl-cine-cta-actions">
+          <a id="lvl-cine-cta-link" href="https://app.level-i.com/valoraciones" class="lvl-cine-btn-primary">
+            Entrar al Área Técnica · Valorar mi vivienda →
+          </a>
+          <button type="button" class="lvl-cine-btn-ghost" id="lvl-cine-replay-btn">
+            ↺ Repetir diálogo
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lvl-cine-footer">
+    <div class="lvl-cine-nav-group">
+      <button type="button" class="lvl-cine-ctrl-btn" id="lvl-cine-prev-btn">← Anterior</button>
+      <button type="button" class="lvl-cine-ctrl-btn" id="lvl-cine-pause-btn">❚❚ Pausar</button>
+      <button type="button" class="lvl-cine-ctrl-btn" id="lvl-cine-next-btn">Siguiente →</button>
+    </div>
+    <button type="button" class="lvl-cine-skip-link" id="lvl-cine-skip-btn">
+      Ir directo al Área Técnica →
+    </button>
+  </div>
+</main>
+
+<script>
+(function () {
+  var CONFIG = {
+    VIDEO_BG_URL: "", // <-- Pega aquí la URL de tu .mp4 de fondo (opcional)
+    URL_VALORACIONES: "https://app.level-i.com/valoraciones",
+    URL_HOME: "https://level.immo"
+  };
+
+  var videoEl = document.getElementById("lvl-cine-video");
+  var flashEl = document.getElementById("lvl-cine-flash");
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".lvl-cine-slide"));
+  var tracks = Array.prototype.slice.call(document.querySelectorAll(".lvl-cine-prog-track"));
+  var ctaLink = document.getElementById("lvl-cine-cta-link");
+  var pauseBtn = document.getElementById("lvl-cine-pause-btn");
+
+  // Conservar ?ref=UserCode_XXXX si viene de un colaborador/advisor
+  var params = new URLSearchParams(window.location.search);
+  var ref = params.get("ref");
+  if (ctaLink) {
+    ctaLink.href = ref
+      ? CONFIG.URL_VALORACIONES + (CONFIG.URL_VALORACIONES.indexOf("?") === -1 ? "?" : "&") + "ref=" + encodeURIComponent(ref)
+      : CONFIG.URL_VALORACIONES;
+  }
+
+  if (CONFIG.VIDEO_BG_URL && videoEl) {
+    videoEl.src = CONFIG.VIDEO_BG_URL;
+    videoEl.play().catch(function () {});
+  } else if (videoEl) {
+    videoEl.style.display = "none";
+  }
+
+  var currentIndex = 0;
+  var timer = null;
+  var isPaused = false;
+
+  function triggerFlash() {
+    flashEl.classList.remove("trigger");
+    void flashEl.offsetWidth;
+    flashEl.classList.add("trigger");
+  }
+
+  function clearSlideTimer() {
+    if (timer) { clearTimeout(timer); timer = null; }
+  }
+
+  function showSlide(index) {
+    clearSlideTimer();
+    isPaused = false;
+    pauseBtn.textContent = "❚❚ Pausar";
+    currentIndex = Math.max(0, Math.min(index, slides.length - 1));
+    triggerFlash();
+
+    slides.forEach(function (s, i) { s.classList.toggle("is-active", i === currentIndex); });
+    var duration = parseInt(slides[currentIndex].getAttribute("data-duration"), 10) || 0;
+
+    tracks.forEach(function (t, i) {
+      var fill = t.querySelector(".lvl-cine-prog-fill");
+      t.classList.remove("is-done");
+      fill.style.transition = "none";
+      fill.style.width = "0%";
+      if (i < currentIndex) {
+        t.classList.add("is-done");
+      } else if (i === currentIndex) {
+        if (duration > 0) {
+          void fill.offsetWidth;
+          fill.style.transition = "width " + duration + "ms linear";
+          fill.style.width = "100%";
+        } else {
+          fill.style.width = "100%";
+        }
+      }
+    });
+
+    if (duration > 0) {
+      timer = setTimeout(function () {
+        if (!isPaused && currentIndex < slides.length - 1) showSlide(currentIndex + 1);
+      }, duration);
+    }
+  }
+
+  function exitToHome() {
+    clearSlideTimer();
+    window.location.href = CONFIG.URL_HOME;
+  }
+
+  document.getElementById("lvl-cine-close-btn").addEventListener("click", exitToHome);
+  document.getElementById("lvl-cine-prev-btn").addEventListener("click", function () { showSlide(currentIndex - 1); });
+  document.getElementById("lvl-cine-next-btn").addEventListener("click", function () { showSlide(currentIndex + 1); });
+  document.getElementById("lvl-cine-skip-btn").addEventListener("click", function () { showSlide(slides.length - 1); });
+  document.getElementById("lvl-cine-replay-btn").addEventListener("click", function () { showSlide(0); });
+
+  pauseBtn.addEventListener("click", function () {
+    if (currentIndex === slides.length - 1) return;
+    isPaused = !isPaused;
+    if (isPaused) {
+      clearSlideTimer();
+      var fill = tracks[currentIndex].querySelector(".lvl-cine-prog-fill");
+      var pct = (fill.getBoundingClientRect().width / tracks[currentIndex].getBoundingClientRect().width) * 100;
+      fill.style.transition = "none";
+      fill.style.width = pct + "%";
+      pauseBtn.textContent = "▶ Seguir";
+    } else {
+      showSlide(currentIndex);
+    }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") exitToHome();
+    if (e.key === "ArrowRight") showSlide(currentIndex + 1);
+    if (e.key === "ArrowLeft") showSlide(currentIndex - 1);
+  });
+
+  showSlide(0);
+})();
+</script>
+</body>
+</html>
