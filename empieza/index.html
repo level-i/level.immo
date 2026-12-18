@@ -42,8 +42,8 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.32;
-      filter: grayscale(35%) contrast(1.08) brightness(0.65);
+      opacity: 0.26;
+      filter: grayscale(40%) contrast(1.08) brightness(0.55);
       pointer-events: none;
       z-index: 1;
     }
@@ -55,7 +55,7 @@
       background:
         radial-gradient(circle at 20% 20%, rgba(0, 168, 143, 0.16) 0%, transparent 45%),
         radial-gradient(circle at 82% 78%, rgba(217, 155, 38, 0.13) 0%, transparent 48%),
-        linear-gradient(180deg, rgba(3, 6, 12, 0.84) 0%, rgba(4, 9, 18, 0.76) 50%, rgba(3, 6, 12, 0.92) 100%);
+        linear-gradient(180deg, rgba(3, 6, 12, 0.88) 0%, rgba(4, 9, 18, 0.80) 50%, rgba(3, 6, 12, 0.94) 100%);
     }
 
     .lvl-cine-flash {
@@ -64,10 +64,10 @@
       z-index: 8;
       pointer-events: none;
       opacity: 0;
-      background: radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.26) 0%, rgba(0, 168, 143, 0.12) 38%, transparent 75%);
+      background: radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.24) 0%, rgba(0, 168, 143, 0.11) 38%, transparent 75%);
     }
     .lvl-cine-flash.trigger {
-      animation: lvlCineFlashAnim 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: lvlCineFlashAnim 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     @keyframes lvlCineFlashAnim {
       0%   { opacity: 0; transform: scale(0.96); }
@@ -198,12 +198,13 @@
     }
     .lvl-cine-slide.is-active { display: flex; }
 
-    .lvl-cine-line { opacity: 0; transform: translateY(16px); }
+    /* Ritmo pausado: entrada suave y pausa cómoda entre interlocutor 1 e interlocutor 2 */
+    .lvl-cine-line { opacity: 0; transform: translateY(18px); }
     .lvl-cine-slide.is-active .lvl-cine-line-1 {
-      animation: lvlCineTextIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
+      animation: lvlCineTextIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
     }
     .lvl-cine-slide.is-active .lvl-cine-line-2 {
-      animation: lvlCineTextIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.95s forwards;
+      animation: lvlCineTextIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) 1.85s forwards;
     }
     @keyframes lvlCineTextIn {
       to { opacity: 1; transform: translateY(0); }
@@ -384,8 +385,8 @@
   </button>
 
   <div class="lvl-cine-stage">
-    <!-- PANTALLA 1 -->
-    <div class="lvl-cine-slide" data-duration="5000">
+    <!-- PANTALLA 1 (7.0 s) -->
+    <div class="lvl-cine-slide" data-duration="7000">
       <div class="lvl-cine-line lvl-cine-line-1">
         <div class="lvl-cine-speaker lvl-cine-speaker-1">Propietaria</div>
         <p class="lvl-cine-quote lvl-cine-quote-1">«Quiero vender mi casa, pero paso de regalar comisiones ni poner un precio a ojo… ¿sabes de alguien serio?»</p>
@@ -396,8 +397,8 @@
       </div>
     </div>
 
-    <!-- PANTALLA 2 -->
-    <div class="lvl-cine-slide" data-duration="5200">
+    <!-- PANTALLA 2 (7.2 s) -->
+    <div class="lvl-cine-slide" data-duration="7200">
       <div class="lvl-cine-line lvl-cine-line-1">
         <div class="lvl-cine-speaker lvl-cine-speaker-1">Propietaria</div>
         <p class="lvl-cine-quote lvl-cine-quote-1">«¿Y luego te fríen a llamadas o te obligan a pagar por adelantado?»</p>
@@ -408,8 +409,8 @@
       </div>
     </div>
 
-    <!-- PANTALLA 3 -->
-    <div class="lvl-cine-slide" data-duration="5000">
+    <!-- PANTALLA 3 (6.8 s) -->
+    <div class="lvl-cine-slide" data-duration="6800">
       <div class="lvl-cine-line lvl-cine-line-1">
         <div class="lvl-cine-speaker lvl-cine-speaker-1">Propietaria</div>
         <p class="lvl-cine-quote lvl-cine-quote-1">«Espera… ¿y quién decide lo que cobro yo limpio por mi vivienda?»</p>
@@ -455,7 +456,7 @@
 <script>
 (function () {
   var CONFIG = {
-    VIDEO_BG_URL: "", // <-- Pega aquí la URL de tu .mp4 de fondo (opcional)
+    VIDEO_BG_URL: "https://level-i.github.io/videos/promoprime_.mp4",
     URL_VALORACIONES: "https://app.level-i.com/valoraciones",
     URL_HOME: "https://level.immo"
   };
