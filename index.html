@@ -239,24 +239,36 @@
       color: var(--emerald);
     }
 
-    /* ================= CABECERA FIJA SUPERIOR ================= */
+    /* ================= CABECERA FIJA SUPERIOR (2 FILAS LIMPIAS PC + RULETA SLIDER MÓVIL) ================= */
     header.site-header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(7, 11, 20, 0.92);
+      background: rgba(7, 11, 20, 0.94);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
 
     .header-inner {
       display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding: 10px 0;
+    }
+
+    .header-top-row {
+      display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 74px;
       gap: 14px;
       flex-wrap: wrap;
-      padding: 10px 0;
+    }
+
+    .brand-clock-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .nav-links {
@@ -269,37 +281,81 @@
     .nav-links a {
       color: var(--text-muted);
       text-decoration: none;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       transition: color 0.2s;
+      white-space: nowrap;
     }
 
     .nav-links a:hover {
       color: #ffffff;
     }
 
+    .header-actions-slider {
+      width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-overflow-scrolling: touch;
+      padding: 2px 0;
+    }
+
+    .header-actions-slider::-webkit-scrollbar {
+      display: none;
+    }
+
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      gap: 7px;
+      flex-wrap: nowrap;
+      width: max-content;
+    }
+
+    .header-actions .btn-sm {
+      padding: 7px 11px;
+      font-size: 0.79rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .header-actions .is-clone {
+      display: none;
+    }
+
+    @media (max-width: 1020px) {
+      .header-actions-slider {
+        -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+        mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+      }
+      .header-actions .is-clone {
+        display: inline-flex;
+      }
     }
 
     .clock-pill {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: #6ee7b7;
       background: rgba(15, 23, 42, 0.85);
       border: 1px solid rgba(16, 185, 129, 0.35);
-      padding: 7px 11px;
+      padding: 5px 10px;
       border-radius: 9px;
       white-space: nowrap;
     }
 
     @media (max-width: 640px) {
+      .header-inner {
+        gap: 8px;
+        padding: 8px 0;
+      }
+      .brand-clock-group {
+        width: 100%;
+        justify-content: space-between;
+      }
       .clock-pill {
-        font-size: 0.7rem;
-        padding: 5px 8px;
+        font-size: 0.69rem;
+        padding: 4px 8px;
       }
     }
 
@@ -1869,43 +1925,49 @@
   <!-- ================= CABECERA PRINCIPAL ================= -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#top" class="brand-logo" translate="no">
-        <span class="l-letter">L</span><span class="brand-dot"></span><span class="logo-text">Level.immo</span>
-      </a>
+      <div class="header-top-row">
+        <div class="brand-clock-group">
+          <a href="#top" class="brand-logo" translate="no">
+            <span class="l-letter">L</span><span class="brand-dot"></span><span class="logo-text">Level.immo</span>
+          </a>
+          <span id="fecha-hora-top" class="clock-pill" translate="no">--/--/---- · --:--:--</span>
+        </div>
 
-      <nav class="nav-links" aria-label="Navegación principal">
-        <a href="#promociones-vendedores">Vídeos y Vendedores</a>
-        <a href="#obra-nueva">Obra Nueva · VR y Renders</a>
-        <a href="#activos-destacados">Propiedades</a>
-        <a href="https://app.level-i.com/valoraciones" target="_blank" rel="noopener noreferrer">Valoraciones ↗</a>
-        <a href="https://app.level-i.com/consultoria/" target="_blank" rel="noopener noreferrer">Consultoría Técnica ↗</a>
-        <a href="#seguros">Seguros</a>
-        <a href="#contacto">Contacto</a>
-      </nav>
+        <nav class="nav-links" aria-label="Navegación principal">
+          <a href="#promociones-vendedores">Vídeos y Vendedores</a>
+          <a href="#obra-nueva">Obra Nueva · VR y Renders</a>
+          <a href="#activos-destacados">Propiedades</a>
+          <a href="https://app.level-i.com/valoraciones" target="_blank" rel="noopener noreferrer">Valoraciones ↗</a>
+          <a href="https://app.level-i.com/consultoria/" target="_blank" rel="noopener noreferrer">Consultoría Técnica ↗</a>
+          <a href="#seguros">Seguros</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+      </div>
 
-      <div class="header-actions">
-        <span id="fecha-hora-top" class="clock-pill" translate="no">--/--/---- · --:--:--</span>
-        <button type="button" class="btn btn-gold btn-sm" onclick="abrirModalAccesoConsolas()">
-          🔑 Acceso Consolas
-        </button>
-        <button type="button" class="btn btn-emerald btn-sm" onclick="LevelCineModal.open()">
-          ✨ Empieza Aquí
-        </button>
-        <a href="https://app.level-i.com/gestion-de-inquilinos" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm" translate="no">
-          🏠 App Level-i Alquileres ↗
-        </a>
-        <a href="https://app.level-i.com/comunidades-de-propietarios" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm" translate="no">
-          🏢 App Level-i Comunidades ↗
-        </a>
-        <a href="https://app.level-i.com/campus/" target="_blank" rel="noopener noreferrer" class="btn btn-campus btn-sm" translate="no">
-          🎓 i-Campus ↗
-        </a>
-        <button type="button" class="btn btn-ghost btn-sm" onclick="verIntroDeNuevo()">
-          ▶ Intro
-        </button>
-        <button type="button" class="btn btn-blue btn-sm" onclick="abrirModalSuscripcion()">
-          🔔 Vídeos
-        </button>
+      <div class="header-actions-slider" id="header-actions-slider" aria-label="Accesos rápidos Level.immo">
+        <div class="header-actions" id="header-actions-track">
+          <button type="button" class="btn btn-gold btn-sm" onclick="abrirModalAccesoConsolas()">
+            🔑 Acceso Consolas
+          </button>
+          <button type="button" class="btn btn-emerald btn-sm" onclick="LevelCineModal.open()">
+            ✨ Empieza Aquí
+          </button>
+          <a href="https://app.level-i.com/gestion-de-inquilinos" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm" translate="no">
+            🏠 App Level-i Alquileres ↗
+          </a>
+          <a href="https://app.level-i.com/comunidades-de-propietarios" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm" translate="no">
+            🏢 App Level-i Comunidades ↗
+          </a>
+          <a href="https://app.level-i.com/campus/" target="_blank" rel="noopener noreferrer" class="btn btn-campus btn-sm" translate="no">
+            🎓 i-Campus ↗
+          </a>
+          <button type="button" class="btn btn-blue btn-sm" onclick="abrirModalSuscripcion()">
+            🔔 Vídeos
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="verIntroDeNuevo()">
+            ▶ Intro
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -3219,6 +3281,61 @@
     }
     actualizarRelojCabecera();
     setInterval(actualizarRelojCabecera, 1000);
+
+    /* ================= RULETA / SLIDER SUAVE EN MÓVIL PARA LA BOTONERA ================= */
+    (function initHeaderActionsSlider() {
+      const slider = document.getElementById("header-actions-slider");
+      const track = document.getElementById("header-actions-track");
+      if (!slider || !track) return;
+
+      // Clonar botones una vez para giro continuo tipo ruleta (solo visibles en móvil/tablet <= 1020px)
+      const originales = Array.from(track.children);
+      originales.forEach(node => {
+        const clone = node.cloneNode(true);
+        clone.classList.add("is-clone");
+        clone.setAttribute("aria-hidden", "true");
+        clone.setAttribute("tabindex", "-1");
+        track.appendChild(clone);
+      });
+
+      let pausado = false;
+      let resumeTimeout = null;
+      let acumulador = 0;
+
+      const pausar = () => {
+        pausado = true;
+        if (resumeTimeout) clearTimeout(resumeTimeout);
+      };
+      const reanudarTrasPausa = (ms = 2600) => {
+        if (resumeTimeout) clearTimeout(resumeTimeout);
+        resumeTimeout = setTimeout(() => { pausado = false; }, ms);
+      };
+
+      slider.addEventListener("touchstart", pausar, { passive: true });
+      slider.addEventListener("pointerdown", pausar, { passive: true });
+      slider.addEventListener("mouseenter", pausar);
+      slider.addEventListener("touchend", () => reanudarTrasPausa(2600), { passive: true });
+      slider.addEventListener("pointerup", () => reanudarTrasPausa(2600), { passive: true });
+      slider.addEventListener("mouseleave", () => reanudarTrasPausa(1200));
+
+      function tick() {
+        const esModoMovil = window.innerWidth <= 1020;
+        const mitad = track.scrollWidth / 2;
+        if (esModoMovil && !pausado && slider.scrollWidth > slider.clientWidth + 4 && mitad > 0) {
+          acumulador += 0.45; // Desplazamiento pausado y legible (~27 px/s)
+          if (acumulador >= 1) {
+            const paso = Math.floor(acumulador);
+            acumulador -= paso;
+            slider.scrollLeft += paso;
+            if (slider.scrollLeft >= mitad) {
+              slider.scrollLeft -= mitad;
+            }
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
 
     /* ================= MODAL UNIFICADO: ACCESO CONSOLAS ================= */
     function abrirModalAccesoConsolas() {
