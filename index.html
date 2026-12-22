@@ -1877,7 +1877,17 @@
       <div class="brand-logo" translate="no">
         <span class="l-letter">L</span><span class="brand-dot"></span><span class="logo-text">Level.immo</span>
       </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <select id="intro-lang-picker" class="level-lang-select" aria-label="Idioma" translate="no" onchange="cambiarIdiomaLevel(this.value)">
+          <option value="es">🇪🇸 ES</option>
+          <option value="ca">🇪🇸 CA</option>
+          <option value="en">🇬🇧 EN</option>
+          <option value="fr">🇫🇷 FR</option>
+          <option value="de">🇩🇪 DE</option>
+          <option value="it">🇮🇹 IT</option>
+          <option value="pt">🇵🇹 PT</option>
+          <option value="zh-CN">🇨🇳 中文</option>
+        </select>
         <button type="button" id="btn-intro-sound" class="btn btn-ghost btn-sm" onclick="toggleIntroSound()">
           🔊 Activar sonido
         </button>
@@ -1971,7 +1981,6 @@
       </div>
     </div>
   </header>
-
   <main id="top">
     <!-- PORTADA / HERO -->
     <section class="hero">
@@ -2331,7 +2340,7 @@
             <div class="asset-media">
               <span class="asset-tag">Alcanar · Les Mallades · Activo Singular</span>
               <span class="asset-price-badge">A consultar</span>
-              <img src="https://level-i.github.io/alcanar/les-mallades/principal.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80';" alt="Finca Les Mallades · Alcanar" />
+              <img src="https://level-i.github.io/lesmallades/portada%20real.jpg" alt="Finca Les Mallades · Alcanar" />
             </div>
             <div class="asset-body">
               <div>
@@ -2855,7 +2864,6 @@
       </div>
     </div>
   </footer>
-
   <!-- ================= MODAL UNIFICADO: ACCESO CONSOLAS ================= -->
   <div id="modal-acceso-consolas" class="modal-backdrop" onclick="if(event.target === this) cerrarModalAccesoConsolas()" role="dialog" aria-modal="true" aria-label="Acceso Consolas Level.immo">
     <div class="modal-panel" style="max-width: 700px; border-color: rgba(212, 175, 55, 0.55);">
@@ -3155,39 +3163,39 @@
     </button>
 
     <div class="lvl-cine-stage">
-      <!-- PANTALLA 1 (7.0 s) -->
-      <div class="lvl-cine-slide" data-duration="7000">
+      <!-- PANTALLA 1 (7.5 s) -->
+      <div class="lvl-cine-slide" data-duration="7500">
         <div class="lvl-cine-line lvl-cine-line-1">
           <div class="lvl-cine-speaker lvl-cine-speaker-1">Propietaria</div>
-          <p class="lvl-cine-quote lvl-cine-quote-1">«Quiero vender mi casa, pero paso de regalar comisiones ni poner un precio a ojo… ¿sabes de alguien serio?»</p>
+          <p class="lvl-cine-quote lvl-cine-quote-1">«Quiero vender mi vivienda, pero paso de regalar comisiones y poner un precio a ojo… ¿Sabes de alguien serio?»</p>
         </div>
         <div class="lvl-cine-line lvl-cine-line-2">
           <div class="lvl-cine-speaker lvl-cine-speaker-2">Vecina</div>
-          <p class="lvl-cine-quote lvl-cine-quote-2">«Sí. <span class="lvl-cine-accent">Level.immo</span> te saca una valoración estimativa al momento con datos reales de Catastro.»</p>
+          <p class="lvl-cine-quote lvl-cine-quote-2">«Sí, <span class="lvl-cine-accent">Level.immo</span>. Tú misma calculas la valoración al instante con datos reales de Catastro, y tú fijas tu precio neto.»</p>
         </div>
       </div>
 
-      <!-- PANTALLA 2 (7.2 s) -->
-      <div class="lvl-cine-slide" data-duration="7200">
+      <!-- PANTALLA 2 (8.2 s) -->
+      <div class="lvl-cine-slide" data-duration="8200">
         <div class="lvl-cine-line lvl-cine-line-1">
           <div class="lvl-cine-speaker lvl-cine-speaker-1">Propietaria</div>
-          <p class="lvl-cine-quote lvl-cine-quote-1">«¿Y luego te fríen a llamadas o te obligan a pagar por adelantado?»</p>
+          <p class="lvl-cine-quote lvl-cine-quote-1">«Con lo que obtenga me compraré otro piso en Eixample Esquerra, pero son siempre los mismos anuncios con precios inflados.»</p>
         </div>
         <div class="lvl-cine-line lvl-cine-line-2">
           <div class="lvl-cine-speaker lvl-cine-speaker-2">Vecina</div>
-          <p class="lvl-cine-quote lvl-cine-quote-2">«Al revés. Es <span class="lvl-cine-gold">Mercado Inverso</span>: la valoras hoy sin coste inicial y los compradores verificados vienen a ti.»</p>
+          <p class="lvl-cine-quote lvl-cine-quote-2">«En <span class="lvl-cine-accent">Level.immo</span> trabajan con <span class="lvl-cine-gold">Mercado Inversivo</span>: publican Demanda y son los propietarios de esa pieza que buscas quienes te pueden ofrecer directamente su propiedad (<span class="lvl-cine-accent">Chat Directo</span>).»</p>
         </div>
       </div>
 
-      <!-- PANTALLA 3 (6.8 s) -->
-      <div class="lvl-cine-slide" data-duration="6800">
+      <!-- PANTALLA 3 (8.0 s) -->
+      <div class="lvl-cine-slide" data-duration="8000">
         <div class="lvl-cine-line lvl-cine-line-1">
           <div class="lvl-cine-speaker lvl-cine-speaker-1">Propietaria</div>
-          <p class="lvl-cine-quote lvl-cine-quote-1">«Espera… ¿y quién decide lo que cobro yo limpio por mi vivienda?»</p>
+          <p class="lvl-cine-quote lvl-cine-quote-1">«¿Y te atan con una exclusiva eterna de un año?»</p>
         </div>
         <div class="lvl-cine-line lvl-cine-line-2">
           <div class="lvl-cine-speaker lvl-cine-speaker-2">Vecina</div>
-          <p class="lvl-cine-quote lvl-cine-quote-2">«<span class="lvl-cine-accent">Tú fijas tu precio neto.</span> Colegiados API 4173 y AICAT 14200. Así de claro.»</p>
+          <p class="lvl-cine-quote lvl-cine-quote-2">«No. Antes de publicar verifican documentación y hacen foto y vídeo profesional. Mandato exclusivo de solo <span class="lvl-cine-gold">2 meses</span> (prorrogable mes a mes hasta 6). Colegiados <span class="lvl-cine-accent">API 4173 y AICAT 14200</span>.»</p>
         </div>
       </div>
 
@@ -3242,6 +3250,7 @@
       <option value="de">🇩🇪 DE</option>
       <option value="it">🇮🇹 IT</option>
       <option value="pt">🇵🇹 PT</option>
+      <option value="zh-CN">🇨🇳 中文</option>
     </select>
   </div>
 
@@ -3266,7 +3275,7 @@
 
     function getIdiomaActivo() {
       try {
-        return sessionStorage.getItem("level_lang") || "es";
+        return localStorage.getItem("level_lang") || sessionStorage.getItem("level_lang") || "es";
       } catch (_) {
         return "es";
       }
@@ -3288,7 +3297,6 @@
       const track = document.getElementById("header-actions-track");
       if (!slider || !track) return;
 
-      // Clonar botones una vez para giro continuo tipo ruleta (solo visibles en móvil/tablet <= 1020px)
       const originales = Array.from(track.children);
       originales.forEach(node => {
         const clone = node.cloneNode(true);
@@ -3322,7 +3330,7 @@
         const esModoMovil = window.innerWidth <= 1020;
         const mitad = track.scrollWidth / 2;
         if (esModoMovil && !pausado && slider.scrollWidth > slider.clientWidth + 4 && mitad > 0) {
-          acumulador += 0.45; // Desplazamiento pausado y legible (~27 px/s)
+          acumulador += 0.45;
           if (acumulador >= 1) {
             const paso = Math.floor(acumulador);
             acumulador -= paso;
@@ -3946,9 +3954,9 @@
     }
     window.addEventListener("DOMContentLoaded", vincularAutoDucking);
 
-    /* ================= 3. MEMORIA DE IDIOMA POR SESIÓN + PROPAGACIÓN A PÁGINAS INTERNAS ================= */
+    /* ================= 3. MEMORIA DE IDIOMA PERSISTENTE + PROPAGACIÓN A TODAS LAS PÁGINAS ================= */
     function googleTranslateElementInit() {
-      new google.translate.TranslateElement({ pageLanguage: "es", includedLanguages: "es,ca,en,fr,de,it,pt", autoDisplay: false }, "google_translate_element");
+      new google.translate.TranslateElement({ pageLanguage: "es", includedLanguages: "es,ca,en,fr,de,it,pt,zh-CN", autoDisplay: false }, "google_translate_element");
     }
     (function cargarTraductor() {
       const s = document.createElement("script");
@@ -3957,9 +3965,9 @@
     })();
 
     function propagarIdiomaEnEnlaces(lang) {
-      document.querySelectorAll('a[href*="app.level-i.com"], a[href*="level-i.github.io"]').forEach(a => {
+      document.querySelectorAll('a[href*="level.immo"], a[href*="app.level-i.com"], a[href*="level-i.github.io"]').forEach(a => {
         try {
-          const url = new URL(a.href);
+          const url = new URL(a.href, window.location.origin);
           url.searchParams.set("lang", lang);
           a.href = url.toString();
         } catch (_) {}
@@ -3968,12 +3976,24 @@
 
     function aplicarIdiomaCookie(lang) {
       const val = lang === "es" ? "/es/es" : `/es/${lang}`;
-      document.cookie = `googtrans=${val}; path=/`;
-      document.cookie = `googtrans=${val}; path=/; domain=.${location.hostname}`;
+      const maxAge = 60 * 60 * 24 * 30;
+      document.cookie = `googtrans=${val}; path=/; max-age=${maxAge}; SameSite=Lax`;
+      document.cookie = `googtrans=${val}; path=/; domain=.${location.hostname}; max-age=${maxAge}; SameSite=Lax`;
+    }
+
+    function sincronizarSelectoresIdioma(lang) {
+      ["intro-lang-picker", "level-lang-picker"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = lang;
+      });
     }
 
     function cambiarIdiomaLevel(lang) {
-      try { sessionStorage.setItem("level_lang", lang); } catch (_) {}
+      try {
+        localStorage.setItem("level_lang", lang);
+        sessionStorage.setItem("level_lang", lang);
+      } catch (_) {}
+      sincronizarSelectoresIdioma(lang);
       propagarIdiomaEnEnlaces(lang);
       aplicarIdiomaCookie(lang);
       location.reload();
@@ -3982,9 +4002,11 @@
     window.addEventListener("DOMContentLoaded", () => {
       const params = new URLSearchParams(location.search);
       const lang = params.get("lang") || getIdiomaActivo();
-      try { sessionStorage.setItem("level_lang", lang); } catch (_) {}
-      const picker = document.getElementById("level-lang-picker");
-      if (picker) picker.value = lang;
+      try {
+        localStorage.setItem("level_lang", lang);
+        sessionStorage.setItem("level_lang", lang);
+      } catch (_) {}
+      sincronizarSelectoresIdioma(lang);
       propagarIdiomaEnEnlaces(lang);
       if (lang !== "es" && !document.cookie.includes(`googtrans=/es/${lang}`)) {
         aplicarIdiomaCookie(lang);
