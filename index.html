@@ -383,6 +383,33 @@
       .lvl-cine-quote-2 { padding-left: 14px; border-left-width: 3px; }
       .lvl-cine-btn-primary { width: 100%; justify-content: center; }
     }
+  
+    /* CARRUSEL EN VIVO: ÚLTIMAS PROPIEDADES VALORADAS (ANONIMIZADO) */
+    .live-val-band { padding: 34px 0; border-bottom: 1px solid var(--border); background: linear-gradient(180deg, #0b1222 0%, #09101f 100%); }
+    .live-val-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 14px; margin-bottom: 18px; }
+    .live-val-title-wrap { display: flex; flex-direction: column; gap: 6px; }
+    .live-val-pill { display: inline-flex; align-items: center; gap: 7px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #6ee7b7; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.4); padding: 4px 11px; border-radius: 999px; width: fit-content; }
+    .live-val-dot { width: 7px; height: 7px; border-radius: 50%; background: #10b981; animation: liveValBlink 1.3s infinite; }
+    @keyframes liveValBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+    .live-val-head h2 { font-size: clamp(1.25rem, 2.3vw, 1.55rem); font-weight: 850; color: #ffffff; }
+    .live-val-sub { font-size: 0.86rem; color: var(--text-muted); }
+    .live-val-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .live-val-arrow { width: 34px; height: 34px; border-radius: 50%; background: var(--bg-card); border: 1px solid var(--border); color: #e2e8f0; font-size: 0.95rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: border-color 0.2s, background 0.2s; }
+    .live-val-arrow:hover { border-color: var(--emerald); background: rgba(16, 185, 129, 0.14); color: #ffffff; }
+    .live-val-track { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 4px 2px 10px; scrollbar-width: thin; scrollbar-color: #334155 transparent; }
+    .live-val-track::-webkit-scrollbar { height: 5px; }
+    .live-val-track::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
+    .live-val-card { flex: 0 0 250px; scroll-snap-align: start; background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--emerald); border-radius: 12px; padding: 15px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; transition: border-color 0.2s, transform 0.2s; }
+    .live-val-card:hover { border-color: rgba(16, 185, 129, 0.55); transform: translateY(-2px); }
+    .live-val-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .live-val-city { font-size: 0.98rem; font-weight: 800; color: #ffffff; line-height: 1.25; }
+    .live-val-prov { font-size: 0.74rem; color: var(--text-muted); }
+    .live-val-when { font-size: 0.69rem; font-weight: 700; color: #6ee7b7; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+    .live-val-price { font-size: 1.2rem; font-weight: 900; color: var(--gold); letter-spacing: -0.01em; }
+    .live-val-price.muted { font-size: 0.86rem; font-weight: 700; color: #cbd5e1; }
+    .live-val-tags { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.72rem; color: #cbd5e1; }
+    .live-val-tag { padding: 2px 8px; border-radius: 6px; background: var(--bg-input); border: 1px solid var(--border); }
+    .live-val-empty { width: 100%; background: var(--bg-card); border: 1px dashed var(--border); border-radius: 12px; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 0.88rem; color: var(--text-muted); }
   </style>
 </head>
 <body>
@@ -574,6 +601,31 @@
               <span style="font-size:0.66rem; color:#94a3b8;">Ampliar QR ↗</span>
             </span>
           </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARRUSEL EN VIVO: ÚLTIMAS PROPIEDADES VALORADAS (100 % ANONIMIZADO · RGPD) -->
+    <section id="ultimas-valoraciones" class="live-val-band" aria-label="Últimas propiedades valoradas">
+      <div class="container">
+        <div class="live-val-head">
+          <div class="live-val-title-wrap">
+            <span id="live-val-badge" class="live-val-pill"><span class="live-val-dot"></span> Actividad reciente · Sincronizando…</span>
+            <h2>Últimas propiedades valoradas</h2>
+            <p class="live-val-sub">Datos anonimizados (sin dirección exacta, puerta, nombre ni referencia catastral). Importes orientativos redondeados.</p>
+          </div>
+          <div class="live-val-controls">
+            <button type="button" class="live-val-arrow" onclick="moverCarruselVal(-1)" aria-label="Anterior">←</button>
+            <button type="button" class="live-val-arrow" onclick="moverCarruselVal(1)" aria-label="Siguiente">→</button>
+            <a href="https://app.level-i.com/valoraciones" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">
+              ¿Cuánto vale la tuya? · 1.ª Gratis →
+            </a>
+          </div>
+        </div>
+        <div id="live-val-track" class="live-val-track">
+          <div class="live-val-empty">
+            <span>Cargando prevaloraciones recientes…</span>
+          </div>
         </div>
       </div>
     </section>
@@ -1604,7 +1656,7 @@
     }
 
     function googleTranslateElementInit() { new google.translate.TranslateElement({ pageLanguage: "es", includedLanguages: "es,ca,en,fr,de,it,pt,zh-CN", autoDisplay: false }, "google_translate_element"); }
-    (() => { const s = document.createElement("script"); s.src = "//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"; document.body.appendChild(s); })();
+    (() => { const s = document.createElement("script"); s.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"; document.body.appendChild(s); })();
     function propagarIdiomaEnEnlaces(lang) {
       document.querySelectorAll('a[href*="level.immo"], a[href*="app.level-i.com"], a[href*="level-i.github.io"]').forEach(a => {
         try { const url = new URL(a.href, window.location.origin); url.searchParams.set("lang", lang); a.href = url.toString(); } catch (_) {}
@@ -1686,6 +1738,157 @@
         else openModal();
       }
     })();
+  
+    /* ================= 5. CARRUSEL EN VIVO ANONIMIZADO (DATOS_VIVOS_LEVEL_IMMO) ================= */
+    const WEBHOOK_DATOS_VIVOS_HOME = "https://hook.eu1.make.com/jh2rbkibghr0s6z7l7u4c27akrfwdzj4";
+    const CACHE_DATOS_VIVOS_HOME_KEY = "level_datos_vivos_cache_v1";
+    const CACHE_DATOS_VIVOS_HOME_TTL = 5 * 60 * 1000;
+    let carruselValTimer = null;
+    let carruselValPausado = false;
+
+    function parseNumEsVal(val) {
+      if (typeof val === "number") return isFinite(val) ? val : 0;
+      const s = String(val || "").trim();
+      if (!s) return 0;
+      if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) return parseFloat(s.replace(/\./g, "").replace(",", ".")) || 0;
+      if (/^\d+,\d{1,2}$/.test(s)) return parseFloat(s.replace(",", ".")) || 0;
+      const clean = s.replace(/[^0-9.]/g, "");
+      return parseFloat(clean) || 0;
+    }
+
+    function formatearFechaRelativaVal(rawMs) {
+      let ms = Number(String(rawMs || "").replace(/\D/g, "")) || 0;
+      if (ms <= 0) return "Reciente";
+      if (ms < 1e12) ms *= 1000;
+      const diffMs = Date.now() - ms;
+      if (diffMs < 0) return "Hoy";
+      const diffDias = Math.floor(diffMs / 86400000);
+      if (diffDias === 0) return "Hoy";
+      if (diffDias === 1) return "Ayer";
+      if (diffDias <= 30) return `Hace ${diffDias} días`;
+      const d = new Date(ms);
+      return isNaN(d.getTime()) ? "Reciente" : d.toLocaleDateString("es-ES");
+    }
+
+    function redondearPrecioOrientativo(precio) {
+      const p = parseNumEsVal(precio);
+      if (p <= 0) return 0;
+      const paso = p >= 50000 ? 5000 : 1000;
+      return Math.round(p / paso) * paso;
+    }
+
+    function moverCarruselVal(dir) {
+      const track = document.getElementById("live-val-track");
+      if (!track) return;
+      const paso = 264;
+      if (dir > 0 && track.scrollLeft + track.clientWidth >= track.scrollWidth - 8) {
+        track.scrollTo({ left: 0, behavior: "smooth" });
+      } else {
+        track.scrollBy({ left: dir * paso, behavior: "smooth" });
+      }
+    }
+
+    function iniciarAutoCarruselVal() {
+      const track = document.getElementById("live-val-track");
+      if (!track || track.children.length < 3) return;
+      if (carruselValTimer) clearInterval(carruselValTimer);
+      track.addEventListener("mouseenter", () => { carruselValPausado = true; });
+      track.addEventListener("mouseleave", () => { carruselValPausado = false; });
+      track.addEventListener("touchstart", () => { carruselValPausado = true; }, { passive: true });
+      track.addEventListener("touchend", () => { setTimeout(() => { carruselValPausado = false; }, 2500); }, { passive: true });
+      carruselValTimer = setInterval(() => {
+        if (!carruselValPausado) moverCarruselVal(1);
+      }, 4500);
+    }
+
+    async function cargarCarruselValoraciones() {
+      const track = document.getElementById("live-val-track");
+      const badge = document.getElementById("live-val-badge");
+      if (!track || !badge) return;
+
+      let data = null;
+      try {
+        const raw = sessionStorage.getItem(CACHE_DATOS_VIVOS_HOME_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && (Date.now() - parsed.ts < CACHE_DATOS_VIVOS_HOME_TTL) && parsed.data) {
+            data = parsed.data;
+          }
+        }
+      } catch (_) {}
+
+      if (!data) {
+        try {
+          const res = await fetch(WEBHOOK_DATOS_VIVOS_HOME, { method: "GET", cache: "no-store" });
+          if (res.ok) {
+            let txt = (await res.text()).trim();
+            if (txt.charCodeAt(0) === 0xFEFF) txt = txt.slice(1);
+            const parsed = JSON.parse(txt);
+            if (parsed && (parsed.ok || Array.isArray(parsed.valoraciones))) {
+              data = parsed;
+              try {
+                sessionStorage.setItem(CACHE_DATOS_VIVOS_HOME_KEY, JSON.stringify({ ts: Date.now(), data }));
+              } catch (_) {}
+            }
+          }
+        } catch (_) {}
+      }
+
+      const listaRaw = (data && Array.isArray(data.valoraciones)) ? data.valoraciones : [];
+      const items = listaRaw
+        .map(v => {
+          const msRaw = Number(String(v.fecha_ms || "").replace(/\D/g, "")) || 0;
+          return {
+            municipio: String(v.municipio || "").trim(),
+            provincia: String(v.provincia || "").trim(),
+            m2: Math.round(parseNumEsVal(v.m2)),
+            estado: String(v.estado || "").trim(),
+            precioRed: redondearPrecioOrientativo(v.precio),
+            fechaMs: msRaw > 0 && msRaw < 1e12 ? msRaw * 1000 : msRaw
+          };
+        })
+        .filter(v => v.municipio.length > 0);
+
+      if (items.length === 0) {
+        badge.innerHTML = `<span class="live-val-dot" style="background:#94a3b8;animation:none;"></span> Prevaloración online disponible`;
+        track.innerHTML = `
+          <div class="live-val-empty">
+            <span>Ahora mismo no hay prevaloraciones recientes para mostrar. Solicita la tuya en menos de un minuto con datos oficiales.</span>
+            <a href="https://app.level-i.com/valoraciones" target="_blank" rel="noopener noreferrer" class="btn btn-emerald btn-sm">Solicitar 1.ª Valoración Gratis →</a>
+          </div>`;
+        return;
+      }
+
+      items.sort((a, b) => (b.fechaMs - a.fechaMs) || ((b.precioRed > 0 ? 1 : 0) - (a.precioRed > 0 ? 1 : 0)));
+      const recientes = items.slice(0, 12);
+      const total = typeof data.total === "number" ? data.total : items.length;
+
+      badge.innerHTML = `<span class="live-val-dot"></span> En vivo · ${total.toLocaleString("es-ES")} prevaloraciones`;
+      track.innerHTML = recientes.map(v => {
+        const precioHtml = v.precioRed > 0
+          ? `<div class="live-val-price">~${v.precioRed.toLocaleString("es-ES")} €</div>`
+          : `<div class="live-val-price muted">Valoración registrada</div>`;
+        const tags = [];
+        if (v.m2 > 0) tags.push(`<span class="live-val-tag">📐 ${v.m2.toLocaleString("es-ES")} m²</span>`);
+        if (v.estado) tags.push(`<span class="live-val-tag">${escaparTexto(v.estado)}</span>`);
+        return `
+          <article class="live-val-card">
+            <div class="live-val-top">
+              <div>
+                <div class="live-val-city" translate="no">${escaparTexto(v.municipio)}</div>
+                ${v.provincia ? `<div class="live-val-prov" translate="no">${escaparTexto(v.provincia)}</div>` : ""}
+              </div>
+              <span class="live-val-when">${escaparTexto(formatearFechaRelativaVal(v.fechaMs))}</span>
+            </div>
+            ${precioHtml}
+            ${tags.length ? `<div class="live-val-tags">${tags.join("")}</div>` : ""}
+          </article>`;
+      }).join("");
+
+      iniciarAutoCarruselVal();
+    }
+
+    window.addEventListener("DOMContentLoaded", cargarCarruselValoraciones);
   </script>
 </body>
 </html>
