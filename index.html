@@ -1655,22 +1655,65 @@
       }
     }
 
-    function googleTranslateElementInit() { new google.translate.TranslateElement({ pageLanguage: "es", includedLanguages: "es,ca,en,fr,de,it,pt,zh-CN", autoDisplay: false }, "google_translate_element"); }
-    (() => { const s = document.createElement("script"); s.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"; document.body.appendChild(s); })();
+    const IDIOMAS_21 = [
+      ["es","ES","es"],["ca","CA","es-ct"],["eu","EU","es-pv"],["gl","GL","es-ga"],
+      ["pt","PT","pt"],["fr","FR","fr"],["it","IT","it"],["de","DE","de"],
+      ["en","EN","gb"],["nl","NL","nl"],["da","DA","dk"],["cs","CS","cz"],
+      ["ro","RO","ro"],["pl","PL","pl"],["uk","UK","ua"],["ru","RU","ru"],
+      ["ar","AR","ae"],["zh-CN","中文","cn"],["ja","JA","jp"],["gn","GN","py"],["la","LA",""]
+    ];
+    const CODIGOS_21 = IDIOMAS_21.map(i => i[0]);
+
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: "es",
+        includedLanguages: CODIGOS_21.join(","),
+        autoDisplay: false
+      }, "google_translate_element");
+    }
+    (() => {
+      const s = document.createElement("script");
+      s.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+      document.body.appendChild(s);
+    })();
+
     function propagarIdiomaEnEnlaces(lang) {
       document.querySelectorAll('a[href*="level.immo"], a[href*="app.level-i.com"], a[href*="level-i.github.io"]').forEach(a => {
         try { const url = new URL(a.href, window.location.origin); url.searchParams.set("lang", lang); a.href = url.toString(); } catch (_) {}
       });
     }
+
     function aplicarIdiomaCookie(lang) {
       const val = lang === "es" ? "/es/es" : `/es/${lang}`;
       document.cookie = `googtrans=${val}; path=/; max-age=2592000; SameSite=Lax`;
       document.cookie = `googtrans=${val}; path=/; domain=.${location.hostname}; max-age=2592000; SameSite=Lax`;
     }
-    function sincronizarSelectoresIdioma(lang) { ["intro-lang-picker", "level-lang-picker"].forEach(id => { const el = document.getElementById(id); if (el) el.value = lang; }); }
+
+    function sincronizarSelectoresIdioma(langActual) {
+      const bar = document.getElementById("intro-flags-bar");
+      if (bar) {
+        bar.innerHTML = IDIOMAS_21.map(([code, label, flag]) => {
+          const ico = flag ? `<img src="https://flagcdn.com/w20/${flag}.png" alt="${label}">` : `<span>🏛️</span>`;
+          return `<button type="button" class="flag-pill${code === langActual ? " is-active" : ""}" data-lang="${code}" onclick="cambiarIdiomaLevel('${code}')">${ico}${label}</button>`;
+        }).join("");
+      }
+      ["intro-lang-picker", "level-lang-picker"].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.innerHTML = IDIOMAS_21.map(([code, label]) => `<option value="${code}">${label}</option>`).join("");
+        el.value = langActual;
+      });
+      document.documentElement.lang = langActual;
+      document.documentElement.dir = langActual === "ar" ? "rtl" : "ltr";
+    }
     function cambiarIdiomaLevel(lang) {
       try { localStorage.setItem("level_lang", lang); sessionStorage.setItem("level_lang", lang); } catch (_) {}
-      sincronizarSelectoresIdioma(lang); propagarIdiomaEnEnlaces(lang); aplicarIdiomaCookie(lang); location.reload();
+      sincronizarSelectoresIdioma(lang);
+      propagarIdiomaEnEnlaces(lang);
+      aplicarIdiomaCookie(lang);
+      const u = new URL(location.href);
+      u.searchParams.set("lang", lang);
+      location.href = u.toString();
     }
     window.addEventListener("DOMContentLoaded", () => {
       const lang = new URLSearchParams(location.search).get("lang") || getIdiomaActivo();
