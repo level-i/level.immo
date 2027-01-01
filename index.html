@@ -263,11 +263,54 @@
     .market-detail-v { font-size: 1.25rem; font-weight: 900; color: #ffffff; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
     .market-detail-d { font-size: 0.8rem; color: #cbd5e1; line-height: 1.45; }
 
+   /* 2.ª BARRA ULTRA COMPACTA: ÚLTIMAS PROPIEDADES VALORADAS (EN LÍNEA) */
+    .val-ticker-bar {
+      display: none;
+      width: 100%; overflow: hidden; align-items: center; gap: 6px;
+      background: rgba(7, 17, 30, 0.88); border: 1px solid rgba(16, 185, 129, 0.30);
+      border-radius: 6px; padding: 2px 8px; line-height: 1.15;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .val-ticker-bar:hover { border-color: rgba(16, 185, 129, 0.55); background: rgba(11, 24, 42, 0.96); }
+    .val-ticker-tag {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 0.60rem; font-weight: 900; letter-spacing: 0.05em; text-transform: uppercase;
+      color: #6ee7b7; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 1px 6px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
+    }
+    .val-ticker-viewport {
+      overflow: hidden; flex: 1; min-width: 0;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
+    }
+    .val-ticker-track {
+      display: inline-flex; align-items: center; gap: 18px; white-space: nowrap;
+      width: max-content; animation: marketTickerScroll 48s linear infinite;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.68rem;
+    }
+    .val-ticker-bar:hover .val-ticker-track,
+    .val-ticker-bar:active .val-ticker-track { animation-play-state: paused; }
+    .val-ticker-item {
+      display: inline-flex; align-items: center; gap: 5px; cursor: pointer;
+      color: #cbd5e1; background: none; border: none; padding: 0; font: inherit;
+    }
+    .val-ticker-item:hover { color: #ffffff; }
+    .val-ticker-loc { color: #f8fafc; font-weight: 800; }
+    .val-ticker-price { color: #fcd34d; font-weight: 900; }
+    .val-ticker-sep { color: rgba(148, 163, 184, 0.45); }
+
+    /* Visible por defecto en móvil/tablet; si la quieres también en escritorio, saca esta línea fuera del @media */
+    @media (max-width: 900px) {
+      .val-ticker-bar.is-ready { display: flex; }
+    }
+
     @media (max-width: 640px) {
-      .header-inner { gap: 6px; padding: 7px 0; }
+      .header-inner { gap: 4px; padding: 5px 0; }
       .brand-clock-group { width: 100%; justify-content: space-between; }
       .clock-pill { font-size: 0.69rem; padding: 4px 8px; }
       .market-ticker-tag { display: none; }
+      .val-ticker-track { font-size: 0.66rem; }
+      .val-ticker-tag-txt { display: none; }
     }
 
     /* SELLO API + QR */
@@ -766,7 +809,16 @@
           <div class="market-ticker-track" id="market-ticker-track"></div>
         </div>
       </div>
-
+<!-- 2.ª BARRA ULTRA COMPACTA: ÚLTIMAS PROPIEDADES VALORADAS -->
+      <div class="val-ticker-bar" id="val-ticker-bar" aria-label="Últimas propiedades valoradas en línea">
+        <span class="val-ticker-tag" title="Actividad de valoración en vivo">
+          <span class="live-val-dot" style="width:6px; height:6px;"></span>
+          <span class="val-ticker-tag-txt">Valoradas</span>
+        </span>
+        <div class="val-ticker-viewport">
+          <div class="val-ticker-track" id="val-ticker-track"></div>
+        </div>
+      </div>
       <div class="header-actions-slider" id="header-actions-slider" aria-label="Accesos rápidos Level.immo">
         <div class="header-actions" id="header-actions-track">
           <a href="https://app.level-i.com/mis-ventas/" class="btn btn-emerald btn-sm">
@@ -3003,16 +3055,47 @@
         renderizarTickerMercado(data.indicadores);
       }
 
+      function renderizarTickerValoraciones(lista) {
+        const bar = document.getElementById("val-ticker-bar");
+        const trackTop = document.getElementById("val-ticker-track");
+        if (!bar || !trackTop) return;
+        if (!Array.isArray(lista) || lista.length === 0) {
+          bar.classList.remove("is-ready");
+          trackTop.innerHTML = "";
+          return;
+        }
+        const htmlUnaVuelta = lista.map((v, idx) => {
+          const ubic = [v.cp, v.municipio].filter(Boolean).join(" ");
+          const tipoUso = v.tipo || v.usoCatastro;
+          const m2Txt = v.m2 > 0 ? `${formatearMilesES(v.m2, 0)} m²` : "";
+          const anioTxt = v.anio > 1800 ? String(v.anio) : "";
+          const precioTxt = v.precioRed > 0 ? `~${formatearMilesES(v.precioRed, 0)} €` : "Valorada";
+          const detalles = [tipoUso, m2Txt, anioTxt, v.estado].filter(Boolean).join(" · ");
+          return `<button type="button" class="val-ticker-item" translate="no" onclick="abrirBuscoAlgoAsi(${idx})" title="Pulsa para indicar: Busco algo así">` +
+            `📍 <span class="val-ticker-loc">${escaparTexto(ubic)}</span>` +
+            (detalles ? ` · <span>${escaparTexto(detalles)}</span>` : "") +
+            ` · <span class="val-ticker-price">${escaparTexto(precioTxt)}</span>` +
+            `</button><span class="val-ticker-sep" aria-hidden="true">|</span>`;
+        }).join("");
+        trackTop.innerHTML = htmlUnaVuelta + htmlUnaVuelta;
+        bar.classList.add("is-ready");
+      }
+
       const listaRaw = (data && Array.isArray(data.valoraciones)) ? data.valoraciones : [];
       const items = listaRaw
         .map(v => {
           const msRaw = Number(String(v.fecha_ms || "").replace(/\D/g, "")) || 0;
+          const cpDigits = String(v.cp || "").replace(/\D/g, "");
+          const cpNorm = cpDigits.length === 4 ? ("0" + cpDigits) : cpDigits.slice(0, 5);
           return {
             municipio: String(v.municipio || "").trim(),
             provincia: String(v.provincia || "").trim(),
-            cp: String(v.cp || "").replace(/\D/g, "").slice(0, 5),
+            cp: cpNorm,
             calle: limpiarCalleSinNumero(v.calle || v.via || ""),
             tipo: String(v.tipo || v.tipo_propiedad || "").trim(),
+            usoCatastro: String(v.uso_catastro || "").trim(),
+            anio: parseInt(String(v.anio || v.anio_construccion || "").replace(/\D/g, ""), 10) || 0,
+            origen: String(v.origen || "Cliente").trim(),
             observaciones: sanitizarObservacionesAnonimas(v.observaciones || v.descripcion || ""),
             m2: Math.round(parseNumEsVal(v.m2)),
             estado: String(v.estado || "").trim(),
@@ -3024,6 +3107,7 @@
 
       if (items.length === 0) {
         ULTIMAS_VAL_ITEMS = [];
+        renderizarTickerValoraciones([]);
         badge.innerHTML = `<span class="live-val-dot" style="background:#94a3b8;animation:none;"></span> Prevaloración online disponible`;
         track.innerHTML = `
           <div class="live-val-empty">
@@ -3036,6 +3120,7 @@
       items.sort((a, b) => (b.fechaMs - a.fechaMs) || ((b.precioRed > 0 ? 1 : 0) - (a.precioRed > 0 ? 1 : 0)));
       const recientes = items.slice(0, 12);
       ULTIMAS_VAL_ITEMS = recientes;
+      renderizarTickerValoraciones(recientes);
       const total = typeof data.total === "number" ? data.total : items.length;
 
       badge.innerHTML = `<span class="live-val-dot"></span> En vivo · ${formatearMilesES(total, 0)} prevaloraciones`;
@@ -3044,8 +3129,10 @@
           ? `<div class="live-val-price">~${formatearMilesES(v.precioRed, 0)} €</div>`
           : `<div class="live-val-price muted">Valoración registrada</div>`;
         const tags = [];
-        if (v.tipo) tags.push(`<span class="live-val-tag">${escaparTexto(v.tipo)}</span>`);
+        if (v.cp) tags.push(`<span class="live-val-tag" translate="no">CP ${escaparTexto(v.cp)}</span>`);
+        if (v.tipo || v.usoCatastro) tags.push(`<span class="live-val-tag">${escaparTexto(v.tipo || v.usoCatastro)}</span>`);
         if (v.m2 > 0) tags.push(`<span class="live-val-tag">📐 ${formatearMilesES(v.m2, 0)} m²</span>`);
+        if (v.anio > 1800) tags.push(`<span class="live-val-tag">🏗️ ${v.anio}</span>`);
         if (v.estado) tags.push(`<span class="live-val-tag">${escaparTexto(v.estado)}</span>`);
         return `
           <article class="live-val-card">
