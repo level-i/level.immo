@@ -2939,7 +2939,7 @@
     // 10. CARRUSEL EN VIVO ANONIMIZADO (PREPARADO PARA CALLE SIN Nº, TIPO Y OBSERVACIONES)
     // =========================================================
     const WEBHOOK_DATOS_VIVOS_HOME = "https://hook.eu1.make.com/jh2rbkibghr0s6z7l7u4c27akrfwdzj4";
-    const CACHE_DATOS_VIVOS_HOME_KEY = "level_datos_vivos_cache_v1";
+    const CACHE_DATOS_VIVOS_HOME_KEY = "level_datos_vivos_cache_v2";
     const CACHE_DATOS_VIVOS_HOME_TTL = 5 * 60 * 1000;
     let ULTIMAS_VAL_ITEMS = [];
     let carruselValTimer = null;
@@ -3107,7 +3107,13 @@
 
       if (items.length === 0) {
         ULTIMAS_VAL_ITEMS = [];
-        renderizarTickerValoraciones([]);
+        const trackTop = document.getElementById("val-ticker-track");
+        const barTop = document.getElementById("val-ticker-bar");
+        if (trackTop) {
+          const itemFallback = `<button type="button" class="val-ticker-item" onclick="location.href='https://app.level-i.com/valoraciones'">📍 Prevaloración online disponible · Solicita la tuya</button>`;
+          trackTop.innerHTML = itemFallback + `<span class="val-ticker-sep" aria-hidden="true">|</span>` + itemFallback;
+        }
+        if (barTop) barTop.classList.add("is-ready");
         badge.innerHTML = `<span class="live-val-dot" style="background:#94a3b8;animation:none;"></span> Prevaloración online disponible`;
         track.innerHTML = `
           <div class="live-val-empty">
